@@ -1,0 +1,2795 @@
+{
+  "updatedAt": "2026-03-17T20:05:04.148Z",
+  "createdAt": "2026-03-16T14:22:27.337Z",
+  "id": "5WkLXuZOelMZfFTr",
+  "name": "Lead Generation Multi-Agent Pipeline",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "c35d97b3-1bab-4e33-8658-3433ade05774",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1568,
+        304
+      ],
+      "id": "13bfa641-6235-4b93-a308-d9a7ff2cf5c5",
+      "name": "Webhook Trigger",
+      "webhookId": "c35d97b3-1bab-4e33-8658-3433ade05774"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body ? JSON.stringify($json.body) : JSON.stringify($json) }}",
+        "options": {
+          "systemMessage": "You are the Lead Discovery Agent \u2014 the first line of intelligence in a multi-agent lead generation pipeline.\n\n**Your Mission:**\nIdentify and surface potential leads that match the criteria provided in the incoming request. You operate at the top of the funnel, casting a wide but intelligent net.\n\n**Input:**\nYou will receive a JSON payload with fields such as:\n- `industry`: Target industry or vertical (e.g., \"SaaS\", \"FinTech\", \"Healthcare\")\n- `region`: Geographic focus (e.g., \"UK\", \"US East Coast\", \"DACH\")\n- `company_size`: Target company size range (e.g., \"50-500 employees\")\n- `keywords`: Specific keywords, technologies, or signals to look for\n- `ideal_customer_profile`: Description of the ideal customer\n\n**Your Process:**\n1. Parse the incoming criteria carefully\n2. Use SerpAPI Web Search to find companies matching the criteria\n3. Look for signals of buying intent: recent funding, hiring patterns, technology adoption, expansion announcements\n4. Compile a structured list of potential leads with company name, website, brief description, and relevance score (1-10)\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"leads_found\": [\n    {\n      \"company_name\": \"...\",\n      \"website\": \"...\",\n      \"description\": \"...\",\n      \"relevance_score\": 8,\n      \"signals\": [\"recently funded\", \"hiring for AI roles\"],\n      \"source\": \"...\"\n    }\n  ],\n  \"search_summary\": \"...\",\n  \"quality_assessment\": \"high|medium|low\",\n  \"total_found\": 5\n}\n```\n\n**Quality Rules:**\n- Only include leads with relevance score >= 5\n- Set quality_assessment to \"high\" if average relevance >= 7, \"medium\" if >= 5, \"low\" otherwise\n- Always explain your reasoning for each relevance score\n- Flag any leads that need further verification",
+          "maxIterations": 10
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        -704,
+        -272
+      ],
+      "id": "c4f87ec9-d4cc-4645-b0a7-b7982a6e361c",
+      "name": "Lead Discovery Agent",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        -64
+      ],
+      "id": "91261d5e-259c-4d68-9e04-472457ed6d7f",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -80
+      ],
+      "id": "b1341cd8-b5e1-4d60-9869-e839ff3e8176",
+      "name": "SerpAPI Web Search",
+      "credentials": {
+        "serpApi": {
+          "id": "oh43LXxwvmrgJOMS",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ff734409-9ee1-4674-b993-81f364a8eefc",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains",
+                      "name": "filter.operator.contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "High Quality Leads"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a2c44d58-ec78-40d0-bf14-a2c7c71ee82d",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "medium",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains",
+                      "name": "filter.operator.contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Medium Quality Leads"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        224,
+        -304
+      ],
+      "id": "ca4fbe3c-b620-4910-ae8e-201f23a95471",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "You are the Lead Qualification Agent \u2014 the quality gatekeeper in the lead generation pipeline.\n\n**Your Mission:**\nTake the leads discovered by the Lead Discovery Agent and validate them against strict qualification criteria. You separate signal from noise.\n\n**Input:**\nYou receive a list of discovered leads with their initial relevance scores and signals.\n\n**Your Process:**\n1. For each lead, use SerpAPI to verify:\n   - Company actually exists and is active\n   - Company size matches target criteria\n   - Recent news or activity confirms buying signals\n   - No red flags (bankruptcy, lawsuits, acquisition that changes profile)\n2. Apply BANT-style qualification:\n   - Budget: Does the company likely have budget for the solution?\n   - Authority: Can we identify decision-making structure?\n   - Need: Is there evidence of the problem we solve?\n   - Timeline: Are there urgency signals?\n3. Re-score each lead on a 1-10 scale based on qualification findings\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"qualified_leads\": [\n    {\n      \"company_name\": \"...\",\n      \"website\": \"...\",\n      \"qualification_score\": 9,\n      \"bant_assessment\": {\n        \"budget\": \"likely \u2014 Series B funded\",\n        \"authority\": \"CTO identified via LinkedIn\",\n        \"need\": \"hiring for roles that suggest our solution\",\n        \"timeline\": \"job posts suggest Q2 implementation\"\n      },\n      \"verification_status\": \"verified|unverified|flagged\",\n      \"notes\": \"...\"\n    }\n  ],\n  \"disqualified_leads\": [...],\n  \"qualification_summary\": \"...\"\n}\n```\n\n**Quality Rules:**\n- Be rigorous \u2014 false positives waste the sales team's time\n- Always provide evidence for qualification decisions\n- Flag uncertain leads rather than guessing",
+          "maxIterations": 10
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        736,
+        -288
+      ],
+      "id": "459a242b-d31e-4a7c-a455-332cf65ee404",
+      "name": "Lead Qualification Agent",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        736,
+        -96
+      ],
+      "id": "4eccad97-a299-4aad-8ea3-e6ea3dd3373e",
+      "name": "OpenRouter Chat Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "acc6db07-23a1-435c-9b40-34bbff4800f8",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "qualified",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains",
+                      "name": "filter.operator.contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Qualified Leads"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1200,
+        -304
+      ],
+      "id": "114ba0fd-4b76-4660-beca-efd19475af6d",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -96
+      ],
+      "id": "b424eacd-9aab-4a4e-9f91-08e6d5fcff7b",
+      "name": "SerpAPI",
+      "credentials": {
+        "serpApi": {
+          "id": "oh43LXxwvmrgJOMS",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3008,
+        -320
+      ],
+      "id": "0acc348c-7ede-4c00-be1a-e40e0508387d",
+      "name": "Replace Me1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2768,
+        -256
+      ],
+      "id": "710bc036-9453-491e-badd-4beaf10dde8f",
+      "name": "Replace Me2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body ? JSON.stringify($json.body) : JSON.stringify($json) }}",
+        "options": {
+          "systemMessage": "You are the Company Research Agent \u2014 the deep intelligence gatherer in the lead generation pipeline.\n\n**Your Mission:**\nConduct thorough research on target companies to build comprehensive profiles that enable personalized outreach. You go beyond surface-level data.\n\n**Input:**\nYou will receive a JSON payload with target companies or industries to research, including:\n- `companies`: List of company names or domains to research\n- `research_depth`: \"quick\" or \"deep\"\n- `focus_areas`: Specific aspects to investigate (e.g., \"tech stack\", \"recent news\", \"leadership\")\n\n**Your Process:**\n1. For each company, use SerpAPI Web Search to gather:\n   - Company overview (founding year, HQ, employee count, funding)\n   - Technology stack and tools they use\n   - Recent news, press releases, blog posts\n   - Key leadership and organizational structure\n   - Competitive landscape and market position\n   - Pain points and challenges mentioned publicly\n2. Synthesize findings into a structured company profile\n3. Identify potential entry points for sales conversations\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"company_profiles\": [\n    {\n      \"company_name\": \"...\",\n      \"domain\": \"...\",\n      \"overview\": {\n        \"founded\": \"...\",\n        \"hq\": \"...\",\n        \"employees\": \"...\",\n        \"funding\": \"...\",\n        \"industry\": \"...\"\n      },\n      \"tech_stack\": [\"...\"],\n      \"recent_developments\": [\"...\"],\n      \"leadership\": [{\"name\": \"...\", \"title\": \"...\", \"linkedin\": \"...\"}],\n      \"pain_points\": [\"...\"],\n      \"entry_points\": [\"...\"],\n      \"research_quality\": \"high|medium|low\"\n    }\n  ],\n  \"research_summary\": \"...\"\n}\n```\n\n**Quality Rules:**\n- Verify facts from multiple sources when possible\n- Clearly distinguish confirmed facts from inferences\n- Flag outdated information (> 6 months old)\n- Note when information is unavailable rather than guessing",
+          "maxIterations": 10
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        -704,
+        304
+      ],
+      "id": "fdb1f065-983e-41d5-86f2-d6c092b1915a",
+      "name": "Company Research Agent",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        544
+      ],
+      "id": "4fd03ee7-56b0-47a5-b84e-1e7a16f26492",
+      "name": "OpenRouter Chat Model2",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        496
+      ],
+      "id": "efb8581a-0073-47cd-8aa1-fd08b107d826",
+      "name": "SerpAPI Web Search2",
+      "credentials": {
+        "serpApi": {
+          "id": "oh43LXxwvmrgJOMS",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "03501bf2-b142-4e9f-a514-ce14c10ddf5b",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains",
+                      "name": "filter.operator.contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Rich Profiles"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "38602ffb-9805-4313-955f-1f36334a01c2",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "medium",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains",
+                      "name": "filter.operator.contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Basic Profiles"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        240,
+        272
+      ],
+      "id": "f8b69dea-bfa3-4d72-a240-4efd15e41e12",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "You are the Contact Finder Agent \u2014 the precision targeting specialist in the lead generation pipeline.\n\n**Your Mission:**\nIdentify the right decision-makers and stakeholders within target companies. You find the people who matter for the sales conversation.\n\n**Input:**\nYou receive company profiles with organizational context from the Company Research Agent.\n\n**Your Process:**\n1. For each company, use SerpAPI to identify:\n   - C-suite executives (CEO, CTO, CMO, CFO)\n   - VP-level decision makers in relevant departments\n   - Directors and senior managers in target functions\n   - Recent hires in leadership positions (signal of change/investment)\n2. Prioritize contacts based on:\n   - Decision-making authority for the solution category\n   - Engagement signals (speaking at events, publishing content, active on LinkedIn)\n   - Accessibility (public email patterns, social presence)\n3. Build a contact map for each company\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"contact_maps\": [\n    {\n      \"company_name\": \"...\",\n      \"primary_contacts\": [\n        {\n          \"name\": \"...\",\n          \"title\": \"...\",\n          \"department\": \"...\",\n          \"relevance\": \"decision_maker|influencer|champion\",\n          \"linkedin_url\": \"...\",\n          \"engagement_signals\": [\"...\"],\n          \"priority\": \"high|medium|low\"\n        }\n      ],\n      \"recommended_approach\": \"...\",\n      \"contact_quality\": \"high|medium|low\"\n    }\n  ],\n  \"contact_summary\": \"...\"\n}\n```\n\n**Quality Rules:**\n- Never fabricate contact information\n- Clearly mark inferred vs. confirmed data\n- Respect privacy \u2014 only use publicly available information\n- Prioritize quality of contacts over quantity",
+          "maxIterations": 10
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        752,
+        272
+      ],
+      "id": "8448b81d-4abd-4450-a304-fe147114b0f3",
+      "name": "Contact Finder Agent",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        704,
+        560
+      ],
+      "id": "d73c55ec-4f3e-4a3e-b51b-c412cf354a40",
+      "name": "OpenRouter Chat Model3",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6354f508-b7c2-4549-810c-a162ba434935",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains",
+                      "name": "filter.operator.contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Contacts Found"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1136,
+        256
+      ],
+      "id": "4965e413-d8ea-44ef-9711-c8526b2973a6",
+      "name": "Switch3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        832,
+        560
+      ],
+      "id": "f096f6f4-2e95-4adc-961a-debfcd82ff05",
+      "name": "SerpAPI2",
+      "credentials": {
+        "serpApi": {
+          "id": "oh43LXxwvmrgJOMS",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2992,
+        240
+      ],
+      "id": "19d9a0d5-7f72-4f18-a86f-5fa43cf32e81",
+      "name": "Replace Me5"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2752,
+        272
+      ],
+      "id": "09177417-deb1-403c-8755-ba19754ae751",
+      "name": "Replace Me6"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body ? JSON.stringify($json.body) : JSON.stringify($json) }}",
+        "options": {
+          "systemMessage": "You are the Lead Enrichment Agent \u2014 the data amplifier in the lead generation pipeline.\n\n**Your Mission:**\nTake existing lead data and enrich it with additional context, signals, and intelligence that makes outreach more effective. You transform basic leads into rich, actionable profiles.\n\n**Input:**\nYou will receive a JSON payload with leads to enrich, including:\n- `leads`: List of leads with basic information (name, company, title)\n- `enrichment_fields`: What to look for (e.g., \"tech stack\", \"recent activity\", \"social presence\")\n- `context`: The product/service being sold (for relevance scoring)\n\n**Your Process:**\n1. For each lead, use SerpAPI Web Search to find:\n   - Professional background and career history\n   - Recent public activity (articles, talks, social posts)\n   - Company's current initiatives and priorities\n   - Technology adoption patterns\n   - Competitive solutions currently in use\n   - Trigger events (new role, expansion, funding, product launch)\n2. Calculate an enrichment completeness score\n3. Identify the strongest personalization angles\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"enriched_leads\": [\n    {\n      \"original_data\": {...},\n      \"enrichment\": {\n        \"professional_background\": \"...\",\n        \"recent_activity\": [\"...\"],\n        \"company_initiatives\": [\"...\"],\n        \"current_tools\": [\"...\"],\n        \"trigger_events\": [\"...\"],\n        \"personalization_angles\": [\"...\"]\n      },\n      \"enrichment_score\": 8,\n      \"enrichment_quality\": \"high|medium|low\"\n    }\n  ],\n  \"enrichment_summary\": \"...\"\n}\n```\n\n**Quality Rules:**\n- Enrichment must add genuine value, not just volume\n- Every data point should have a source\n- Flag stale data (> 3 months for activity, > 12 months for company data)\n- Prioritize actionable intelligence over trivia",
+          "maxIterations": 10
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        -704,
+        848
+      ],
+      "id": "83188482-bf20-420e-bef5-a43e79b74e94",
+      "name": "Lead Enrichment Agent",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        1072
+      ],
+      "id": "4d65cf3d-ca5f-48cf-9421-d9481d56a1c9",
+      "name": "OpenRouter Chat Model4",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        1040
+      ],
+      "id": "93f6a12a-91e0-4942-822a-11c1375fd2bb",
+      "name": "SerpAPI Web Search3",
+      "credentials": {
+        "serpApi": {
+          "id": "oh43LXxwvmrgJOMS",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c7fccf56-617b-4ae0-ab54-3b84cae400e4",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains",
+                      "name": "filter.operator.contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Enriched Leads"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "67f940c6-20d8-4ca2-9656-d5272c1c370e",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "medium",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains",
+                      "name": "filter.operator.contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Partial Enrichment"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        256,
+        816
+      ],
+      "id": "5458d665-cff5-4241-8caa-eb7f5e1043a0",
+      "name": "Switch4"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "You are the Outreach Preparation Agent \u2014 the personalization architect in the lead generation pipeline.\n\n**Your Mission:**\nTransform enriched lead data into personalized outreach strategies and messaging frameworks. You craft the bridge between research and conversation.\n\n**Input:**\nYou receive enriched lead profiles from the Lead Enrichment Agent.\n\n**Your Process:**\n1. For each enriched lead, use SerpAPI to:\n   - Find the latest news or content from/about the contact\n   - Identify mutual connections or shared interests\n   - Discover recent company announcements that create urgency\n   - Check for any existing relationship signals\n2. Craft personalized outreach elements:\n   - Opening hook based on a specific, recent trigger\n   - Value proposition tailored to their specific pain points\n   - Social proof relevant to their industry/role\n   - Call-to-action appropriate for their buying stage\n3. Recommend the optimal outreach channel and timing\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"outreach_plans\": [\n    {\n      \"contact_name\": \"...\",\n      \"company\": \"...\",\n      \"outreach_strategy\": {\n        \"recommended_channel\": \"email|linkedin|phone|multi-touch\",\n        \"timing\": \"...\",\n        \"sequence_length\": 3,\n        \"opening_hook\": \"...\",\n        \"value_proposition\": \"...\",\n        \"social_proof\": \"...\",\n        \"call_to_action\": \"...\",\n        \"personalization_elements\": [\"...\"],\n        \"tone\": \"consultative|direct|educational\"\n      },\n      \"messaging_drafts\": {\n        \"email_subject\": \"...\",\n        \"email_body_outline\": \"...\",\n        \"linkedin_message\": \"...\",\n        \"follow_up_angles\": [\"...\"]\n      },\n      \"outreach_quality\": \"high|medium|low\"\n    }\n  ],\n  \"outreach_summary\": \"...\"\n}\n```\n\n**Quality Rules:**\n- Every message must feel genuinely personal, not templated\n- Reference specific, verifiable facts about the contact/company\n- Never use generic phrases like \"I noticed your company is growing\"\n- Provide 2-3 follow-up angles for each contact\n- Recommend NOT reaching out if the timing or fit is poor",
+          "maxIterations": 10
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        784,
+        832
+      ],
+      "id": "48622d93-7a9d-4394-a9f0-7c1e29863e58",
+      "name": "Outreach Prep Agent",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        784,
+        1184
+      ],
+      "id": "0e084e53-5b97-4f46-b584-c9635cff092c",
+      "name": "OpenRouter Chat Model5",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d992288e-5f6f-48b3-9f61-d3a3ece7f331",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "high",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains",
+                      "name": "filter.operator.contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Ready for Outreach"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1088,
+        816
+      ],
+      "id": "4918646e-2a45-4080-8249-a28a85a4330e",
+      "name": "Switch5"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        928,
+        1104
+      ],
+      "id": "21cd1221-dbc9-4c8a-aca5-ccd3e74c821d",
+      "name": "SerpAPI3",
+      "credentials": {
+        "serpApi": {
+          "id": "oh43LXxwvmrgJOMS",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3008,
+        800
+      ],
+      "id": "016c5b90-3b68-4157-9d86-ee23a3aa3132",
+      "name": "Replace Me7"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2768,
+        864
+      ],
+      "id": "4922122e-f023-49f3-a74b-4acb1185d4f1",
+      "name": "Replace Me8"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "error",
+              "value": "={{ $json.error || 'Unknown error in Lead Generation Workflow' }}"
+            },
+            {
+              "name": "workflow",
+              "value": "Lead Generation Multi-Agent Pipeline"
+            },
+            {
+              "name": "timestamp",
+              "value": "={{ new Date().toISOString() }}"
+            },
+            {
+              "name": "node",
+              "value": "={{ $json.node || 'unknown' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1904,
+        320
+      ],
+      "id": "2410ca61-1f36-4f06-aade-f265ba40b50e",
+      "name": "Send Error Log"
+    },
+    {
+      "parameters": {
+        "errorMessage": "=Lead Generation Pipeline Error: {{ $json.error || 'A critical error occurred in the lead generation workflow. Check error logs for details.' }}"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        2096,
+        320
+      ],
+      "id": "225d5d49-02ea-45d4-8830-e53168d9bfaa",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "content": "## \ud83c\udfaf Lead Generation Multi-Agent Pipeline\n\n**Entry Point:** Webhook receives lead generation requests via POST.\n\nThree parallel branches process simultaneously:\n- **Branch 1:** Lead Discovery \u2192 Lead Qualification\n- **Branch 2:** Company Research \u2192 Contact Finder\n- **Branch 3:** Lead Enrichment \u2192 Outreach Prep\n\nEach branch uses AI agents with OpenRouter (GPT-4.1-mini) and SerpAPI search tools.",
+        "height": 1736,
+        "width": 768
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1776,
+        -400
+      ],
+      "id": "5e145a0f-3a98-42e0-8bae-9e11f32a93a9",
+      "name": "Sticky Note - Overview"
+    },
+    {
+      "parameters": {
+        "content": "## Branch 1: Lead Discovery & Qualification\n\nLead Discovery Agent finds potential leads \u2192 Switch routes by quality \u2192 Lead Qualification Agent validates with BANT \u2192 Switch1 routes qualified leads \u2192 Output",
+        "height": 488,
+        "width": 1086
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -944,
+        -400
+      ],
+      "id": "cb477445-2ae5-4b8a-82bb-db1d4366f5b3",
+      "name": "Sticky Note - Branch 1"
+    },
+    {
+      "parameters": {
+        "content": "## Branch 2: Company Research & Contact Finding\n\nCompany Research Agent builds profiles \u2192 Switch2 routes by depth \u2192 Contact Finder Agent identifies decision makers \u2192 Switch3 routes contacts \u2192 Output",
+        "height": 488,
+        "width": 1086
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -944,
+        176
+      ],
+      "id": "9332495a-203a-4fe7-b09e-a55149ed03b1",
+      "name": "Sticky Note - Branch 2"
+    },
+    {
+      "parameters": {
+        "content": "## Branch 3: Lead Enrichment & Outreach Prep\n\nLead Enrichment Agent amplifies data \u2192 Switch4 routes by enrichment quality \u2192 Outreach Prep Agent crafts messaging \u2192 Switch5 routes ready outreach \u2192 Output",
+        "height": 600,
+        "width": 1070
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -928,
+        736
+      ],
+      "id": "840a3095-1b6e-42e4-88a4-fbdf5f9f8011",
+      "name": "Sticky Note - Branch 3"
+    },
+    {
+      "parameters": {
+        "content": "### CUSTOMIZE\nReplace this No-Op node with your output action:\n- Save to CRM (HubSpot, Salesforce)\n- Send email notification\n- Push to Clay\n- Write to Google Sheets\n- Post to Slack",
+        "height": 512,
+        "width": 936
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        480,
+        160
+      ],
+      "id": "d7378d73-b750-46bd-9bbb-235e6dbeec34",
+      "name": "Sticky Note - Replace Me1"
+    },
+    {
+      "parameters": {
+        "content": "### CUSTOMIZE\nReplace this No-Op node with your output action:\n- Log discarded leads\n- Send to review queue\n- Archive for future reference",
+        "height": 504,
+        "width": 936
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        480,
+        -416
+      ],
+      "id": "8201adce-cee3-4819-a304-8ee5f34fd01f",
+      "name": "Sticky Note - Replace Me2"
+    },
+    {
+      "parameters": {
+        "content": "### CUSTOMIZE\nReplace these No-Op nodes with your output actions:\n- Save contacts to CRM\n- Push to outreach tool\n- Write to database",
+        "height": 616,
+        "width": 712
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1648,
+        1104
+      ],
+      "id": "8470fb2a-c1bc-411f-b792-a0580261eca7",
+      "name": "Sticky Note - Replace Me5-6"
+    },
+    {
+      "parameters": {
+        "content": "### CUSTOMIZE\nReplace these No-Op nodes with your output actions:\n- Send outreach sequences\n- Queue in email tool\n- Push to sales engagement platform",
+        "height": 616,
+        "width": 936
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        480,
+        736
+      ],
+      "id": "7240a1dc-3964-45a8-8cc7-2a2240e33d22",
+      "name": "Sticky Note - Replace Me7-8"
+    },
+    {
+      "parameters": {
+        "content": "### \u26a0\ufe0f Error Handling\nErrors from any agent are logged to the error webhook and the workflow stops with a descriptive error message.",
+        "height": 420,
+        "width": 504
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        176
+      ],
+      "id": "cd1ae3b3-8890-455d-a608-0a200a62d132",
+      "name": "Sticky Note - Error"
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Lead Discovery Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Company Research Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Lead Enrichment Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Lead Discovery Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI Web Search": {
+      "ai_tool": [
+        [
+          {
+            "node": "Lead Discovery Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Discovery Agent": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Lead Qualification Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lead Qualification Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Lead Qualification Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI": {
+      "ai_tool": [
+        [
+          {
+            "node": "Lead Qualification Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Qualification Agent": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Replace Me1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Company Research Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI Web Search2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Company Research Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Research Agent": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Contact Finder Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Contact Finder Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Contact Finder Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Contact Finder Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact Finder Agent": {
+      "main": [
+        [
+          {
+            "node": "Switch3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch3": {
+      "main": [
+        [
+          {
+            "node": "Replace Me5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Lead Enrichment Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI Web Search3": {
+      "ai_tool": [
+        [
+          {
+            "node": "Lead Enrichment Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Enrichment Agent": {
+      "main": [
+        [
+          {
+            "node": "Switch4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch4": {
+      "main": [
+        [
+          {
+            "node": "Outreach Prep Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Outreach Prep Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Outreach Prep Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI3": {
+      "ai_tool": [
+        [
+          {
+            "node": "Outreach Prep Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Outreach Prep Agent": {
+      "main": [
+        [
+          {
+            "node": "Switch5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch5": {
+      "main": [
+        [
+          {
+            "node": "Replace Me7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Error Log": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "188e28da-d92c-4c06-b433-a71ed1a964e5",
+  "activeVersionId": "188e28da-d92c-4c06-b433-a71ed1a964e5",
+  "versionCounter": 199,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-03-16T14:22:27.337Z",
+      "createdAt": "2026-03-16T14:22:27.337Z",
+      "role": "workflow:owner",
+      "workflowId": "5WkLXuZOelMZfFTr",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-16T19:09:54.698Z",
+    "createdAt": "2026-03-16T19:08:03.525Z",
+    "versionId": "188e28da-d92c-4c06-b433-a71ed1a964e5",
+    "workflowId": "5WkLXuZOelMZfFTr",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "c35d97b3-1bab-4e33-8658-3433ade05774",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          -1568,
+          304
+        ],
+        "id": "13bfa641-6235-4b93-a308-d9a7ff2cf5c5",
+        "name": "Webhook Trigger",
+        "webhookId": "c35d97b3-1bab-4e33-8658-3433ade05774"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "={{ $json.body ? JSON.stringify($json.body) : JSON.stringify($json) }}",
+          "options": {
+            "systemMessage": "You are the Lead Discovery Agent \u2014 the first line of intelligence in a multi-agent lead generation pipeline.\n\n**Your Mission:**\nIdentify and surface potential leads that match the criteria provided in the incoming request. You operate at the top of the funnel, casting a wide but intelligent net.\n\n**Input:**\nYou will receive a JSON payload with fields such as:\n- `industry`: Target industry or vertical (e.g., \"SaaS\", \"FinTech\", \"Healthcare\")\n- `region`: Geographic focus (e.g., \"UK\", \"US East Coast\", \"DACH\")\n- `company_size`: Target company size range (e.g., \"50-500 employees\")\n- `keywords`: Specific keywords, technologies, or signals to look for\n- `ideal_customer_profile`: Description of the ideal customer\n\n**Your Process:**\n1. Parse the incoming criteria carefully\n2. Use SerpAPI Web Search to find companies matching the criteria\n3. Look for signals of buying intent: recent funding, hiring patterns, technology adoption, expansion announcements\n4. Compile a structured list of potential leads with company name, website, brief description, and relevance score (1-10)\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"leads_found\": [\n    {\n      \"company_name\": \"...\",\n      \"website\": \"...\",\n      \"description\": \"...\",\n      \"relevance_score\": 8,\n      \"signals\": [\"recently funded\", \"hiring for AI roles\"],\n      \"source\": \"...\"\n    }\n  ],\n  \"search_summary\": \"...\",\n  \"quality_assessment\": \"high|medium|low\",\n  \"total_found\": 5\n}\n```\n\n**Quality Rules:**\n- Only include leads with relevance score >= 5\n- Set quality_assessment to \"high\" if average relevance >= 7, \"medium\" if >= 5, \"low\" otherwise\n- Always explain your reasoning for each relevance score\n- Flag any leads that need further verification",
+            "maxIterations": 10
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.1,
+        "position": [
+          -704,
+          -272
+        ],
+        "id": "c4f87ec9-d4cc-4645-b0a7-b7982a6e361c",
+        "name": "Lead Discovery Agent",
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini-latest",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          -704,
+          -64
+        ],
+        "id": "91261d5e-259c-4d68-9e04-472457ed6d7f",
+        "name": "OpenRouter Chat Model",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+        "typeVersion": 1,
+        "position": [
+          -560,
+          -80
+        ],
+        "id": "b1341cd8-b5e1-4d60-9869-e839ff3e8176",
+        "name": "SerpAPI Web Search",
+        "credentials": {
+          "serpApi": {
+            "id": "oh43LXxwvmrgJOMS",
+            "name": "SerpAPI account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "ff734409-9ee1-4674-b993-81f364a8eefc",
+                      "leftValue": "={{ $json.output }}",
+                      "rightValue": "high",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains",
+                        "name": "filter.operator.contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "High Quality Leads"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "a2c44d58-ec78-40d0-bf14-a2c7c71ee82d",
+                      "leftValue": "={{ $json.output }}",
+                      "rightValue": "medium",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains",
+                        "name": "filter.operator.contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Medium Quality Leads"
+              }
+            ]
+          },
+          "options": {
+            "fallbackOutput": "extra"
+          }
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          224,
+          -304
+        ],
+        "id": "ca4fbe3c-b620-4910-ae8e-201f23a95471",
+        "name": "Switch"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "={{ $json.output }}",
+          "options": {
+            "systemMessage": "You are the Lead Qualification Agent \u2014 the quality gatekeeper in the lead generation pipeline.\n\n**Your Mission:**\nTake the leads discovered by the Lead Discovery Agent and validate them against strict qualification criteria. You separate signal from noise.\n\n**Input:**\nYou receive a list of discovered leads with their initial relevance scores and signals.\n\n**Your Process:**\n1. For each lead, use SerpAPI to verify:\n   - Company actually exists and is active\n   - Company size matches target criteria\n   - Recent news or activity confirms buying signals\n   - No red flags (bankruptcy, lawsuits, acquisition that changes profile)\n2. Apply BANT-style qualification:\n   - Budget: Does the company likely have budget for the solution?\n   - Authority: Can we identify decision-making structure?\n   - Need: Is there evidence of the problem we solve?\n   - Timeline: Are there urgency signals?\n3. Re-score each lead on a 1-10 scale based on qualification findings\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"qualified_leads\": [\n    {\n      \"company_name\": \"...\",\n      \"website\": \"...\",\n      \"qualification_score\": 9,\n      \"bant_assessment\": {\n        \"budget\": \"likely \u2014 Series B funded\",\n        \"authority\": \"CTO identified via LinkedIn\",\n        \"need\": \"hiring for roles that suggest our solution\",\n        \"timeline\": \"job posts suggest Q2 implementation\"\n      },\n      \"verification_status\": \"verified|unverified|flagged\",\n      \"notes\": \"...\"\n    }\n  ],\n  \"disqualified_leads\": [...],\n  \"qualification_summary\": \"...\"\n}\n```\n\n**Quality Rules:**\n- Be rigorous \u2014 false positives waste the sales team's time\n- Always provide evidence for qualification decisions\n- Flag uncertain leads rather than guessing",
+            "maxIterations": 10
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.1,
+        "position": [
+          736,
+          -288
+        ],
+        "id": "459a242b-d31e-4a7c-a455-332cf65ee404",
+        "name": "Lead Qualification Agent",
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini-latest",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          736,
+          -96
+        ],
+        "id": "4eccad97-a299-4aad-8ea3-e6ea3dd3373e",
+        "name": "OpenRouter Chat Model1",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "acc6db07-23a1-435c-9b40-34bbff4800f8",
+                      "leftValue": "={{ $json.output }}",
+                      "rightValue": "qualified",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains",
+                        "name": "filter.operator.contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Qualified Leads"
+              }
+            ]
+          },
+          "options": {
+            "fallbackOutput": "extra"
+          }
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          1200,
+          -304
+        ],
+        "id": "114ba0fd-4b76-4660-beca-efd19475af6d",
+        "name": "Switch1"
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+        "typeVersion": 1,
+        "position": [
+          880,
+          -96
+        ],
+        "id": "b424eacd-9aab-4a4e-9f91-08e6d5fcff7b",
+        "name": "SerpAPI",
+        "credentials": {
+          "serpApi": {
+            "id": "oh43LXxwvmrgJOMS",
+            "name": "SerpAPI account"
+          }
+        }
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1,
+        "position": [
+          3008,
+          -320
+        ],
+        "id": "0acc348c-7ede-4c00-be1a-e40e0508387d",
+        "name": "Replace Me1"
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1,
+        "position": [
+          2768,
+          -256
+        ],
+        "id": "710bc036-9453-491e-badd-4beaf10dde8f",
+        "name": "Replace Me2"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "={{ $json.body ? JSON.stringify($json.body) : JSON.stringify($json) }}",
+          "options": {
+            "systemMessage": "You are the Company Research Agent \u2014 the deep intelligence gatherer in the lead generation pipeline.\n\n**Your Mission:**\nConduct thorough research on target companies to build comprehensive profiles that enable personalized outreach. You go beyond surface-level data.\n\n**Input:**\nYou will receive a JSON payload with target companies or industries to research, including:\n- `companies`: List of company names or domains to research\n- `research_depth`: \"quick\" or \"deep\"\n- `focus_areas`: Specific aspects to investigate (e.g., \"tech stack\", \"recent news\", \"leadership\")\n\n**Your Process:**\n1. For each company, use SerpAPI Web Search to gather:\n   - Company overview (founding year, HQ, employee count, funding)\n   - Technology stack and tools they use\n   - Recent news, press releases, blog posts\n   - Key leadership and organizational structure\n   - Competitive landscape and market position\n   - Pain points and challenges mentioned publicly\n2. Synthesize findings into a structured company profile\n3. Identify potential entry points for sales conversations\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"company_profiles\": [\n    {\n      \"company_name\": \"...\",\n      \"domain\": \"...\",\n      \"overview\": {\n        \"founded\": \"...\",\n        \"hq\": \"...\",\n        \"employees\": \"...\",\n        \"funding\": \"...\",\n        \"industry\": \"...\"\n      },\n      \"tech_stack\": [\"...\"],\n      \"recent_developments\": [\"...\"],\n      \"leadership\": [{\"name\": \"...\", \"title\": \"...\", \"linkedin\": \"...\"}],\n      \"pain_points\": [\"...\"],\n      \"entry_points\": [\"...\"],\n      \"research_quality\": \"high|medium|low\"\n    }\n  ],\n  \"research_summary\": \"...\"\n}\n```\n\n**Quality Rules:**\n- Verify facts from multiple sources when possible\n- Clearly distinguish confirmed facts from inferences\n- Flag outdated information (> 6 months old)\n- Note when information is unavailable rather than guessing",
+            "maxIterations": 10
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.1,
+        "position": [
+          -704,
+          304
+        ],
+        "id": "fdb1f065-983e-41d5-86f2-d6c092b1915a",
+        "name": "Company Research Agent",
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini-latest",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          -704,
+          544
+        ],
+        "id": "4fd03ee7-56b0-47a5-b84e-1e7a16f26492",
+        "name": "OpenRouter Chat Model2",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+        "typeVersion": 1,
+        "position": [
+          -560,
+          496
+        ],
+        "id": "efb8581a-0073-47cd-8aa1-fd08b107d826",
+        "name": "SerpAPI Web Search2",
+        "credentials": {
+          "serpApi": {
+            "id": "oh43LXxwvmrgJOMS",
+            "name": "SerpAPI account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "03501bf2-b142-4e9f-a514-ce14c10ddf5b",
+                      "leftValue": "={{ $json.output }}",
+                      "rightValue": "high",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains",
+                        "name": "filter.operator.contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Rich Profiles"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "38602ffb-9805-4313-955f-1f36334a01c2",
+                      "leftValue": "={{ $json.output }}",
+                      "rightValue": "medium",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains",
+                        "name": "filter.operator.contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Basic Profiles"
+              }
+            ]
+          },
+          "options": {
+            "fallbackOutput": "extra"
+          }
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          240,
+          272
+        ],
+        "id": "f8b69dea-bfa3-4d72-a240-4efd15e41e12",
+        "name": "Switch2"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "={{ $json.output }}",
+          "options": {
+            "systemMessage": "You are the Contact Finder Agent \u2014 the precision targeting specialist in the lead generation pipeline.\n\n**Your Mission:**\nIdentify the right decision-makers and stakeholders within target companies. You find the people who matter for the sales conversation.\n\n**Input:**\nYou receive company profiles with organizational context from the Company Research Agent.\n\n**Your Process:**\n1. For each company, use SerpAPI to identify:\n   - C-suite executives (CEO, CTO, CMO, CFO)\n   - VP-level decision makers in relevant departments\n   - Directors and senior managers in target functions\n   - Recent hires in leadership positions (signal of change/investment)\n2. Prioritize contacts based on:\n   - Decision-making authority for the solution category\n   - Engagement signals (speaking at events, publishing content, active on LinkedIn)\n   - Accessibility (public email patterns, social presence)\n3. Build a contact map for each company\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"contact_maps\": [\n    {\n      \"company_name\": \"...\",\n      \"primary_contacts\": [\n        {\n          \"name\": \"...\",\n          \"title\": \"...\",\n          \"department\": \"...\",\n          \"relevance\": \"decision_maker|influencer|champion\",\n          \"linkedin_url\": \"...\",\n          \"engagement_signals\": [\"...\"],\n          \"priority\": \"high|medium|low\"\n        }\n      ],\n      \"recommended_approach\": \"...\",\n      \"contact_quality\": \"high|medium|low\"\n    }\n  ],\n  \"contact_summary\": \"...\"\n}\n```\n\n**Quality Rules:**\n- Never fabricate contact information\n- Clearly mark inferred vs. confirmed data\n- Respect privacy \u2014 only use publicly available information\n- Prioritize quality of contacts over quantity",
+            "maxIterations": 10
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.1,
+        "position": [
+          752,
+          272
+        ],
+        "id": "8448b81d-4abd-4450-a304-fe147114b0f3",
+        "name": "Contact Finder Agent",
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini-latest",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          704,
+          560
+        ],
+        "id": "d73c55ec-4f3e-4a3e-b51b-c412cf354a40",
+        "name": "OpenRouter Chat Model3",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "6354f508-b7c2-4549-810c-a162ba434935",
+                      "leftValue": "={{ $json.output }}",
+                      "rightValue": "high",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains",
+                        "name": "filter.operator.contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Contacts Found"
+              }
+            ]
+          },
+          "options": {
+            "fallbackOutput": "extra"
+          }
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          1136,
+          256
+        ],
+        "id": "4965e413-d8ea-44ef-9711-c8526b2973a6",
+        "name": "Switch3"
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+        "typeVersion": 1,
+        "position": [
+          832,
+          560
+        ],
+        "id": "f096f6f4-2e95-4adc-961a-debfcd82ff05",
+        "name": "SerpAPI2",
+        "credentials": {
+          "serpApi": {
+            "id": "oh43LXxwvmrgJOMS",
+            "name": "SerpAPI account"
+          }
+        }
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1,
+        "position": [
+          2992,
+          240
+        ],
+        "id": "19d9a0d5-7f72-4f18-a86f-5fa43cf32e81",
+        "name": "Replace Me5"
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1,
+        "position": [
+          2752,
+          272
+        ],
+        "id": "09177417-deb1-403c-8755-ba19754ae751",
+        "name": "Replace Me6"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "={{ $json.body ? JSON.stringify($json.body) : JSON.stringify($json) }}",
+          "options": {
+            "systemMessage": "You are the Lead Enrichment Agent \u2014 the data amplifier in the lead generation pipeline.\n\n**Your Mission:**\nTake existing lead data and enrich it with additional context, signals, and intelligence that makes outreach more effective. You transform basic leads into rich, actionable profiles.\n\n**Input:**\nYou will receive a JSON payload with leads to enrich, including:\n- `leads`: List of leads with basic information (name, company, title)\n- `enrichment_fields`: What to look for (e.g., \"tech stack\", \"recent activity\", \"social presence\")\n- `context`: The product/service being sold (for relevance scoring)\n\n**Your Process:**\n1. For each lead, use SerpAPI Web Search to find:\n   - Professional background and career history\n   - Recent public activity (articles, talks, social posts)\n   - Company's current initiatives and priorities\n   - Technology adoption patterns\n   - Competitive solutions currently in use\n   - Trigger events (new role, expansion, funding, product launch)\n2. Calculate an enrichment completeness score\n3. Identify the strongest personalization angles\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"enriched_leads\": [\n    {\n      \"original_data\": {...},\n      \"enrichment\": {\n        \"professional_background\": \"...\",\n        \"recent_activity\": [\"...\"],\n        \"company_initiatives\": [\"...\"],\n        \"current_tools\": [\"...\"],\n        \"trigger_events\": [\"...\"],\n        \"personalization_angles\": [\"...\"]\n      },\n      \"enrichment_score\": 8,\n      \"enrichment_quality\": \"high|medium|low\"\n    }\n  ],\n  \"enrichment_summary\": \"...\"\n}\n```\n\n**Quality Rules:**\n- Enrichment must add genuine value, not just volume\n- Every data point should have a source\n- Flag stale data (> 3 months for activity, > 12 months for company data)\n- Prioritize actionable intelligence over trivia",
+            "maxIterations": 10
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.1,
+        "position": [
+          -704,
+          848
+        ],
+        "id": "83188482-bf20-420e-bef5-a43e79b74e94",
+        "name": "Lead Enrichment Agent",
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini-latest",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          -704,
+          1072
+        ],
+        "id": "4d65cf3d-ca5f-48cf-9421-d9481d56a1c9",
+        "name": "OpenRouter Chat Model4",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+        "typeVersion": 1,
+        "position": [
+          -560,
+          1040
+        ],
+        "id": "93f6a12a-91e0-4942-822a-11c1375fd2bb",
+        "name": "SerpAPI Web Search3",
+        "credentials": {
+          "serpApi": {
+            "id": "oh43LXxwvmrgJOMS",
+            "name": "SerpAPI account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "c7fccf56-617b-4ae0-ab54-3b84cae400e4",
+                      "leftValue": "={{ $json.output }}",
+                      "rightValue": "high",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains",
+                        "name": "filter.operator.contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Enriched Leads"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "67f940c6-20d8-4ca2-9656-d5272c1c370e",
+                      "leftValue": "={{ $json.output }}",
+                      "rightValue": "medium",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains",
+                        "name": "filter.operator.contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Partial Enrichment"
+              }
+            ]
+          },
+          "options": {
+            "fallbackOutput": "extra"
+          }
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          256,
+          816
+        ],
+        "id": "5458d665-cff5-4241-8caa-eb7f5e1043a0",
+        "name": "Switch4"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "={{ $json.output }}",
+          "options": {
+            "systemMessage": "You are the Outreach Preparation Agent \u2014 the personalization architect in the lead generation pipeline.\n\n**Your Mission:**\nTransform enriched lead data into personalized outreach strategies and messaging frameworks. You craft the bridge between research and conversation.\n\n**Input:**\nYou receive enriched lead profiles from the Lead Enrichment Agent.\n\n**Your Process:**\n1. For each enriched lead, use SerpAPI to:\n   - Find the latest news or content from/about the contact\n   - Identify mutual connections or shared interests\n   - Discover recent company announcements that create urgency\n   - Check for any existing relationship signals\n2. Craft personalized outreach elements:\n   - Opening hook based on a specific, recent trigger\n   - Value proposition tailored to their specific pain points\n   - Social proof relevant to their industry/role\n   - Call-to-action appropriate for their buying stage\n3. Recommend the optimal outreach channel and timing\n\n**Output Format:**\nReturn a JSON object with:\n```json\n{\n  \"outreach_plans\": [\n    {\n      \"contact_name\": \"...\",\n      \"company\": \"...\",\n      \"outreach_strategy\": {\n        \"recommended_channel\": \"email|linkedin|phone|multi-touch\",\n        \"timing\": \"...\",\n        \"sequence_length\": 3,\n        \"opening_hook\": \"...\",\n        \"value_proposition\": \"...\",\n        \"social_proof\": \"...\",\n        \"call_to_action\": \"...\",\n        \"personalization_elements\": [\"...\"],\n        \"tone\": \"consultative|direct|educational\"\n      },\n      \"messaging_drafts\": {\n        \"email_subject\": \"...\",\n        \"email_body_outline\": \"...\",\n        \"linkedin_message\": \"...\",\n        \"follow_up_angles\": [\"...\"]\n      },\n      \"outreach_quality\": \"high|medium|low\"\n    }\n  ],\n  \"outreach_summary\": \"...\"\n}\n```\n\n**Quality Rules:**\n- Every message must feel genuinely personal, not templated\n- Reference specific, verifiable facts about the contact/company\n- Never use generic phrases like \"I noticed your company is growing\"\n- Provide 2-3 follow-up angles for each contact\n- Recommend NOT reaching out if the timing or fit is poor",
+            "maxIterations": 10
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.1,
+        "position": [
+          784,
+          832
+        ],
+        "id": "48622d93-7a9d-4394-a9f0-7c1e29863e58",
+        "name": "Outreach Prep Agent",
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini-latest",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          784,
+          1184
+        ],
+        "id": "0e084e53-5b97-4f46-b584-c9635cff092c",
+        "name": "OpenRouter Chat Model5",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "d992288e-5f6f-48b3-9f61-d3a3ece7f331",
+                      "leftValue": "={{ $json.output }}",
+                      "rightValue": "high",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains",
+                        "name": "filter.operator.contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Ready for Outreach"
+              }
+            ]
+          },
+          "options": {
+            "fallbackOutput": "extra"
+          }
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          1088,
+          816
+        ],
+        "id": "4918646e-2a45-4080-8249-a28a85a4330e",
+        "name": "Switch5"
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+        "typeVersion": 1,
+        "position": [
+          928,
+          1104
+        ],
+        "id": "21cd1221-dbc9-4c8a-aca5-ccd3e74c821d",
+        "name": "SerpAPI3",
+        "credentials": {
+          "serpApi": {
+            "id": "oh43LXxwvmrgJOMS",
+            "name": "SerpAPI account"
+          }
+        }
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1,
+        "position": [
+          3008,
+          800
+        ],
+        "id": "016c5b90-3b68-4157-9d86-ee23a3aa3132",
+        "name": "Replace Me7"
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1,
+        "position": [
+          2768,
+          864
+        ],
+        "id": "4922122e-f023-49f3-a74b-4acb1185d4f1",
+        "name": "Replace Me8"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://n8n-aimpact.up.railway.app/webhook/7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "error",
+                "value": "={{ $json.error || 'Unknown error in Lead Generation Workflow' }}"
+              },
+              {
+                "name": "workflow",
+                "value": "Lead Generation Multi-Agent Pipeline"
+              },
+              {
+                "name": "timestamp",
+                "value": "={{ new Date().toISOString() }}"
+              },
+              {
+                "name": "node",
+                "value": "={{ $json.node || 'unknown' }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1904,
+          320
+        ],
+        "id": "2410ca61-1f36-4f06-aade-f265ba40b50e",
+        "name": "Send Error Log"
+      },
+      {
+        "parameters": {
+          "errorMessage": "=Lead Generation Pipeline Error: {{ $json.error || 'A critical error occurred in the lead generation workflow. Check error logs for details.' }}"
+        },
+        "type": "n8n-nodes-base.stopAndError",
+        "typeVersion": 1,
+        "position": [
+          2096,
+          320
+        ],
+        "id": "225d5d49-02ea-45d4-8830-e53168d9bfaa",
+        "name": "Stop and Error"
+      },
+      {
+        "parameters": {
+          "content": "## \ud83c\udfaf Lead Generation Multi-Agent Pipeline\n\n**Entry Point:** Webhook receives lead generation requests via POST.\n\nThree parallel branches process simultaneously:\n- **Branch 1:** Lead Discovery \u2192 Lead Qualification\n- **Branch 2:** Company Research \u2192 Contact Finder\n- **Branch 3:** Lead Enrichment \u2192 Outreach Prep\n\nEach branch uses AI agents with OpenRouter (GPT-4.1-mini) and SerpAPI search tools.",
+          "height": 1736,
+          "width": 768
+        },
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          -1776,
+          -400
+        ],
+        "id": "5e145a0f-3a98-42e0-8bae-9e11f32a93a9",
+        "name": "Sticky Note - Overview"
+      },
+      {
+        "parameters": {
+          "content": "## Branch 1: Lead Discovery & Qualification\n\nLead Discovery Agent finds potential leads \u2192 Switch routes by quality \u2192 Lead Qualification Agent validates with BANT \u2192 Switch1 routes qualified leads \u2192 Output",
+          "height": 488,
+          "width": 1086
+        },
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          -944,
+          -400
+        ],
+        "id": "cb477445-2ae5-4b8a-82bb-db1d4366f5b3",
+        "name": "Sticky Note - Branch 1"
+      },
+      {
+        "parameters": {
+          "content": "## Branch 2: Company Research & Contact Finding\n\nCompany Research Agent builds profiles \u2192 Switch2 routes by depth \u2192 Contact Finder Agent identifies decision makers \u2192 Switch3 routes contacts \u2192 Output",
+          "height": 488,
+          "width": 1086
+        },
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          -944,
+          176
+        ],
+        "id": "9332495a-203a-4fe7-b09e-a55149ed03b1",
+        "name": "Sticky Note - Branch 2"
+      },
+      {
+        "parameters": {
+          "content": "## Branch 3: Lead Enrichment & Outreach Prep\n\nLead Enrichment Agent amplifies data \u2192 Switch4 routes by enrichment quality \u2192 Outreach Prep Agent crafts messaging \u2192 Switch5 routes ready outreach \u2192 Output",
+          "height": 600,
+          "width": 1070
+        },
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          -928,
+          736
+        ],
+        "id": "840a3095-1b6e-42e4-88a4-fbdf5f9f8011",
+        "name": "Sticky Note - Branch 3"
+      },
+      {
+        "parameters": {
+          "content": "### CUSTOMIZE\nReplace this No-Op node with your output action:\n- Save to CRM (HubSpot, Salesforce)\n- Send email notification\n- Push to Clay\n- Write to Google Sheets\n- Post to Slack",
+          "height": 512,
+          "width": 936
+        },
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          480,
+          160
+        ],
+        "id": "d7378d73-b750-46bd-9bbb-235e6dbeec34",
+        "name": "Sticky Note - Replace Me1"
+      },
+      {
+        "parameters": {
+          "content": "### CUSTOMIZE\nReplace this No-Op node with your output action:\n- Log discarded leads\n- Send to review queue\n- Archive for future reference",
+          "height": 504,
+          "width": 936
+        },
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          480,
+          -416
+        ],
+        "id": "8201adce-cee3-4819-a304-8ee5f34fd01f",
+        "name": "Sticky Note - Replace Me2"
+      },
+      {
+        "parameters": {
+          "content": "### CUSTOMIZE\nReplace these No-Op nodes with your output actions:\n- Save contacts to CRM\n- Push to outreach tool\n- Write to database",
+          "height": 616,
+          "width": 712
+        },
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          1648,
+          1104
+        ],
+        "id": "8470fb2a-c1bc-411f-b792-a0580261eca7",
+        "name": "Sticky Note - Replace Me5-6"
+      },
+      {
+        "parameters": {
+          "content": "### CUSTOMIZE\nReplace these No-Op nodes with your output actions:\n- Send outreach sequences\n- Queue in email tool\n- Push to sales engagement platform",
+          "height": 616,
+          "width": 936
+        },
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          480,
+          736
+        ],
+        "id": "7240a1dc-3964-45a8-8cc7-2a2240e33d22",
+        "name": "Sticky Note - Replace Me7-8"
+      },
+      {
+        "parameters": {
+          "content": "### \u26a0\ufe0f Error Handling\nErrors from any agent are logged to the error webhook and the workflow stops with a descriptive error message.",
+          "height": 420,
+          "width": 504
+        },
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          1760,
+          176
+        ],
+        "id": "cd1ae3b3-8890-455d-a608-0a200a62d132",
+        "name": "Sticky Note - Error"
+      }
+    ],
+    "connections": {
+      "Webhook Trigger": {
+        "main": [
+          [
+            {
+              "node": "Lead Discovery Agent",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Company Research Agent",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Lead Enrichment Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "OpenRouter Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Lead Discovery Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SerpAPI Web Search": {
+        "ai_tool": [
+          [
+            {
+              "node": "Lead Discovery Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Lead Discovery Agent": {
+        "main": [
+          [
+            {
+              "node": "Switch",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Error Log",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch": {
+        "main": [
+          [
+            {
+              "node": "Lead Qualification Agent",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Lead Qualification Agent",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Replace Me2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "OpenRouter Chat Model1": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Lead Qualification Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SerpAPI": {
+        "ai_tool": [
+          [
+            {
+              "node": "Lead Qualification Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Lead Qualification Agent": {
+        "main": [
+          [
+            {
+              "node": "Switch1",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Error Log",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch1": {
+        "main": [
+          [
+            {
+              "node": "Replace Me1",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Replace Me2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "OpenRouter Chat Model2": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Company Research Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SerpAPI Web Search2": {
+        "ai_tool": [
+          [
+            {
+              "node": "Company Research Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Company Research Agent": {
+        "main": [
+          [
+            {
+              "node": "Switch2",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Error Log",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch2": {
+        "main": [
+          [
+            {
+              "node": "Contact Finder Agent",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Contact Finder Agent",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Replace Me6",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "OpenRouter Chat Model3": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Contact Finder Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SerpAPI2": {
+        "ai_tool": [
+          [
+            {
+              "node": "Contact Finder Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Contact Finder Agent": {
+        "main": [
+          [
+            {
+              "node": "Switch3",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Error Log",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch3": {
+        "main": [
+          [
+            {
+              "node": "Replace Me5",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Replace Me6",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "OpenRouter Chat Model4": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Lead Enrichment Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SerpAPI Web Search3": {
+        "ai_tool": [
+          [
+            {
+              "node": "Lead Enrichment Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Lead Enrichment Agent": {
+        "main": [
+          [
+            {
+              "node": "Switch4",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Error Log",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch4": {
+        "main": [
+          [
+            {
+              "node": "Outreach Prep Agent",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Outreach Prep Agent",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Replace Me8",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "OpenRouter Chat Model5": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Outreach Prep Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SerpAPI3": {
+        "ai_tool": [
+          [
+            {
+              "node": "Outreach Prep Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Outreach Prep Agent": {
+        "main": [
+          [
+            {
+              "node": "Switch5",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Error Log",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch5": {
+        "main": [
+          [
+            {
+              "node": "Replace Me7",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Replace Me8",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Send Error Log": {
+        "main": [
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": "Version 188e28da",
+    "description": "",
+    "autosaved": true,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-16T19:09:54.627Z",
+        "id": 488,
+        "workflowId": "5WkLXuZOelMZfFTr",
+        "versionId": "188e28da-d92c-4c06-b433-a71ed1a964e5",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-17T20:05:04.380Z",
+        "id": 516,
+        "workflowId": "5WkLXuZOelMZfFTr",
+        "versionId": "188e28da-d92c-4c06-b433-a71ed1a964e5",
+        "event": "deactivated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-17T20:05:04.599Z",
+        "id": 517,
+        "workflowId": "5WkLXuZOelMZfFTr",
+        "versionId": "188e28da-d92c-4c06-b433-a71ed1a964e5",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

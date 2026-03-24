@@ -1,0 +1,377 @@
+{
+  "updatedAt": "2026-01-31T05:06:29.940Z",
+  "createdAt": "2026-01-30T21:29:16.974Z",
+  "id": "Byjud7xqwpKbBfqe",
+  "name": "\ud83d\udea8 Error Logging Hub - Centralized Error Tracking",
+  "description": null,
+  "active": false,
+  "isArchived": true,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "error-logging",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "@n8n/n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Parse incoming error data\nconst error = $input.first().json;\n\n// Extract error details\nconst errorData = {\n  timestamp: new Date().toISOString(),\n  workflowId: error.workflowId || 'unknown',\n  workflowName: error.workflowName || 'unknown',\n  errorMessage: error.errorMessage || 'No message',\n  errorCode: error.errorCode || 'UNKNOWN',\n  nodeId: error.nodeId || 'unknown',\n  nodeName: error.nodeName || 'unknown',\n  stackTrace: error.stackTrace || '',\n  executionId: error.executionId || '',\n  userId: error.userId || 'system',\n  severity: 'MEDIUM' // Default, will be calculated\n};\n\n// Categorize error severity\nconst message = errorData.errorMessage.toLowerCase();\nif (message.includes('critical') || message.includes('fatal') || message.includes('crash')) {\n  errorData.severity = 'CRITICAL';\n} else if (message.includes('error') || message.includes('failed')) {\n  errorData.severity = 'HIGH';\n} else if (message.includes('warning') || message.includes('timeout')) {\n  errorData.severity = 'MEDIUM';\n} else {\n  errorData.severity = 'LOW';\n}\n\nreturn errorData;"
+      },
+      "id": "parse-error",
+      "name": "Parse Error Data",
+      "type": "@n8n/n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        450,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "errorData",
+              "value": "={{ $json }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "log-to-webhook",
+      "name": "Log Error to Webhook",
+      "type": "@n8n/n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        650,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "comparator": "gt",
+              "value1": "={{ $json.severity === 'CRITICAL' ? 1 : 0 }}",
+              "value2": 0
+            }
+          ]
+        }
+      },
+      "id": "check-severity",
+      "name": "Check Severity",
+      "type": "@n8n/n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        850,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "channel": "#errors",
+        "text": "\ud83d\udea8 CRITICAL ERROR\n\nWorkflow: {{ $json.workflowName }}\nError: {{ $json.errorMessage }}\nNode: {{ $json.nodeName }}\nTime: {{ $json.timestamp }}"
+      },
+      "id": "slack-alert",
+      "name": "Send Slack Alert",
+      "type": "@n8n/n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [
+        1050,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "toEmail": "errors@aimpact.io",
+        "subject": "\ud83d\udea8 CRITICAL ERROR: {{ $json.workflowName }}",
+        "emailType": "html",
+        "htmlBody": "<h2>Critical Error Alert</h2>\n<p><strong>Workflow:</strong> {{ $json.workflowName }}</p>\n<p><strong>Error:</strong> {{ $json.errorMessage }}</p>\n<p><strong>Node:</strong> {{ $json.nodeName }}</p>\n<p><strong>Time:</strong> {{ $json.timestamp }}</p>"
+      },
+      "id": "email-alert",
+      "name": "Send Email Alert",
+      "type": "@n8n/n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [
+        1050,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "insert",
+        "table": "error_logs",
+        "columns": "workflow_id,workflow_name,error_message,error_code,node_id,node_name,severity,timestamp,execution_id,stack_trace",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldName": "workflow_id",
+              "fieldValue": "={{ $json.workflowId }}"
+            },
+            {
+              "fieldName": "workflow_name",
+              "fieldValue": "={{ $json.workflowName }}"
+            },
+            {
+              "fieldName": "error_message",
+              "fieldValue": "={{ $json.errorMessage }}"
+            },
+            {
+              "fieldName": "error_code",
+              "fieldValue": "={{ $json.errorCode }}"
+            },
+            {
+              "fieldName": "node_id",
+              "fieldValue": "={{ $json.nodeId }}"
+            },
+            {
+              "fieldName": "node_name",
+              "fieldValue": "={{ $json.nodeName }}"
+            },
+            {
+              "fieldName": "severity",
+              "fieldValue": "={{ $json.severity }}"
+            },
+            {
+              "fieldName": "timestamp",
+              "fieldValue": "={{ $json.timestamp }}"
+            },
+            {
+              "fieldName": "execution_id",
+              "fieldValue": "={{ $json.executionId }}"
+            },
+            {
+              "fieldName": "stack_trace",
+              "fieldValue": "={{ $json.stackTrace }}"
+            }
+          ]
+        }
+      },
+      "id": "store-in-database",
+      "name": "Store Error in Database",
+      "type": "@n8n/n8n-nodes-base.mysql",
+      "typeVersion": 1,
+      "position": [
+        650,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Generate remediation suggestions\nconst error = $json;\nconst suggestions = [];\n\nif (error.errorMessage.includes('timeout')) {\n  suggestions.push('Increase timeout duration');\n  suggestions.push('Check network connectivity');\n  suggestions.push('Retry with exponential backoff');\n}\n\nif (error.errorMessage.includes('authentication') || error.errorMessage.includes('401')) {\n  suggestions.push('Verify API credentials');\n  suggestions.push('Check token expiration');\n  suggestions.push('Refresh authentication');\n}\n\nif (error.errorMessage.includes('rate limit') || error.errorMessage.includes('429')) {\n  suggestions.push('Implement rate limiting');\n  suggestions.push('Add delay between requests');\n  suggestions.push('Use exponential backoff');\n}\n\nif (error.errorMessage.includes('not found') || error.errorMessage.includes('404')) {\n  suggestions.push('Verify resource exists');\n  suggestions.push('Check resource ID');\n  suggestions.push('Update resource reference');\n}\n\nreturn {\n  ...error,\n  remediationSuggestions: suggestions,\n  suggestedAction: suggestions.length > 0 ? suggestions[0] : 'Manual review required'\n};"
+      },
+      "id": "suggest-remediation",
+      "name": "Suggest Remediation",
+      "type": "@n8n/n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        850,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "update",
+        "table": "error_logs",
+        "where": "execution_id = '{{ $json.executionId }}'",
+        "updateFields": {
+          "fieldValues": [
+            {
+              "fieldName": "remediation_suggestions",
+              "fieldValue": "={{ JSON.stringify($json.remediationSuggestions) }}"
+            },
+            {
+              "fieldName": "suggested_action",
+              "fieldValue": "={{ $json.suggestedAction }}"
+            }
+          ]
+        }
+      },
+      "id": "update-with-suggestions",
+      "name": "Update with Suggestions",
+      "type": "@n8n/n8n-nodes-base.mysql",
+      "typeVersion": 1,
+      "position": [
+        1050,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Return success response\nreturn {\n  success: true,\n  message: 'Error logged successfully',\n  errorId: $json.executionId,\n  severity: $json.severity,\n  timestamp: $json.timestamp\n};"
+      },
+      "id": "success-response",
+      "name": "Success Response",
+      "type": "@n8n/n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1250,
+        300
+      ]
+    },
+    {
+      "name": "Respond to Webhook",
+      "type": "@n8n/n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        400
+      ],
+      "parameters": {
+        "responseCode": 200,
+        "responseBody": "={{ { success: true, errorId: $json.errorId, message: 'Error logged and processed' } }}"
+      },
+      "id": "8614a0ca-7444-451b-a931-aae9282d9698"
+    }
+  ],
+  "connections": {
+    "webhook-trigger": {
+      "main": [
+        [
+          {
+            "node": "parse-error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "parse-error": {
+      "main": [
+        [
+          {
+            "node": "log-to-webhook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "store-in-database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "log-to-webhook": {
+      "main": [
+        [
+          {
+            "node": "check-severity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check-severity": {
+      "main": [
+        [
+          {
+            "node": "slack-alert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "email-alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "suggest-remediation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "store-in-database": {
+      "main": [
+        [
+          {
+            "node": "suggest-remediation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "suggest-remediation": {
+      "main": [
+        [
+          {
+            "node": "update-with-suggestions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update-with-suggestions": {
+      "main": [
+        [
+          {
+            "node": "success-response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update with Suggestions": [
+      {
+        "node": "Respond to Webhook",
+        "type": "main",
+        "index": 0,
+        "source": 0
+      }
+    ]
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "8244d6b4-fc49-4c12-a272-a02fec1885ac",
+  "activeVersionId": null,
+  "versionCounter": 5,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-01-30T21:29:16.974Z",
+      "createdAt": "2026-01-30T21:29:16.974Z",
+      "role": "workflow:owner",
+      "workflowId": "Byjud7xqwpKbBfqe",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

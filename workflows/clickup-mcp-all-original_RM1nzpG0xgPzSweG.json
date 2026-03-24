@@ -1,0 +1,1300 @@
+{
+  "updatedAt": "2025-08-22T10:19:18.439Z",
+  "createdAt": "2025-08-21T14:35:25.970Z",
+  "id": "RM1nzpG0xgPzSweG",
+  "name": "ClickUp MCP (All Original)",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new task in ClickUp. AI-configurable parameters: List_ID (string) - the ID of the list to create task in; Task_Name (string) - task name; Task_Description (string) - task description; Assignees (string) - comma-separated user IDs; Priority (number) - priority level 1-4; Status (string) - task status; Due_Date (string) - due date in ISO format.",
+        "list": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('List_ID', '', 'string') }}",
+        "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Task_Name', '', 'string') }}",
+        "additionalFields": {
+          "assignees": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Assignees', '', 'string') }}",
+          "dueDate": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Due_Date', '', 'string') }}",
+          "priority": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Priority', '', 'number') }}",
+          "status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', '', 'string') }}"
+        }
+      },
+      "id": "5446ce15-e36f-4c7c-8324-afb577b59836",
+      "name": "createTask",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -400,
+        208
+      ],
+      "webhookId": "task-create-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a specific task. AI-configurable parameters: Task_ID (string) - the ID of the task to retrieve.",
+        "operation": "get"
+      },
+      "id": "106939df-bde8-4481-9a30-350735f79a59",
+      "name": "getTask",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -208,
+        208
+      ],
+      "webhookId": "task-get-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing task. AI-configurable parameters: Task_ID (string) - the ID of the task to update; Task_Name (string) - new task name; Task_Description (string) - new description; Assignees (string) - comma-separated user IDs; Priority (number) - priority level 1-4; Status (string) - new status.",
+        "operation": "update",
+        "updateFields": {
+          "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Task_Name', '', 'string') }}",
+          "priority": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Priority', '', 'number') }}",
+          "status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', '', 'string') }}"
+        }
+      },
+      "id": "bc27cab0-b692-408d-96d9-8be13701d68d",
+      "name": "updateTask",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        0,
+        208
+      ],
+      "webhookId": "task-update-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a task. AI-configurable parameters: Task_ID (string) - the ID of the task to delete.",
+        "operation": "delete"
+      },
+      "id": "8a7e0a21-4d0f-4b1c-a16e-d063786f0825",
+      "name": "deleteTask",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        208,
+        208
+      ],
+      "webhookId": "task-delete-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all tasks from a list or space. AI-configurable parameters: List_ID (string) - the ID of the list; Folder_ID (string) - the ID of the folder; Space_ID (string) - the ID of the space; Return_All (boolean) - whether to return all tasks; Include_Subtasks (boolean) - include subtasks; Include_Closed (boolean) - include closed tasks.",
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', '', 'boolean') }}",
+        "filters": {
+          "includeClosed": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Include_Closed', '', 'boolean') }}"
+        }
+      },
+      "id": "808ba151-fe8d-4023-8f03-81dc046d3ef7",
+      "name": "getAllTasks",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        400,
+        208
+      ],
+      "webhookId": "task-getall-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new list in ClickUp. AI-configurable parameters: Folder_ID (string) - the ID of the folder to create list in; List_Name (string) - list name; List_Content (string) - list description.",
+        "resource": "list",
+        "operation": "create",
+        "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('List_Name', '', 'string') }}",
+        "additionalFields": {
+          "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('List_Content', '', 'string') }}"
+        }
+      },
+      "id": "c61f2365-431b-4a6c-9db1-e460dfe33838",
+      "name": "createList",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -400,
+        400
+      ],
+      "webhookId": "list-create-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a specific list. AI-configurable parameters: List_ID (string) - the ID of the list to retrieve.",
+        "resource": "list",
+        "operation": "get"
+      },
+      "id": "b0eb8b90-dee3-462f-af10-e4bb8e5486a3",
+      "name": "getList",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -208,
+        400
+      ],
+      "webhookId": "list-get-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing list. AI-configurable parameters: List_ID (string) - the ID of the list to update; List_Name (string) - new list name; List_Content (string) - new description.",
+        "resource": "list",
+        "operation": "update",
+        "updateFields": {
+          "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('List_Content', '', 'string') }}",
+          "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('List_Name', '', 'string') }}"
+        }
+      },
+      "id": "1b19bf32-e89b-4540-8351-1ca6ab8acb89",
+      "name": "updateList",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "list-update-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a list. AI-configurable parameters: List_ID (string) - the ID of the list to delete.",
+        "resource": "list",
+        "operation": "delete"
+      },
+      "id": "79f46079-14f1-4436-988b-78c6ec6fd5d9",
+      "name": "deleteList",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        208,
+        400
+      ],
+      "webhookId": "list-delete-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all lists from a folder or space. AI-configurable parameters: Folder_ID (string) - the ID of the folder; Space_ID (string) - the ID of the space; Return_All (boolean) - whether to return all lists; Include_Archived (boolean) - include archived lists.",
+        "resource": "list",
+        "operation": "getAll",
+        "filters": {
+          "archived": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Include_Archived', '', 'boolean') }}"
+        }
+      },
+      "id": "ab301a61-6aac-4a61-bc9a-893021edd625",
+      "name": "getAllLists",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        400,
+        400
+      ],
+      "webhookId": "list-getall-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new folder in ClickUp. AI-configurable parameters: Space_ID (string) - the ID of the space to create folder in; Folder_Name (string) - folder name.",
+        "resource": "folder",
+        "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Folder_Name', '', 'string') }}"
+      },
+      "id": "47b343af-95d9-4edf-9c57-5e301a0a503d",
+      "name": "createFolder",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -400,
+        608
+      ],
+      "webhookId": "folder-create-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a specific folder. AI-configurable parameters: Folder_ID (string) - the ID of the folder to retrieve.",
+        "resource": "folder",
+        "operation": "get"
+      },
+      "id": "2f0ec3ce-9b02-4d6d-a2c4-6081786a6c75",
+      "name": "getFolder",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -208,
+        608
+      ],
+      "webhookId": "folder-get-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing folder. AI-configurable parameters: Folder_ID (string) - the ID of the folder to update; Folder_Name (string) - new folder name.",
+        "resource": "folder",
+        "operation": "update",
+        "updateFields": {
+          "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Folder_Name', '', 'string') }}"
+        }
+      },
+      "id": "21898977-4ba9-4ace-a059-eb3be9a32a96",
+      "name": "updateFolder",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        0,
+        608
+      ],
+      "webhookId": "folder-update-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a folder. AI-configurable parameters: Folder_ID (string) - the ID of the folder to delete.",
+        "resource": "folder",
+        "operation": "delete"
+      },
+      "id": "cbf37378-f37d-47f0-9e97-5f2436fc31c9",
+      "name": "deleteFolder",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        208,
+        608
+      ],
+      "webhookId": "folder-delete-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all folders from a space. AI-configurable parameters: Space_ID (string) - the ID of the space; Return_All (boolean) - whether to return all folders; Include_Archived (boolean) - include archived folders.",
+        "resource": "folder",
+        "operation": "getAll",
+        "filters": {
+          "archived": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Include_Archived', '', 'boolean') }}"
+        }
+      },
+      "id": "c0664123-bea3-4d5e-aad7-45dbf08e210d",
+      "name": "getAllFolders",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        400,
+        608
+      ],
+      "webhookId": "folder-getall-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a comment on a task. AI-configurable parameters: Task_ID (string) - the ID of the task to comment on; Comment_Text (string) - the comment content; Assignee (string) - user ID to assign; Resolved (boolean) - whether comment is resolved.",
+        "resource": "comment",
+        "commentText": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Comment_Text', '', 'string') }}",
+        "additionalFields": {
+          "assignee": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Assignee', '', 'string') }}"
+        }
+      },
+      "id": "9025fa1c-a8c8-4aa6-a476-03f022749043",
+      "name": "createComment",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -400,
+        800
+      ],
+      "webhookId": "comment-create-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing comment. AI-configurable parameters: Comment_ID (string) - the ID of the comment to update; Comment_Text (string) - new comment content; Resolved (boolean) - whether comment is resolved.",
+        "resource": "comment",
+        "operation": "update",
+        "updateFields": {
+          "commentText": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Comment_Text', '', 'string') }}",
+          "resolved": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Resolved', '', 'boolean') }}"
+        }
+      },
+      "id": "58fb8da7-70e0-4ca5-9956-8aa680245996",
+      "name": "updateComment",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -208,
+        800
+      ],
+      "webhookId": "comment-update-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a comment. AI-configurable parameters: Comment_ID (string) - the ID of the comment to delete.",
+        "resource": "comment",
+        "operation": "delete"
+      },
+      "id": "cdadee5d-eccd-482f-8030-8fddc1eab258",
+      "name": "deleteComment",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        0,
+        800
+      ],
+      "webhookId": "comment-delete-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all comments for a task. AI-configurable parameters: Task_ID (string) - the ID of the task; Return_All (boolean) - whether to return all comments.",
+        "resource": "comment",
+        "operation": "getAll"
+      },
+      "id": "5e85bc9b-f8b8-4194-aade-bc6db2198ef0",
+      "name": "getAllComments",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        208,
+        800
+      ],
+      "webhookId": "comment-getall-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a time entry for a task. AI-configurable parameters: Task_ID (string) - the ID of the task; Duration (number) - time duration in milliseconds; Description (string) - time entry description; Start_Time (string) - start time in Unix timestamp.",
+        "resource": "timeEntry",
+        "duration": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Duration', '', 'number') }}",
+        "additionalFields": {
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', '', 'string') }}"
+        }
+      },
+      "id": "84cb3385-ca49-4ab8-87c8-f7677d3f3b62",
+      "name": "createTimeEntry",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -400,
+        1008
+      ],
+      "webhookId": "timeentry-create-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a time entry. AI-configurable parameters: Team_ID (string) - the team ID; Timer_ID (string) - the ID of the time entry to retrieve.",
+        "resource": "timeEntry",
+        "operation": "get"
+      },
+      "id": "60dcd173-15c7-47b5-bba6-428cfb15424d",
+      "name": "getTimeEntry",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -208,
+        1008
+      ],
+      "webhookId": "timeentry-get-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update a time entry. AI-configurable parameters: Team_ID (string) - the team ID; Timer_ID (string) - the ID of the time entry to update; Description (string) - new description; Duration (number) - new duration in milliseconds.",
+        "resource": "timeEntry",
+        "operation": "update",
+        "updateFields": {
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', '', 'string') }}",
+          "duration": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Duration', '', 'number') }}"
+        }
+      },
+      "id": "33abf680-5482-4619-8b9a-7b964b74028c",
+      "name": "updateTimeEntry",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        0,
+        1008
+      ],
+      "webhookId": "timeentry-update-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a time entry. AI-configurable parameters: Team_ID (string) - the team ID; Timer_ID (string) - the ID of the time entry to delete.",
+        "resource": "timeEntry",
+        "operation": "delete"
+      },
+      "id": "41f7e41a-8054-4d17-8230-955f3303a38b",
+      "name": "deleteTimeEntry",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        208,
+        1008
+      ],
+      "webhookId": "timeentry-delete-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Start a time tracker for a task. AI-configurable parameters: Task_ID (string) - the ID of the task to start timing; Team_ID (string) - the team ID; Description (string) - time entry description.",
+        "resource": "timeEntry",
+        "operation": "start",
+        "additionalFields": {
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', '', 'string') }}"
+        }
+      },
+      "id": "73e45c80-ce45-410c-a2c7-f77f7de3dad1",
+      "name": "startTimeEntry",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        400,
+        1008
+      ],
+      "webhookId": "timeentry-start-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Stop the currently running time tracker. AI-configurable parameters: Team_ID (string) - the team ID.",
+        "resource": "timeEntry",
+        "operation": "stop"
+      },
+      "id": "78d28110-e368-4078-9b23-76014ed121c3",
+      "name": "stopTimeEntry",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -400,
+        1200
+      ],
+      "webhookId": "timeentry-stop-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all time entries for a team or task. AI-configurable parameters: Team_ID (string) - the team ID; Task_ID (string) - optional task ID to filter; Return_All (boolean) - whether to return all entries.",
+        "resource": "timeEntry",
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', '', 'boolean') }}",
+        "filters": {}
+      },
+      "id": "e5b42ba9-2769-418b-bf94-0a30d55d54cd",
+      "name": "getAllTimeEntries",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -208,
+        1200
+      ],
+      "webhookId": "timeentry-getall-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new goal. AI-configurable parameters: Team_ID (string) - the team ID; Goal_Name (string) - goal name; Due_Date (string) - due date in Unix timestamp; Goal_Description (string) - goal description; Multiple_Owners (boolean) - whether goal has multiple owners; Owners (string) - comma-separated owner IDs; Color (string) - goal color.",
+        "resource": "goal",
+        "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Goal_Name', '', 'string') }}",
+        "additionalFields": {
+          "color": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Color', '', 'string') }}",
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Goal_Description', '', 'string') }}",
+          "multipleOwners": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Multiple_Owners', '', 'boolean') }}",
+          "owners": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Owners', '', 'string') }}"
+        }
+      },
+      "id": "e5086457-aad0-4334-bbf5-e27b61a99b4d",
+      "name": "createGoal",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        0,
+        1200
+      ],
+      "webhookId": "goal-create-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a specific goal. AI-configurable parameters: Goal_ID (string) - the ID of the goal to retrieve.",
+        "resource": "goal",
+        "operation": "get"
+      },
+      "id": "1b8ccdfe-98a4-452c-9f6e-70d7ec1f1098",
+      "name": "getGoal",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        208,
+        1200
+      ],
+      "webhookId": "goal-get-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing goal. AI-configurable parameters: Goal_ID (string) - the ID of the goal to update; Goal_Name (string) - new goal name; Due_Date (string) - new due date; Goal_Description (string) - new description; Color (string) - new color.",
+        "resource": "goal",
+        "operation": "update",
+        "updateFields": {
+          "color": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Color', '', 'string') }}",
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Goal_Description', '', 'string') }}",
+          "dueDate": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Due_Date', '', 'string') }}",
+          "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Goal_Name', '', 'string') }}"
+        }
+      },
+      "id": "79e138cb-a92f-4123-9b71-3932cee9cb2e",
+      "name": "updateGoal",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        400,
+        1200
+      ],
+      "webhookId": "goal-update-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a goal. AI-configurable parameters: Goal_ID (string) - the ID of the goal to delete.",
+        "resource": "goal",
+        "operation": "delete"
+      },
+      "id": "36659c88-dd6d-4a3e-b570-b2715d93ffe9",
+      "name": "deleteGoal",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -400,
+        1408
+      ],
+      "webhookId": "goal-delete-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all goals for a team. AI-configurable parameters: Team_ID (string) - the team ID; Return_All (boolean) - whether to return all goals.",
+        "resource": "goal",
+        "operation": "getAll"
+      },
+      "id": "e91e0146-7913-4b49-b23e-550f593d5999",
+      "name": "getAllGoals",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -208,
+        1408
+      ],
+      "webhookId": "goal-getall-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a checklist for a task. AI-configurable parameters: Task_ID (string) - the ID of the task; Checklist_Name (string) - checklist name.",
+        "resource": "checklist",
+        "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Checklist_Name', '', 'string') }}"
+      },
+      "id": "e58007b5-f3d8-4854-ab19-ad8e56077ad0",
+      "name": "createChecklist",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        0,
+        1408
+      ],
+      "webhookId": "checklist-create-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update a checklist. AI-configurable parameters: Checklist_ID (string) - the ID of the checklist to update; Checklist_Name (string) - new checklist name.",
+        "resource": "checklist",
+        "operation": "update",
+        "updateFields": {
+          "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Checklist_Name', '', 'string') }}"
+        }
+      },
+      "id": "2af34b6e-fd3a-41b9-95a9-0fd78eed02a2",
+      "name": "updateChecklist",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        208,
+        1408
+      ],
+      "webhookId": "checklist-update-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a checklist. AI-configurable parameters: Checklist_ID (string) - the ID of the checklist to delete.",
+        "resource": "checklist",
+        "operation": "delete"
+      },
+      "id": "3b24fb7f-84c7-4f81-a3ed-6c876ff98e7d",
+      "name": "deleteChecklist",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        400,
+        1408
+      ],
+      "webhookId": "checklist-delete-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Add a tag to a task. AI-configurable parameters: Task_ID (string) - the ID of the task; Tag_Name (string) - the tag name to add.",
+        "resource": "taskTag",
+        "taskId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Task_ID', '', 'string') }}",
+        "tagName": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Tag_Name', '', 'string') }}",
+        "additionalFields": {}
+      },
+      "id": "ad0f4ce2-de0e-4885-900f-5d2cb816e0ae",
+      "name": "addTaskTag",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -400,
+        1600
+      ],
+      "webhookId": "tasktag-add-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Remove a tag from a task. AI-configurable parameters: Task_ID (string) - the ID of the task; Tag_Name (string) - the tag name to remove.",
+        "resource": "taskTag",
+        "operation": "remove",
+        "taskId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Task_ID', '', 'string') }}",
+        "tagName": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Tag_Name', '', 'string') }}",
+        "additionalFields": {}
+      },
+      "id": "61b16f9c-2175-4b41-9c41-5c5337c5b1eb",
+      "name": "removeTaskTag",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        -208,
+        1600
+      ],
+      "webhookId": "tasktag-remove-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a space tag. AI-configurable parameters: Space_ID (string) - the ID of the space; Tag_Name (string) - tag name; Tag_Color (string) - tag color.",
+        "resource": "spaceTag",
+        "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Tag_Name', '', 'string') }}"
+      },
+      "id": "d2adbc07-58ed-45c3-b655-97ebd3dd882b",
+      "name": "createSpaceTag",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        0,
+        1600
+      ],
+      "webhookId": "spacetag-create-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all space tags. AI-configurable parameters: Space_ID (string) - the ID of the space.",
+        "resource": "spaceTag",
+        "operation": "getAll"
+      },
+      "id": "90806f92-a407-4041-b2a1-13913d86366f",
+      "name": "getAllSpaceTags",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        208,
+        1600
+      ],
+      "webhookId": "spacetag-getall-webhook-01",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Task Management Tools\n\nComplete CRUD operations for ClickUp tasks including creation, retrieval, updates, and deletion.",
+        "height": 280,
+        "width": 900
+      },
+      "id": "6c2f8a86-ea57-4d74-a62f-92f3fc45fb80",
+      "name": "Task Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        112
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## List Management Tools\n\nManage ClickUp lists with full CRUD operations.",
+        "height": 280,
+        "width": 900,
+        "color": 4
+      },
+      "id": "a610f504-b675-4d16-b345-dced6fcd44f9",
+      "name": "List Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        304
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Folder Management Tools\n\nManage ClickUp folders and organizational structure.",
+        "height": 280,
+        "width": 900,
+        "color": 5
+      },
+      "id": "81b9dcc1-1d4d-4cbe-b786-3d0af15fa94c",
+      "name": "Folder Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        512
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Comment & Communication Tools\n\nManage task comments and team communication.",
+        "height": 280,
+        "width": 700,
+        "color": 6
+      },
+      "id": "9d1bc9de-1026-4a66-9f0c-da53e8753bcc",
+      "name": "Comment Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        704
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Time Tracking Tools\n\nComprehensive time tracking and management functionality.",
+        "height": 280,
+        "width": 900,
+        "color": 7
+      },
+      "id": "3a3e9ed3-f5a0-448d-b64b-8fa06326693c",
+      "name": "Time Tracking Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        912
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Goal Management Tools\n\nManage team goals and key results tracking.",
+        "height": 280,
+        "width": 900,
+        "color": 3
+      },
+      "id": "f9e9a694-10bf-473b-875c-b3b015122f2f",
+      "name": "Goal Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        1104
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Additional Tools\n\nChecklists, tags, and other ClickUp utilities.",
+        "height": 280,
+        "width": 900,
+        "color": 2
+      },
+      "id": "cd37e584-e9df-42e7-9eed-24ca70debf05",
+      "name": "Additional Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        1312
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "path": "clickup-comprehensive"
+      },
+      "id": "a4b108e1-6da2-4e45-9561-a4a9dd839088",
+      "name": "ClickUp MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "clickup-mcp-server-webhook",
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "createTask": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getTask": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateTask": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteTask": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllTasks": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createList": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getList": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateList": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteList": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllLists": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createFolder": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getFolder": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateFolder": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteFolder": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllFolders": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createComment": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateComment": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteComment": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllComments": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createTimeEntry": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getTimeEntry": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateTimeEntry": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteTimeEntry": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "startTimeEntry": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "stopTimeEntry": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllTimeEntries": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createGoal": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getGoal": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateGoal": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteGoal": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllGoals": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createChecklist": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateChecklist": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteChecklist": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addTaskTag": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "removeTaskTag": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createSpaceTag": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllSpaceTags": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "c9ef0491-7d88-406c-bbd6-74586e37468a",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-08-21T14:35:25.970Z",
+      "createdAt": "2025-08-21T14:35:25.970Z",
+      "role": "workflow:owner",
+      "workflowId": "RM1nzpG0xgPzSweG",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

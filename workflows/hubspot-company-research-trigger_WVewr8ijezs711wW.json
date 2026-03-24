@@ -1,0 +1,293 @@
+{
+  "updatedAt": "2026-01-27T03:01:02.663Z",
+  "createdAt": "2025-09-30T17:06:03.370Z",
+  "id": "WVewr8ijezs711wW",
+  "name": "Hubspot Company Research Trigger",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/aimpact-master-ai-agent",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "Hubspot_Deal_ID",
+              "value": "={{ $('HubSpot Trigger - Status Change \\'Deal Won\\'').item.json.dealId }}"
+            },
+            {
+              "name": "Source_Trigger",
+              "value": "=Hubspot's Deal is Closed and Won"
+            },
+            {
+              "name": "Your_Purpose",
+              "value": "=Send Project's Brief Form Link to the Client, via Email. "
+            },
+            {
+              "name": "Your_Action_Items",
+              "value": "=1. Get Husbpot's Deal Details (using Deal ID), and fetch the its associated Contact Information (either Contact or Company). \n2. Get Hubspot's Contact (or Company) Information (using their ID), and fetch the Name, Email, and other Persoanlized Data. \n\n3. Send Personalized Email to the Client. Ask for Next Steps, send Project's Brief submission form link \"https://tally.so/r/wvZekd\" (as hypertext). \n\n\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -368,
+        16
+      ],
+      "id": "197dbc52-0ffd-4006-83be-1f2858120011",
+      "name": "Send Webhook to our AIMPACT Agent",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "eventsUi": {
+          "eventValues": [
+            {
+              "name": "deal.propertyChange",
+              "property": "amount"
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.hubspotTrigger",
+      "typeVersion": 1,
+      "position": [
+        -896,
+        16
+      ],
+      "id": "7c5d1ba7-00a2-4b62-ae58-a690c867b593",
+      "name": "HubSpot Trigger - Status Change 'Deal Won'",
+      "webhookId": "97c37e68-2088-4aac-af55-6c8cd39787c8",
+      "credentials": {
+        "hubspotDeveloperApi": {
+          "id": "WC2Pgfqg8ucv2RYO",
+          "name": "HubSpot Developer account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "71fd956b-083c-4e37-bef8-526e2f488629",
+              "leftValue": "={{ $json.propertyValue }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -656,
+        144
+      ],
+      "id": "fefb4449-887a-4b8b-9cb9-8e2c0df3b779",
+      "name": "If Deal is Won",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A",
+          "mode": "list",
+          "cachedResultName": "AIMPACT Agent Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "={{ $json.status }}",
+            "Message": "={{ $json.message }}",
+            "Processed_by": "={{ $json.processed_by }}",
+            "Timestamp": "={{ $json.timestamp }}",
+            "Event Type": "={{ $json.event_type }}",
+            "Actions Taken": "={{ $json.actions_taken }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Processed_by",
+              "displayName": "Processed_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Event Type",
+              "displayName": "Event Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Actions Taken",
+              "displayName": "Actions Taken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -128,
+        16
+      ],
+      "id": "08ec8de8-822e-4088-a8ee-04c6cf013e0a",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fI0KfLx3FnqhmRdp",
+          "name": "Google Sheets account 2"
+        }
+      },
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "HubSpot Trigger - Status Change 'Deal Won'": {
+      "main": [
+        [
+          {
+            "node": "If Deal is Won",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Deal is Won": {
+      "main": [
+        [
+          {
+            "node": "Send Webhook to our AIMPACT Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Webhook to our AIMPACT Agent": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "391f4f42-fdd4-47e3-8083-845889ab8f89",
+  "activeVersionId": null,
+  "versionCounter": 5,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-09-30T17:06:03.370Z",
+      "createdAt": "2025-09-30T17:06:03.370Z",
+      "role": "workflow:owner",
+      "workflowId": "WVewr8ijezs711wW",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

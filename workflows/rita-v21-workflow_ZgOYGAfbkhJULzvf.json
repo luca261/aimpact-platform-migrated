@@ -1,0 +1,317 @@
+{
+  "updatedAt": "2026-03-12T13:25:04.560Z",
+  "createdAt": "2026-01-31T05:16:38.320Z",
+  "id": "ZgOYGAfbkhJULzvf",
+  "name": "RITA V2.1 - workflow",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rita-v2-validate",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -48,
+        832
+      ],
+      "id": "13318e81-c95e-498b-b38d-64092b7defab",
+      "name": "Webhook Trigger",
+      "webhookId": "8b1433d8-e73d-4b7c-8960-f281f2a1d1c3"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract and validate input\nconst body = $input.item.json.body || $input.item.json;\nconst content = body.content;\nconst client = body.client || 'commonnet';\nconst language = body.language || 'en';\nconst conversationId = body.conversationId || `conv_${Date.now()}`;\n\nif (!content) {\n  throw new Error('Missing required field: content');\n}\n\n// Embedded voice rules (always available)\nconst voiceRules = [\n  {\n    category: 'thirdPersonVoice',\n    severity: 'high',\n    rule: \"Never use 'we', 'our', 'us', 'you', 'your'. Always use third-person: 'CommonNet', 'the team', 'organizations'.\",\n    examples: [\n      { violation: \"At CommonNet, we partner with organizations\", correct: \"CommonNet partners with organizations\" }\n    ]\n  },\n  {\n    category: 'commercialLanguage',\n    severity: 'high',\n    rule: \"Avoid marketing jargon and buzzwords: 'bedrock of ambition', 'drives progress', 'craft bespoke', 'comprehensive suite', 'seamlessly', 'empower'.\",\n    examples: [\n      { violation: \"CommonNet delivers the bedrock of digital ambition\", correct: \"CommonNet delivers reliable digital infrastructure\" }\n    ]\n  },\n  {\n    category: 'absoluteGuarantees',\n    severity: 'high',\n    rule: \"Never make absolute guarantees. Forbidden: 'guarantee', 'ensure', 'always', 'never' (in promises), '100%', 'completely'. Use: 'designed to', 'supports', 'aims to'.\",\n    examples: [\n      { violation: \"We guarantee consistent bandwidth\", correct: \"Designed to provide consistent bandwidth\" }\n    ]\n  },\n  {\n    category: 'partnershipPositioning',\n    severity: 'medium',\n    rule: \"CommonNet is an infrastructure partner, not a vendor. Avoid: 'offerings', 'solutions', 'services', 'packages'. Use: 'infrastructure', 'capabilities', 'partnership'.\",\n    examples: [\n      { violation: \"CommonNet offers connectivity solutions\", correct: \"CommonNet provides connectivity infrastructure\" }\n    ]\n  },\n  {\n    category: 'infrastructureOwnership',\n    severity: 'medium',\n    rule: \"Emphasize physical infrastructure ownership. CommonNet owns data centers in Pisa and Massarosa, Italy. Emphasize Italian territory and GDPR/ACN compliance.\",\n    examples: [\n      { violation: \"CommonNet provides cloud services\", correct: \"CommonNet operates data centers in Pisa and Massarosa, providing cloud infrastructure from Italian-owned facilities\" }\n    ]\n  }\n];\n\n// Build validation prompt\nconst validationPrompt = `You are RITA (Rigorous Integrity & Tone Auditor), a specialized content validation system for CommonNet's brand voice.\n\n**Your task:** Analyze the following content and identify violations in these categories:\n\n1. **thirdPersonVoice** - Using 'we', 'our', 'you', 'your' instead of third-person\n2. **commercialLanguage** - Marketing jargon, buzzwords, superlatives\n3. **absoluteGuarantees** - Absolute promises ('guarantee', 'ensure', 'always')\n4. **partnershipPositioning** - Vendor language instead of partnership language\n5. **infrastructureOwnership** - Missing emphasis on physical infrastructure ownership\n\n**CommonNet Voice Rules:**\n\n${voiceRules.map(r => `### ${r.category} (Severity: ${r.severity})\\n${r.rule}\\n\\nExamples:\\n${r.examples.map(e => `- Violation: \"${e.violation}\"\\n  Correct: \"${e.correct}\"`).join('\\n')}`).join('\\n\\n')}\n\n**Content to validate:**\n\n${content}\n\n**Output format (JSON):**\n{\n  \"confidenceScore\": 0-100,\n  \"violations\": {\n    \"thirdPersonVoice\": [\n      {\n        \"text\": \"exact quoted text\",\n        \"reason\": \"why this violates third-person voice\",\n        \"severity\": \"high|medium|low\",\n        \"suggestion\": \"corrected version\"\n      }\n    ],\n    \"commercialLanguage\": [],\n    \"absoluteGuarantees\": [],\n    \"partnershipPositioning\": [],\n    \"infrastructureOwnership\": []\n  },\n  \"summary\": \"brief overall assessment\"\n}`;\n\nreturn {\n  content,\n  client,\n  language,\n  conversationId,\n  validationPrompt,\n  timestamp: new Date().toISOString(),\n  voiceRulesCount: voiceRules.length\n};"
+      },
+      "id": "d75d8fd5-b921-4e9c-9e88-b5898b3943ed",
+      "name": "Prepare Validation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        832
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "anthropic/claude-3.5-sonnet"
+            },
+            {
+              "name": "messages",
+              "value": "={{[\n  { role: 'system', content: 'You are RITA, a content validation system. Always respond with valid JSON only.' },\n  { role: 'user', content: $json.validationPrompt }\n]}}"
+            },
+            {
+              "name": "response_format",
+              "value": "={{ { type: 'json_object' } }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "329b7ae0-115b-4fe7-aa16-23d7794c5b13",
+      "name": "LLM Validation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        400,
+        832
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "JmlJ2ljjuzFAOsK6",
+          "name": "openrouter-api-key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Parse LLM response\nconst llmResponse = JSON.parse($input.item.json.choices[0].message.content);\n\n// Calculate status based on confidence score\nlet status;\nif (llmResponse.confidenceScore >= 95) status = 'excellent';\nelse if (llmResponse.confidenceScore >= 85) status = 'good';\nelse if (llmResponse.confidenceScore >= 70) status = 'fair';\nelse if (llmResponse.confidenceScore >= 50) status = 'poor';\nelse status = 'failed';\n\n// Count total violations\nconst violationCount = Object.values(llmResponse.violations)\n  .reduce((sum, arr) => sum + arr.length, 0);\n\n// Format final response\nconst response = {\n  conversationId: inputData.conversationId,\n  confidenceScore: llmResponse.confidenceScore,\n  status,\n  violationCount,\n  violations: llmResponse.violations,\n  summary: llmResponse.summary,\n  timestamp: new Date().toISOString(),\n  client: inputData.client,\n  contentLength: inputData.content.length\n};\n\nreturn response;"
+      },
+      "id": "b2d5c06f-1107-45b4-86fe-73784006dbf9",
+      "name": "Parse Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        832
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/rita-history-log",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "conversationId",
+              "value": "={{ $json.conversationId }}"
+            },
+            {
+              "name": "timestamp",
+              "value": "={{ $json.timestamp }}"
+            },
+            {
+              "name": "confidenceScore",
+              "value": "={{ $json.confidenceScore }}"
+            },
+            {
+              "name": "status",
+              "value": "={{ $json.status }}"
+            },
+            {
+              "name": "violationCount",
+              "value": "={{ $json.violationCount }}"
+            },
+            {
+              "name": "client",
+              "value": "={{ $json.client }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "85143429-b8c3-4c61-b08b-bb4006d3dce4",
+      "name": "Log to History",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        848,
+        688
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "workflowName",
+              "value": "RITA V2.1 - Content Validator Enhanced"
+            },
+            {
+              "name": "errorMessage",
+              "value": "={{ $json.message }}"
+            },
+            {
+              "name": "errorNode",
+              "value": "={{ $json.node }}"
+            },
+            {
+              "name": "timestamp",
+              "value": "={{ new Date().toISOString() }}"
+            },
+            {
+              "name": "executionId",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "efdb95f9-1565-4964-90ee-e08d935e0756",
+      "name": "Error Logger",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        832,
+        960
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "8a74dd0d-1d6d-41ec-a80c-1ca012b19823",
+      "name": "Respond to Webhook1",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        832
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Prepare Validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Validation": {
+      "main": [
+        [
+          {
+            "node": "LLM Validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Validation": {
+      "main": [
+        [
+          {
+            "node": "Parse Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Results": {
+      "main": [
+        [
+          {
+            "node": "Log to History",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Error Logger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {
+    "Webhook Trigger": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-aimpact.up.railway.app",
+            "user-agent": "python-requests/2.32.5",
+            "content-length": "183",
+            "accept": "*/*",
+            "accept-encoding": "gzip, deflate, br",
+            "content-type": "application/json",
+            "x-forwarded-for": "45.90.189.193",
+            "x-forwarded-host": "n8n-aimpact.up.railway.app",
+            "x-forwarded-proto": "https",
+            "x-railway-edge": "railway/europe-west4-drams3a",
+            "x-railway-request-id": "tcEVg-CdRTepUVkLss7a6g",
+            "x-real-ip": "45.90.189.193",
+            "x-request-start": "1769990399774"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "name": "Problematic Content",
+            "content": "CommonNet delivers cutting-edge seamless operations. We partner with clients to provide always-connected services.",
+            "client": "commonnet"
+          },
+          "webhookUrl": "https://n8n-aimpact.up.railway.app/webhook/rita-v2-validate",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "versionId": "5f4fa3bb-eda4-4aa5-96cd-29cdd00bc68d",
+  "activeVersionId": null,
+  "versionCounter": 22,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-01-31T05:16:38.320Z",
+      "createdAt": "2026-01-31T05:16:38.320Z",
+      "role": "workflow:owner",
+      "workflowId": "ZgOYGAfbkhJULzvf",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

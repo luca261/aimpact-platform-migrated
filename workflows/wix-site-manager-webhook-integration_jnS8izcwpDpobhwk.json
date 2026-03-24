@@ -1,0 +1,2237 @@
+{
+  "updatedAt": "2026-03-23T11:25:08.002Z",
+  "createdAt": "2026-03-15T10:41:04.427Z",
+  "id": "jnS8izcwpDpobhwk",
+  "name": "Wix Site Manager - Webhook Integration",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wix-site-manager",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        176
+      ],
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "webhookId": "63009d08-1565-4398-b909-26facf25759e"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-lp",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "list-pages",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-cp",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "create-page",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-up",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "update-page",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-dp",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "delete-page",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-lc",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "list-collections",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-qc",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "query-collection",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-cci",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "create-collection-item",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-uci",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "update-collection-item",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-dci",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "delete-collection-item",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-gsp",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "get-site-properties",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-lbp",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "list-blog-posts",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cond-cbp",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "create-blog-post",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        304,
+        0
+      ],
+      "id": "switch-router",
+      "name": "Route Action"
+    },
+    {
+      "parameters": {
+        "url": "https://www.wixapis.com/site-properties/v4/properties",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        -1200
+      ],
+      "id": "http-list-pages",
+      "name": "List Pages"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        -1200
+      ],
+      "id": "resp-list-pages",
+      "name": "Respond List Pages"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.wixapis.com/site-properties/v4/properties",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\"note\": \"Wix does not support page creation via REST API. Use Wix Editor or Velo.\", \"requestedData\": $json.body}) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        -1008
+      ],
+      "id": "http-create-page",
+      "name": "Create Page"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        -1008
+      ],
+      "id": "resp-create-page",
+      "name": "Respond Create Page"
+    },
+    {
+      "parameters": {
+        "url": "https://www.wixapis.com/site-properties/v4/properties",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        -800
+      ],
+      "id": "http-update-page",
+      "name": "Update Page"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        -800
+      ],
+      "id": "resp-update-page",
+      "name": "Respond Update Page"
+    },
+    {
+      "parameters": {
+        "url": "https://www.wixapis.com/site-properties/v4/properties",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        -608
+      ],
+      "id": "http-delete-page",
+      "name": "Delete Page"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        -608
+      ],
+      "id": "resp-delete-page",
+      "name": "Respond Delete Page"
+    },
+    {
+      "parameters": {
+        "url": "https://www.wixapis.com/wix-data/v2/collections",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        -400
+      ],
+      "id": "http-list-collections",
+      "name": "List Collections"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        -400
+      ],
+      "id": "resp-list-collections",
+      "name": "Respond List Collections"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.wixapis.com/wix-data/v2/items/query",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\"dataCollectionId\": ($json.body && $json.body.collectionId) ? $json.body.collectionId : \"\", \"query\": ($json.body && $json.body.query) ? $json.body.query : {}}) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        -208
+      ],
+      "id": "http-query-collection",
+      "name": "Query Collection"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        -208
+      ],
+      "id": "resp-query-collection",
+      "name": "Respond Query Collection"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.wixapis.com/wix-data/v2/items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\"dataCollectionId\": ($json.body && $json.body.collectionId) ? $json.body.collectionId : \"\", \"dataItem\": {\"data\": ($json.body && $json.body.data) ? $json.body.data : {}}}) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        0
+      ],
+      "id": "http-create-item",
+      "name": "Create Collection Item"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        0
+      ],
+      "id": "resp-create-item",
+      "name": "Respond Create Item"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://www.wixapis.com/wix-data/v2/items/{{ ($json.body && $json.body.itemId) ? $json.body.itemId : \"\" }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\"dataCollectionId\": ($json.body && $json.body.collectionId) ? $json.body.collectionId : \"\", \"dataItem\": {\"id\": ($json.body && $json.body.itemId) ? $json.body.itemId : \"\", \"data\": ($json.body && $json.body.data) ? $json.body.data : {}}}) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        208
+      ],
+      "id": "http-update-item",
+      "name": "Update Collection Item"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        208
+      ],
+      "id": "resp-update-item",
+      "name": "Respond Update Item"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://www.wixapis.com/wix-data/v2/items/{{ ($json.body && $json.body.itemId) ? $json.body.itemId : \"\" }}?dataCollectionId={{ ($json.body && $json.body.collectionId) ? $json.body.collectionId : \"\" }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        400
+      ],
+      "id": "http-delete-item",
+      "name": "Delete Collection Item"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        400
+      ],
+      "id": "resp-delete-item",
+      "name": "Respond Delete Item"
+    },
+    {
+      "parameters": {
+        "url": "https://www.wixapis.com/site-properties/v4/properties",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        608
+      ],
+      "id": "http-site-props",
+      "name": "Get Site Properties"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        608
+      ],
+      "id": "resp-site-props",
+      "name": "Respond Site Properties"
+    },
+    {
+      "parameters": {
+        "url": "https://www.wixapis.com/blog/v3/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        800
+      ],
+      "id": "http-list-blog",
+      "name": "List Blog Posts"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        800
+      ],
+      "id": "resp-list-blog",
+      "name": "Respond List Blog"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.wixapis.com/blog/v3/draft-posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+            },
+            {
+              "name": "wix-site-id",
+              "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\"draftPost\": {\"title\": ($json.body && $json.body.title) || \"Untitled\", \"richContent\": ($json.body && $json.body.richContent) || {\"nodes\": []}}}) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        1008
+      ],
+      "id": "http-create-blog",
+      "name": "Create Blog Post"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        1008
+      ],
+      "id": "resp-create-blog",
+      "name": "Respond Create Blog"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({\"error\": \"Unknown action\", \"message\": \"Supported actions: list-pages, create-page, update-page, delete-page, list-collections, query-collection, create-collection-item, update-collection-item, delete-collection-item, get-site-properties, list-blog-posts, create-blog-post\", \"receivedAction\": $json.body.action}) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        1264
+      ],
+      "id": "resp-fallback",
+      "name": "Respond Unknown Action"
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Route Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Action": {
+      "main": [
+        [
+          {
+            "node": "List Pages",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Page",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Page",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete Page",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "List Collections",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Query Collection",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Collection Item",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Collection Item",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete Collection Item",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Site Properties",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "List Blog Posts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Blog Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Unknown Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Pages": {
+      "main": [
+        [
+          {
+            "node": "Respond List Pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Page": {
+      "main": [
+        [
+          {
+            "node": "Respond Create Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Page": {
+      "main": [
+        [
+          {
+            "node": "Respond Update Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Page": {
+      "main": [
+        [
+          {
+            "node": "Respond Delete Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Collections": {
+      "main": [
+        [
+          {
+            "node": "Respond List Collections",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query Collection": {
+      "main": [
+        [
+          {
+            "node": "Respond Query Collection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Collection Item": {
+      "main": [
+        [
+          {
+            "node": "Respond Create Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Collection Item": {
+      "main": [
+        [
+          {
+            "node": "Respond Update Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Collection Item": {
+      "main": [
+        [
+          {
+            "node": "Respond Delete Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Site Properties": {
+      "main": [
+        [
+          {
+            "node": "Respond Site Properties",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Blog Posts": {
+      "main": [
+        [
+          {
+            "node": "Respond List Blog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Blog Post": {
+      "main": [
+        [
+          {
+            "node": "Respond Create Blog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "00ea3226-92cb-4e3e-a98c-a2e296bb90c4",
+  "activeVersionId": "00ea3226-92cb-4e3e-a98c-a2e296bb90c4",
+  "versionCounter": 17,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-03-15T10:41:04.427Z",
+      "createdAt": "2026-03-15T10:41:04.427Z",
+      "role": "workflow:owner",
+      "workflowId": "jnS8izcwpDpobhwk",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-23T11:25:08.005Z",
+    "createdAt": "2026-03-23T11:25:08.005Z",
+    "versionId": "00ea3226-92cb-4e3e-a98c-a2e296bb90c4",
+    "workflowId": "jnS8izcwpDpobhwk",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "wix-site-manager",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          -16,
+          176
+        ],
+        "id": "webhook-trigger",
+        "name": "Webhook Trigger",
+        "webhookId": "63009d08-1565-4398-b909-26facf25759e"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-lp",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "list-pages",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-cp",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "create-page",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-up",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "update-page",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-dp",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "delete-page",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-lc",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "list-collections",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-qc",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "query-collection",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-cci",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "create-collection-item",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-uci",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "update-collection-item",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-dci",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "delete-collection-item",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-gsp",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "get-site-properties",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-lbp",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "list-blog-posts",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "cond-cbp",
+                      "leftValue": "={{ $json.body.action }}",
+                      "rightValue": "create-blog-post",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              }
+            ]
+          },
+          "options": {
+            "fallbackOutput": "extra"
+          }
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          304,
+          0
+        ],
+        "id": "switch-router",
+        "name": "Route Action"
+      },
+      {
+        "parameters": {
+          "url": "https://www.wixapis.com/site-properties/v4/properties",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          -1200
+        ],
+        "id": "http-list-pages",
+        "name": "List Pages"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          -1200
+        ],
+        "id": "resp-list-pages",
+        "name": "Respond List Pages"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://www.wixapis.com/site-properties/v4/properties",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({\"note\": \"Wix does not support page creation via REST API. Use Wix Editor or Velo.\", \"requestedData\": $json.body}) }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          -1008
+        ],
+        "id": "http-create-page",
+        "name": "Create Page"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          -1008
+        ],
+        "id": "resp-create-page",
+        "name": "Respond Create Page"
+      },
+      {
+        "parameters": {
+          "url": "https://www.wixapis.com/site-properties/v4/properties",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          -800
+        ],
+        "id": "http-update-page",
+        "name": "Update Page"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          -800
+        ],
+        "id": "resp-update-page",
+        "name": "Respond Update Page"
+      },
+      {
+        "parameters": {
+          "url": "https://www.wixapis.com/site-properties/v4/properties",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          -608
+        ],
+        "id": "http-delete-page",
+        "name": "Delete Page"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          -608
+        ],
+        "id": "resp-delete-page",
+        "name": "Respond Delete Page"
+      },
+      {
+        "parameters": {
+          "url": "https://www.wixapis.com/wix-data/v2/collections",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          -400
+        ],
+        "id": "http-list-collections",
+        "name": "List Collections"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          -400
+        ],
+        "id": "resp-list-collections",
+        "name": "Respond List Collections"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://www.wixapis.com/wix-data/v2/items/query",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({\"dataCollectionId\": ($json.body && $json.body.collectionId) ? $json.body.collectionId : \"\", \"query\": ($json.body && $json.body.query) ? $json.body.query : {}}) }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          -208
+        ],
+        "id": "http-query-collection",
+        "name": "Query Collection"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          -208
+        ],
+        "id": "resp-query-collection",
+        "name": "Respond Query Collection"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://www.wixapis.com/wix-data/v2/items",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({\"dataCollectionId\": ($json.body && $json.body.collectionId) ? $json.body.collectionId : \"\", \"dataItem\": {\"data\": ($json.body && $json.body.data) ? $json.body.data : {}}}) }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          0
+        ],
+        "id": "http-create-item",
+        "name": "Create Collection Item"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          0
+        ],
+        "id": "resp-create-item",
+        "name": "Respond Create Item"
+      },
+      {
+        "parameters": {
+          "method": "PUT",
+          "url": "=https://www.wixapis.com/wix-data/v2/items/{{ ($json.body && $json.body.itemId) ? $json.body.itemId : \"\" }}",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({\"dataCollectionId\": ($json.body && $json.body.collectionId) ? $json.body.collectionId : \"\", \"dataItem\": {\"id\": ($json.body && $json.body.itemId) ? $json.body.itemId : \"\", \"data\": ($json.body && $json.body.data) ? $json.body.data : {}}}) }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          208
+        ],
+        "id": "http-update-item",
+        "name": "Update Collection Item"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          208
+        ],
+        "id": "resp-update-item",
+        "name": "Respond Update Item"
+      },
+      {
+        "parameters": {
+          "method": "DELETE",
+          "url": "=https://www.wixapis.com/wix-data/v2/items/{{ ($json.body && $json.body.itemId) ? $json.body.itemId : \"\" }}?dataCollectionId={{ ($json.body && $json.body.collectionId) ? $json.body.collectionId : \"\" }}",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          400
+        ],
+        "id": "http-delete-item",
+        "name": "Delete Collection Item"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          400
+        ],
+        "id": "resp-delete-item",
+        "name": "Respond Delete Item"
+      },
+      {
+        "parameters": {
+          "url": "https://www.wixapis.com/site-properties/v4/properties",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          608
+        ],
+        "id": "http-site-props",
+        "name": "Get Site Properties"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          608
+        ],
+        "id": "resp-site-props",
+        "name": "Respond Site Properties"
+      },
+      {
+        "parameters": {
+          "url": "https://www.wixapis.com/blog/v3/posts",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          800
+        ],
+        "id": "http-list-blog",
+        "name": "List Blog Posts"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          800
+        ],
+        "id": "resp-list-blog",
+        "name": "Respond List Blog"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://www.wixapis.com/blog/v3/draft-posts",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjlmMThjOGIyLTIyN2YtNGIwYy04NjIzLTljOGYyNDQzMjlmMFwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjE2NTQwZTEwLWYxZDYtNDBiZi1iOWZhLWZhMWM4YmM2ZjMyM1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIyYmMzYzQzYi0zMDAzLTQ2M2EtYWZiYS1hZTFlMDM2N2MwM2VcIn19IiwiaWF0IjoxNzY5Mzg5NTYwfQ.HqwKPReRoSDE0Dhhxd3ClQTeA2PrhZeNEGzyFzl_O7LNDgYV9tPMi-BJXJFm5vCXZZ-0n_QWnSb5PGjBwLtPVndwhS28bZbnW9weAXj-m5ctftvxmNHsH41uIZUYctm9rMBcHoy1r8W3YmS7sm0qmdMVq88eXl2KSjKNlSNQ8uQ6KrcECHAFrFfRtLR0r7YFHMiAfVeochCdDO2a8ZZyOkYxE9PHSIcA6sVBKnl_rBLK3-W8yAJgCmE_jiTqvqokeASgtRy1ZoHeob6y0AtBPIga6ylQ8GZpv9goOzpdN-lenYre5NF0O4CaHNQHhRsR51InMO-RumKLP_ZyKI58cQ"
+              },
+              {
+                "name": "wix-site-id",
+                "value": "aa362ea0-6576-4323-a8c8-a434376338b7"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({\"draftPost\": {\"title\": ($json.body && $json.body.title) || \"Untitled\", \"richContent\": ($json.body && $json.body.richContent) || {\"nodes\": []}}}) }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          608,
+          1008
+        ],
+        "id": "http-create-blog",
+        "name": "Create Blog Post"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          912,
+          1008
+        ],
+        "id": "resp-create-blog",
+        "name": "Respond Create Blog"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({\"error\": \"Unknown action\", \"message\": \"Supported actions: list-pages, create-page, update-page, delete-page, list-collections, query-collection, create-collection-item, update-collection-item, delete-collection-item, get-site-properties, list-blog-posts, create-blog-post\", \"receivedAction\": $json.body.action}) }}",
+          "options": {
+            "responseCode": 400
+          }
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          608,
+          1264
+        ],
+        "id": "resp-fallback",
+        "name": "Respond Unknown Action"
+      }
+    ],
+    "connections": {
+      "Webhook Trigger": {
+        "main": [
+          [
+            {
+              "node": "Route Action",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Route Action": {
+        "main": [
+          [
+            {
+              "node": "List Pages",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create Page",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Update Page",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Delete Page",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "List Collections",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Query Collection",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create Collection Item",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Update Collection Item",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Delete Collection Item",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Get Site Properties",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "List Blog Posts",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create Blog Post",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Respond Unknown Action",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "List Pages": {
+        "main": [
+          [
+            {
+              "node": "Respond List Pages",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create Page": {
+        "main": [
+          [
+            {
+              "node": "Respond Create Page",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Update Page": {
+        "main": [
+          [
+            {
+              "node": "Respond Update Page",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Delete Page": {
+        "main": [
+          [
+            {
+              "node": "Respond Delete Page",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "List Collections": {
+        "main": [
+          [
+            {
+              "node": "Respond List Collections",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Query Collection": {
+        "main": [
+          [
+            {
+              "node": "Respond Query Collection",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create Collection Item": {
+        "main": [
+          [
+            {
+              "node": "Respond Create Item",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Update Collection Item": {
+        "main": [
+          [
+            {
+              "node": "Respond Update Item",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Delete Collection Item": {
+        "main": [
+          [
+            {
+              "node": "Respond Delete Item",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Site Properties": {
+        "main": [
+          [
+            {
+              "node": "Respond Site Properties",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "List Blog Posts": {
+        "main": [
+          [
+            {
+              "node": "Respond List Blog",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create Blog Post": {
+        "main": [
+          [
+            {
+              "node": "Respond Create Blog",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-23T11:25:08.212Z",
+        "id": 582,
+        "workflowId": "jnS8izcwpDpobhwk",
+        "versionId": "00ea3226-92cb-4e3e-a98c-a2e296bb90c4",
+        "event": "deactivated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-23T11:25:08.313Z",
+        "id": 583,
+        "workflowId": "jnS8izcwpDpobhwk",
+        "versionId": "00ea3226-92cb-4e3e-a98c-a2e296bb90c4",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

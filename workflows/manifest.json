@@ -1,0 +1,982 @@
+[
+  {
+    "id": "BkJt2ogCvFW39cgx",
+    "name": "Gmail MCP Server (Updated)",
+    "filename": "gmail-mcp-server-updated_BkJt2ogCvFW39cgx.json",
+    "active": true,
+    "nodes_count": 26
+  },
+  {
+    "id": "AJi5hzJfFrXLbVtB",
+    "name": "Hubspot MCP (Updated)",
+    "filename": "hubspot-mcp-updated_AJi5hzJfFrXLbVtB.json",
+    "active": true,
+    "nodes_count": 32
+  },
+  {
+    "id": "q95CNLaqJq9ehXNI",
+    "name": "Hubspot Deal Won Trigger",
+    "filename": "hubspot-deal-won-trigger_q95CNLaqJq9ehXNI.json",
+    "active": true,
+    "nodes_count": 19
+  },
+  {
+    "id": "gXHDXtIubkG4o93C",
+    "name": "Ads Automation (Simplified old)",
+    "filename": "ads-automation-simplified-old_gXHDXtIubkG4o93C.json",
+    "active": true,
+    "nodes_count": 36
+  },
+  {
+    "id": "R5fz9NIaG0pn4ILm",
+    "name": "\ud83d\udea8 Error Logger - Active Webhook",
+    "filename": "error-logger-active-webhook_R5fz9NIaG0pn4ILm.json",
+    "active": true,
+    "nodes_count": 2
+  },
+  {
+    "id": "cKYc3AtFaywJRd31",
+    "name": "Clickup MCP (Updated)",
+    "filename": "clickup-mcp-updated_cKYc3AtFaywJRd31.json",
+    "active": true,
+    "nodes_count": 27
+  },
+  {
+    "id": "2ckkqgf5Sfjw8CA8",
+    "name": "Lead Generation Automation",
+    "filename": "lead-generation-automation_2ckkqgf5Sfjw8CA8.json",
+    "active": true,
+    "nodes_count": 21
+  },
+  {
+    "id": "3p0zKFNfFF6CQ8hg",
+    "name": "\ud83d\udee0\ufe0f AI Prompt Maker",
+    "filename": "ai-prompt-maker_3p0zKFNfFF6CQ8hg.json",
+    "active": true,
+    "nodes_count": 16
+  },
+  {
+    "id": "jnS8izcwpDpobhwk",
+    "name": "Wix Site Manager - Webhook Integration",
+    "filename": "wix-site-manager-webhook-integration_jnS8izcwpDpobhwk.json",
+    "active": true,
+    "nodes_count": 27
+  },
+  {
+    "id": "hPc1i22OO0nrlNkB",
+    "name": "Content Generation for SEO",
+    "filename": "content-generation-for-seo_hPc1i22OO0nrlNkB.json",
+    "active": true,
+    "nodes_count": 91
+  },
+  {
+    "id": "ucXiZVBqJkyYBUJN",
+    "name": "AIMPACT Master AI Agent (old)",
+    "filename": "aimpact-master-ai-agent-old_ucXiZVBqJkyYBUJN.json",
+    "active": true,
+    "nodes_count": 41
+  },
+  {
+    "id": "SU4RQagttcCsCmkv",
+    "name": "My Sub-Workflow 3",
+    "filename": "my-sub-workflow-3_SU4RQagttcCsCmkv.json",
+    "active": true,
+    "nodes_count": 2
+  },
+  {
+    "id": "z69RL3J2N1sX6W97",
+    "name": "DeepResearchAgent_Workflow",
+    "filename": "deepresearchagent_workflow_z69RL3J2N1sX6W97.json",
+    "active": true,
+    "nodes_count": 16
+  },
+  {
+    "id": "YHK4XbRG9rbJRDeW",
+    "name": "Company knowledge base agent (RAG) Pinecone",
+    "filename": "company-knowledge-base-agent-rag-pinecone_YHK4XbRG9rbJRDeW.json",
+    "active": true,
+    "nodes_count": 50
+  },
+  {
+    "id": "QibmT2kvP7owCSyf",
+    "name": "My Sub-Workflow 2",
+    "filename": "my-sub-workflow-2_QibmT2kvP7owCSyf.json",
+    "active": true,
+    "nodes_count": 2
+  },
+  {
+    "id": "ZRRhno7umwEGi7zy",
+    "name": "Ads Automation",
+    "filename": "ads-automation_ZRRhno7umwEGi7zy.json",
+    "active": true,
+    "nodes_count": 112
+  },
+  {
+    "id": "8t5Tg4uepiQB07WK",
+    "name": "Emotion Recognition & Text Analysis",
+    "filename": "emotion-recognition-text-analysis_8t5Tg4uepiQB07WK.json",
+    "active": true,
+    "nodes_count": 6
+  },
+  {
+    "id": "V8MUKbrjxZG8M9y9",
+    "name": "Vision / Image Analysis",
+    "filename": "vision-image-analysis_V8MUKbrjxZG8M9y9.json",
+    "active": true,
+    "nodes_count": 6
+  },
+  {
+    "id": "edqeHk1mrivmdXKg",
+    "name": "Confidence-Scored Q&A",
+    "filename": "confidence-scored-qa_edqeHk1mrivmdXKg.json",
+    "active": true,
+    "nodes_count": 6
+  },
+  {
+    "id": "tdaVUnun8iKjWuyo",
+    "name": "Advanced Math & Calculation",
+    "filename": "advanced-math-calculation_tdaVUnun8iKjWuyo.json",
+    "active": true,
+    "nodes_count": 6
+  },
+  {
+    "id": "dnTfIBcbmsq8bOxm",
+    "name": "SEO Publish Content",
+    "filename": "seo-publish-content_dnTfIBcbmsq8bOxm.json",
+    "active": true,
+    "nodes_count": 10
+  },
+  {
+    "id": "I7TW9N02Yi4HcvMd",
+    "name": "AI deep research agent",
+    "filename": "ai-deep-research-agent_I7TW9N02Yi4HcvMd.json",
+    "active": true,
+    "nodes_count": 93
+  },
+  {
+    "id": "IthZ904ttAC6UfoX",
+    "name": "Project Brief Form Submission Trigger",
+    "filename": "project-brief-form-submission-trigger_IthZ904ttAC6UfoX.json",
+    "active": true,
+    "nodes_count": 5
+  },
+  {
+    "id": "A8Y1E2RqQWOemUbO",
+    "name": "Fireflies MCP",
+    "filename": "fireflies-mcp_A8Y1E2RqQWOemUbO.json",
+    "active": true,
+    "nodes_count": 19
+  },
+  {
+    "id": "kVzMMrypK3HUKhA8",
+    "name": "Generate complete SEO strategy reports with SerpAPI data and GPT-4 Agent team",
+    "filename": "generate-complete-seo-strategy-reports-with-serpapi-data-and-gpt-4-agent-team_kVzMMrypK3HUKhA8.json",
+    "active": true,
+    "nodes_count": 22
+  },
+  {
+    "id": "5WkLXuZOelMZfFTr",
+    "name": "Lead Generation Multi-Agent Pipeline",
+    "filename": "lead-generation-multi-agent-pipeline_5WkLXuZOelMZfFTr.json",
+    "active": true,
+    "nodes_count": 42
+  },
+  {
+    "id": "wl2YXFjrdmdcwf2R",
+    "name": "NEW n8n Workflow Manager - Create, Activate, Update Workflows",
+    "filename": "new-n8n-workflow-manager-create-activate-update-workflows_wl2YXFjrdmdcwf2R.json",
+    "active": true,
+    "nodes_count": 15
+  },
+  {
+    "id": "NelvNgXfMlDxxdNe",
+    "name": "AI Engineering Department - PROPERLY FIXED",
+    "filename": "ai-engineering-department-properly-fixed_NelvNgXfMlDxxdNe.json",
+    "active": true,
+    "nodes_count": 37
+  },
+  {
+    "id": "iZ6RtxiO5ex5oYlr",
+    "name": "Ai prompt generator workflow",
+    "filename": "ai-prompt-generator-workflow_iZ6RtxiO5ex5oYlr.json",
+    "active": true,
+    "nodes_count": 23
+  },
+  {
+    "id": "FRMvfVNUDvvPFLQG",
+    "name": "\ud83d\udd27 Auto-Remediation System - Self-Healing Workflows",
+    "filename": "auto-remediation-system-self-healing-workflows_FRMvfVNUDvvPFLQG.json",
+    "active": true,
+    "nodes_count": 6
+  },
+  {
+    "id": "1Vku2hSzU5WZdRiN",
+    "name": "\ud83d\udea8 Error Logger - Active Webhook",
+    "filename": "error-logger-active-webhook_1Vku2hSzU5WZdRiN.json",
+    "active": false,
+    "nodes_count": 3
+  },
+  {
+    "id": "HCxLYJlspYzpTcXh",
+    "name": "Wix Header Navigation Validation",
+    "filename": "wix-header-navigation-validation_HCxLYJlspYzpTcXh.json",
+    "active": false,
+    "nodes_count": 6
+  },
+  {
+    "id": "m6DIs0X1tO0SS8uE",
+    "name": "Manus Test Workflow - DELETE ME",
+    "filename": "manus-test-workflow-delete-me_m6DIs0X1tO0SS8uE.json",
+    "active": false,
+    "nodes_count": 1
+  },
+  {
+    "id": "2vvORZDlgDlycNjU",
+    "name": "Manus Test Workflow - DELETE ME",
+    "filename": "manus-test-workflow-delete-me_2vvORZDlgDlycNjU.json",
+    "active": false,
+    "nodes_count": 1
+  },
+  {
+    "id": "EgGGN5qL7LkTxrnw",
+    "name": "RITA V2.1 - Simple Test",
+    "filename": "rita-v21-simple-test_EgGGN5qL7LkTxrnw.json",
+    "active": false,
+    "nodes_count": 3
+  },
+  {
+    "id": "cobujGSxtlk2PYHB",
+    "name": "RITA V2.1 - Content Validator Enhanced",
+    "filename": "rita-v21-content-validator-enhanced_cobujGSxtlk2PYHB.json",
+    "active": false,
+    "nodes_count": 7
+  },
+  {
+    "id": "ZgOYGAfbkhJULzvf",
+    "name": "RITA V2.1 - workflow",
+    "filename": "rita-v21-workflow_ZgOYGAfbkhJULzvf.json",
+    "active": false,
+    "nodes_count": 7
+  },
+  {
+    "id": "A5rCbH2Eubu3Dq5B",
+    "name": "RITA Content Validator",
+    "filename": "rita-content-validator_A5rCbH2Eubu3Dq5B.json",
+    "active": false,
+    "nodes_count": 6
+  },
+  {
+    "id": "NxW9U6VWFLyfMbk8",
+    "name": "\ud83e\uddea Workflow Testing Framework - Health & Regression",
+    "filename": "workflow-testing-framework-health-regression_NxW9U6VWFLyfMbk8.json",
+    "active": false,
+    "nodes_count": 5
+  },
+  {
+    "id": "N7IQmXwOTQy1DXFS",
+    "name": "\ud83d\udcca Performance Analytics Engine",
+    "filename": "performance-analytics-engine_N7IQmXwOTQy1DXFS.json",
+    "active": false,
+    "nodes_count": 4
+  },
+  {
+    "id": "08dVq1UV6gipPW6M",
+    "name": "\ud83c\udfbc Orchestration Master - Workflow Coordinator",
+    "filename": "orchestration-master-workflow-coordinator_08dVq1UV6gipPW6M.json",
+    "active": false,
+    "nodes_count": 4
+  },
+  {
+    "id": "Byjud7xqwpKbBfqe",
+    "name": "\ud83d\udea8 Error Logging Hub - Centralized Error Tracking",
+    "filename": "error-logging-hub-centralized-error-tracking_Byjud7xqwpKbBfqe.json",
+    "active": false,
+    "nodes_count": 11
+  },
+  {
+    "id": "9Z0grxj8I5mxVSqY",
+    "name": "Suggest meeting slots using AI 2",
+    "filename": "suggest-meeting-slots-using-ai-2_9Z0grxj8I5mxVSqY.json",
+    "active": false,
+    "nodes_count": 11
+  },
+  {
+    "id": "Trj6xpub230WYrHW",
+    "name": "PPC campaign intelligence & optimization with Google Ads, Sheets & Slack",
+    "filename": "ppc-campaign-intelligence-optimization-with-google-ads-sheets-slack_Trj6xpub230WYrHW.json",
+    "active": false,
+    "nodes_count": 23
+  },
+  {
+    "id": "Sx8AJxC3C08EWYOl",
+    "name": "Automate email campaign analysis & smart follow-ups with Bright Data & OpenAI",
+    "filename": "automate-email-campaign-analysis-smart-follow-ups-with-bright-data-openai_Sx8AJxC3C08EWYOl.json",
+    "active": false,
+    "nodes_count": 17
+  },
+  {
+    "id": "412SDMlbZ76fqYrN",
+    "name": "Generate guerrilla marketing campaign plans with AI swarm intelligence",
+    "filename": "generate-guerrilla-marketing-campaign-plans-with-ai-swarm-intelligence_412SDMlbZ76fqYrN.json",
+    "active": false,
+    "nodes_count": 39
+  },
+  {
+    "id": "HWHDmp7RbKNam1pO",
+    "name": "Multi-agent cold email campaign generator with O3 Director & GPT-4.1 specialists",
+    "filename": "multi-agent-cold-email-campaign-generator-with-o3-director-gpt-41-specialists_HWHDmp7RbKNam1pO.json",
+    "active": false,
+    "nodes_count": 18
+  },
+  {
+    "id": "ux2fRr1LcqmnuV9J",
+    "name": "Automated Google Ads campaign reporting to Google Sheets with Airtable",
+    "filename": "automated-google-ads-campaign-reporting-to-google-sheets-with-airtable_ux2fRr1LcqmnuV9J.json",
+    "active": false,
+    "nodes_count": 20
+  },
+  {
+    "id": "wWJbzvpSOqioVQqW",
+    "name": "Automated daily customer win-back campaign with AI offers",
+    "filename": "automated-daily-customer-win-back-campaign-with-ai-offers_wWJbzvpSOqioVQqW.json",
+    "active": false,
+    "nodes_count": 17
+  },
+  {
+    "id": "lgkj1qPt2kySQX6m",
+    "name": "Meta ads to Google Sheets: daily & historical campaign performance report",
+    "filename": "meta-ads-to-google-sheets-daily-historical-campaign-performance-report_lgkj1qPt2kySQX6m.json",
+    "active": false,
+    "nodes_count": 14
+  },
+  {
+    "id": "hbyUoKJlFv8VdGig",
+    "name": "Automate influencer evaluation & campaign management with Instagram/YouTube APIs",
+    "filename": "automate-influencer-evaluation-campaign-management-with-instagramyoutube-apis_hbyUoKJlFv8VdGig.json",
+    "active": false,
+    "nodes_count": 24
+  },
+  {
+    "id": "agAqQQBmn4sgolST",
+    "name": "Generate marketing campaign ROI reports with Google Sheets, GPT-4o and Email",
+    "filename": "generate-marketing-campaign-roi-reports-with-google-sheets-gpt-4o-and-email_agAqQQBmn4sgolST.json",
+    "active": false,
+    "nodes_count": 16
+  },
+  {
+    "id": "GNaTCydMZVWUBXbj",
+    "name": "Automated cold email campaign with Google Sheets, email verification & SMTP",
+    "filename": "automated-cold-email-campaign-with-google-sheets-email-verification-smtp_GNaTCydMZVWUBXbj.json",
+    "active": false,
+    "nodes_count": 19
+  },
+  {
+    "id": "AWrFXWaS3HEBCpuF",
+    "name": "Generate professional product images | AI marketing campaign generator",
+    "filename": "generate-professional-product-images-ai-marketing-campaign-generator_AWrFXWaS3HEBCpuF.json",
+    "active": false,
+    "nodes_count": 30
+  },
+  {
+    "id": "a0vu2KpN3zoLSFpK",
+    "name": "Multi-channel campaign messaging with GPT-4 and Salesforce",
+    "filename": "multi-channel-campaign-messaging-with-gpt-4-and-salesforce_a0vu2KpN3zoLSFpK.json",
+    "active": false,
+    "nodes_count": 14
+  },
+  {
+    "id": "mqumwXk6LNd58Kfh",
+    "name": "Automation of creative testing and campaign launching for Meta ads",
+    "filename": "automation-of-creative-testing-and-campaign-launching-for-meta-ads_mqumwXk6LNd58Kfh.json",
+    "active": false,
+    "nodes_count": 25
+  },
+  {
+    "id": "be61r8rKgDIRXIPJ",
+    "name": "Create a campaign, add a contact, and get the campaign from Emelia",
+    "filename": "create-a-campaign-add-a-contact-and-get-the-campaign-from-emelia_be61r8rKgDIRXIPJ.json",
+    "active": false,
+    "nodes_count": 3
+  },
+  {
+    "id": "pWd7DyqvLWvsOuIV",
+    "name": "AI Engineering Department - NO CHAT TRIGGER",
+    "filename": "ai-engineering-department-no-chat-trigger_pWd7DyqvLWvsOuIV.json",
+    "active": false,
+    "nodes_count": 23
+  },
+  {
+    "id": "nSzltVcPb9CHg2hM",
+    "name": "AI Engineering Department - WORKING",
+    "filename": "ai-engineering-department-working_nSzltVcPb9CHg2hM.json",
+    "active": false,
+    "nodes_count": 24
+  },
+  {
+    "id": "nP4evZ1SMLgD8XmS",
+    "name": "AI Engineering Department - WORKING",
+    "filename": "ai-engineering-department-working_nP4evZ1SMLgD8XmS.json",
+    "active": false,
+    "nodes_count": 24
+  },
+  {
+    "id": "XyfgqclaByKuOPEE",
+    "name": "AI Engineering Department (FIXED)",
+    "filename": "ai-engineering-department-fixed_XyfgqclaByKuOPEE.json",
+    "active": false,
+    "nodes_count": 24
+  },
+  {
+    "id": "smaBHN0B6e82pJk6",
+    "name": "Personal Assistant AI - VeriStack",
+    "filename": "personal-assistant-ai-veristack_smaBHN0B6e82pJk6.json",
+    "active": false,
+    "nodes_count": 7
+  },
+  {
+    "id": "2MCT8d7bVGVrza5M",
+    "name": "Workflow Manager - Create, Activate, Update Workflows",
+    "filename": "workflow-manager-create-activate-update-workflows_2MCT8d7bVGVrza5M.json",
+    "active": false,
+    "nodes_count": 9
+  },
+  {
+    "id": "Kon4Y47MSbudHAnJ",
+    "name": "Transform long videos into viral shorts with AI and schedule to social media using Whisper & Gemini",
+    "filename": "transform-long-videos-into-viral-shorts-with-ai-and-schedule-to-social-media-usi_Kon4Y47MSbudHAnJ.json",
+    "active": false,
+    "nodes_count": 26
+  },
+  {
+    "id": "r8fLtMEZEADgeWpC",
+    "name": "Transform meeting notes into action items with Gemini & Google Workspace",
+    "filename": "transform-meeting-notes-into-action-items-with-gemini-google-workspace_r8fLtMEZEADgeWpC.json",
+    "active": false,
+    "nodes_count": 14
+  },
+  {
+    "id": "n4dJCx3oqFr5hnGU",
+    "name": "Demo: RAG in n8n",
+    "filename": "demo-rag-in-n8n_n4dJCx3oqFr5hnGU.json",
+    "active": false,
+    "nodes_count": 12
+  },
+  {
+    "id": "3nY5MQ0kk9QBKEvn",
+    "name": "Github webhook-based n8n workflow import template",
+    "filename": "github-webhook-based-n8n-workflow-import-template_3nY5MQ0kk9QBKEvn.json",
+    "active": false,
+    "nodes_count": 10
+  },
+  {
+    "id": "ZbMcaKPP3tAVYWub",
+    "name": "Create Dynamic Workflows Programmatically via Webhooks & n8n API",
+    "filename": "create-dynamic-workflows-programmatically-via-webhooks-n8n-api_ZbMcaKPP3tAVYWub.json",
+    "active": false,
+    "nodes_count": 11
+  },
+  {
+    "id": "EUa08VLjSfrocjrr",
+    "name": "Automate Figma versioning and Jira updates with n8n webhook integration",
+    "filename": "automate-figma-versioning-and-jira-updates-with-n8n-webhook-integration_EUa08VLjSfrocjrr.json",
+    "active": false,
+    "nodes_count": 4
+  },
+  {
+    "id": "xlJpU5RN3GulgZxL",
+    "name": "Generate self-documenting API portal for webhooks with n8n API & Bootstrap",
+    "filename": "generate-self-documenting-api-portal-for-webhooks-with-n8n-api-bootstrap_xlJpU5RN3GulgZxL.json",
+    "active": false,
+    "nodes_count": 17
+  },
+  {
+    "id": "57lwtWu5pR7LbIO5",
+    "name": "Automate n8n updates with version checking and Portainer webhook",
+    "filename": "automate-n8n-updates-with-version-checking-and-portainer-webhook_57lwtWu5pR7LbIO5.json",
+    "active": false,
+    "nodes_count": 12
+  },
+  {
+    "id": "MwKWUAT7p3DVDQhg",
+    "name": "Demo: RAG in n8n",
+    "filename": "demo-rag-in-n8n_MwKWUAT7p3DVDQhg.json",
+    "active": false,
+    "nodes_count": 12
+  },
+  {
+    "id": "XiS9BTokK447SNkg",
+    "name": "Centralized error management system with email alerts",
+    "filename": "centralized-error-management-system-with-email-alerts_XiS9BTokK447SNkg.json",
+    "active": false,
+    "nodes_count": 16
+  },
+  {
+    "id": "6mrRcT25rWhBa4m7",
+    "name": "Personal knowledgebase AI agent",
+    "filename": "personal-knowledgebase-ai-agent_6mrRcT25rWhBa4m7.json",
+    "active": false,
+    "nodes_count": 24
+  },
+  {
+    "id": "v4u7jOTOiFUkO0xC",
+    "name": "Centralized error monitoring & alerts via Telegram, Slack & other messengers",
+    "filename": "centralized-error-monitoring-alerts-via-telegram-slack-other-messengers_v4u7jOTOiFUkO0xC.json",
+    "active": false,
+    "nodes_count": 13
+  },
+  {
+    "id": "CitYLUqmNoprA0U3",
+    "name": "AI-powered Gmail customer support with OpenRouter & Pinecone knowledge base",
+    "filename": "ai-powered-gmail-customer-support-with-openrouter-pinecone-knowledge-base_CitYLUqmNoprA0U3.json",
+    "active": false,
+    "nodes_count": 15
+  },
+  {
+    "id": "UygcZ8SBkvsfVlvz",
+    "name": "Auto-update knowledge base with Drive, LlamaIndex & Azure OpenAI embeddings",
+    "filename": "auto-update-knowledge-base-with-drive-llamaindex-azure-openai-embeddings_UygcZ8SBkvsfVlvz.json",
+    "active": false,
+    "nodes_count": 13
+  },
+  {
+    "id": "eeNkkdehD9uPcLEi",
+    "name": "IT ops AI SlackBot workflow - chat with your knowledge base",
+    "filename": "it-ops-ai-slackbot-workflow-chat-with-your-knowledge-base_eeNkkdehD9uPcLEi.json",
+    "active": false,
+    "nodes_count": 20
+  },
+  {
+    "id": "LnjxGbFek8XTOzaw",
+    "name": "KB tool - Confluence knowledge base",
+    "filename": "kb-tool-confluence-knowledge-base_LnjxGbFek8XTOzaw.json",
+    "active": false,
+    "nodes_count": 7
+  },
+  {
+    "id": "U1hZFrC7j8gDzmNz",
+    "name": "Create RAG-ready knowledge bases from websites using Apify, Gemini & Supabase",
+    "filename": "create-rag-ready-knowledge-bases-from-websites-using-apify-gemini-supabase_U1hZFrC7j8gDzmNz.json",
+    "active": false,
+    "nodes_count": 19
+  },
+  {
+    "id": "ZlEEaZIgeiHjRMN8",
+    "name": "Generate AI viral videos with NanoBanana & VEO3, shared on socials via Blotato",
+    "filename": "generate-ai-viral-videos-with-nanobanana-veo3-shared-on-socials-via-blotato_ZlEEaZIgeiHjRMN8.json",
+    "active": false,
+    "nodes_count": 47
+  },
+  {
+    "id": "NM4U1axm2qGfPRfm",
+    "name": "Suggest meeting slots using AI",
+    "filename": "suggest-meeting-slots-using-ai_NM4U1axm2qGfPRfm.json",
+    "active": false,
+    "nodes_count": 10
+  },
+  {
+    "id": "fL24pNgOqj4aWuUY",
+    "name": "AI agent chat 2",
+    "filename": "ai-agent-chat-2_fL24pNgOqj4aWuUY.json",
+    "active": false,
+    "nodes_count": 5
+  },
+  {
+    "id": "CdpE2LGQq209wMk2",
+    "name": "Ai prompt generator workflow 2",
+    "filename": "ai-prompt-generator-workflow-2_CdpE2LGQq209wMk2.json",
+    "active": false,
+    "nodes_count": 21
+  },
+  {
+    "id": "wsxkGsbyYOQchNr7",
+    "name": "AI agent chat",
+    "filename": "ai-agent-chat_wsxkGsbyYOQchNr7.json",
+    "active": false,
+    "nodes_count": 5
+  },
+  {
+    "id": "6vOaHEX4maEZnKR5",
+    "name": "Company knowledge base agent (RAG)",
+    "filename": "company-knowledge-base-agent-rag_6vOaHEX4maEZnKR5.json",
+    "active": false,
+    "nodes_count": 49
+  },
+  {
+    "id": "hvhwQEVdejNlY9Qc",
+    "name": "Jarvis: productivity AI agent for tasks, calendar, email & expense using MCPs",
+    "filename": "jarvis-productivity-ai-agent-for-tasks-calendar-email-expense-using-mcps_hvhwQEVdejNlY9Qc.json",
+    "active": false,
+    "nodes_count": 52
+  },
+  {
+    "id": "uoqdFoxLxCqLqLlL",
+    "name": "Track AI agent token usage and estimate costs in Google Sheets",
+    "filename": "track-ai-agent-token-usage-and-estimate-costs-in-google-sheets_uoqdFoxLxCqLqLlL.json",
+    "active": false,
+    "nodes_count": 24
+  },
+  {
+    "id": "XpeceNQrRzZWVLQx",
+    "name": "Multi-AI agent router: compare OpenAI, Anthropic & Groq responses with webhooks",
+    "filename": "multi-ai-agent-router-compare-openai-anthropic-groq-responses-with-webhooks_XpeceNQrRzZWVLQx.json",
+    "active": false,
+    "nodes_count": 18
+  },
+  {
+    "id": "8l4u3awofWq2DpS7",
+    "name": "Smarter RAG agents with enriched retrieval and modular workflows",
+    "filename": "smarter-rag-agents-with-enriched-retrieval-and-modular-workflows_8l4u3awofWq2DpS7.json",
+    "active": false,
+    "nodes_count": 32
+  },
+  {
+    "id": "lXctDn3SeoXxC8WF",
+    "name": "Automated outbound calls: connect Ultravox AI agents to phone calls with Twilio",
+    "filename": "automated-outbound-calls-connect-ultravox-ai-agents-to-phone-calls-with-twilio_lXctDn3SeoXxC8WF.json",
+    "active": false,
+    "nodes_count": 8
+  },
+  {
+    "id": "ElBoayLmd13NzB8v",
+    "name": "Extract Clean Web Content with Anti-Bot Fallback for AI Agents & Workflows",
+    "filename": "extract-clean-web-content-with-anti-bot-fallback-for-ai-agents-workflows_ElBoayLmd13NzB8v.json",
+    "active": false,
+    "nodes_count": 15
+  },
+  {
+    "id": "8XCMCYczQaB2r1RK",
+    "name": "Let AI agents get campaigns with \ud83d\udee0\ufe0f Google Ads tool MCP server",
+    "filename": "let-ai-agents-get-campaigns-with-google-ads-tool-mcp-server_8XCMCYczQaB2r1RK.json",
+    "active": false,
+    "nodes_count": 5
+  },
+  {
+    "id": "KOm4Th3wH82esQG0",
+    "name": "AI engineering department specialized agents",
+    "filename": "ai-engineering-department-specialized-agents_KOm4Th3wH82esQG0.json",
+    "active": false,
+    "nodes_count": 28
+  },
+  {
+    "id": "6XyqrYlf98UTi6Qg",
+    "name": "My workflow 4",
+    "filename": "my-workflow-4_6XyqrYlf98UTi6Qg.json",
+    "active": false,
+    "nodes_count": 4
+  },
+  {
+    "id": "tov0n4sL3IYapigM",
+    "name": "Manus ValidatorAI",
+    "filename": "manus-validatorai_tov0n4sL3IYapigM.json",
+    "active": false,
+    "nodes_count": 37
+  },
+  {
+    "id": "sF1u9Mw4eZijNamJ",
+    "name": "Circle of Truth - Agentic Verification",
+    "filename": "circle-of-truth-agentic-verification_sF1u9Mw4eZijNamJ.json",
+    "active": false,
+    "nodes_count": 19
+  },
+  {
+    "id": "9m9yjNXQG5J5yUtx",
+    "name": "Circle of Truth - Agentic Verification",
+    "filename": "circle-of-truth-agentic-verification_9m9yjNXQG5J5yUtx.json",
+    "active": false,
+    "nodes_count": 19
+  },
+  {
+    "id": "zWk4Q7FeM2ixDUZY",
+    "name": "Circle of Truth - Verification v2",
+    "filename": "circle-of-truth-verification-v2_zWk4Q7FeM2ixDUZY.json",
+    "active": false,
+    "nodes_count": 3
+  },
+  {
+    "id": "6wcb1zE0IfXlcNGY",
+    "name": "Agentic Cyrcle of Truth Manus",
+    "filename": "agentic-cyrcle-of-truth-manus_6wcb1zE0IfXlcNGY.json",
+    "active": false,
+    "nodes_count": 28
+  },
+  {
+    "id": "fY8fmwIfXSvmAXAB",
+    "name": "Blog Writer",
+    "filename": "blog-writer_fY8fmwIfXSvmAXAB.json",
+    "active": false,
+    "nodes_count": 79
+  },
+  {
+    "id": "HpJpumzfOL6JTOif",
+    "name": "My Sub-Workflow 1",
+    "filename": "my-sub-workflow-1_HpJpumzfOL6JTOif.json",
+    "active": false,
+    "nodes_count": 2
+  },
+  {
+    "id": "rKuOBbpJekOSjkVW",
+    "name": "Agentic Reliability Filter - Complete",
+    "filename": "agentic-reliability-filter-complete_rKuOBbpJekOSjkVW.json",
+    "active": false,
+    "nodes_count": 20
+  },
+  {
+    "id": "lKteDzJ6OXPmVM3K",
+    "name": "MANUSTEST",
+    "filename": "manustest_lKteDzJ6OXPmVM3K.json",
+    "active": false,
+    "nodes_count": 19
+  },
+  {
+    "id": "nhMggYZVjee3j0Kj",
+    "name": "Agentic Reliability Filter - Complete",
+    "filename": "agentic-reliability-filter-complete_nhMggYZVjee3j0Kj.json",
+    "active": false,
+    "nodes_count": 20
+  },
+  {
+    "id": "XBCeA1LSL2zKsMF0",
+    "name": "SEO Content Publish",
+    "filename": "seo-content-publish_XBCeA1LSL2zKsMF0.json",
+    "active": false,
+    "nodes_count": 3
+  },
+  {
+    "id": "ZxfCM7qgd9hafJ4r",
+    "name": "Francis Lead Gen Ethical Lifestyle AiMPACT",
+    "filename": "francis-lead-gen-ethical-lifestyle-aimpact_ZxfCM7qgd9hafJ4r.json",
+    "active": false,
+    "nodes_count": 18
+  },
+  {
+    "id": "piRmNffX3LTEQreT",
+    "name": "Francis Agentic Cyrcle of Truth",
+    "filename": "francis-agentic-cyrcle-of-truth_piRmNffX3LTEQreT.json",
+    "active": false,
+    "nodes_count": 50
+  },
+  {
+    "id": "0dSuaXr6q4iqYYDM",
+    "name": "Ads Automation System (Fully Simplified)",
+    "filename": "ads-automation-system-fully-simplified_0dSuaXr6q4iqYYDM.json",
+    "active": false,
+    "nodes_count": 39
+  },
+  {
+    "id": "Db9OoA4MQ26iUIsj",
+    "name": "eMailManagmentAgenticSystem",
+    "filename": "emailmanagmentagenticsystem_Db9OoA4MQ26iUIsj.json",
+    "active": false,
+    "nodes_count": 104
+  },
+  {
+    "id": "hqut0RU55KHcxkfM",
+    "name": "AI-Powered Email Triage & Auto-Response System luca@aimpactagency.ai",
+    "filename": "ai-powered-email-triage-auto-response-system-lucaaimpactagencyai_hqut0RU55KHcxkfM.json",
+    "active": false,
+    "nodes_count": 68
+  },
+  {
+    "id": "1E8yLfopslVC5QDu",
+    "name": "Voice assistant agent (with Telegram and Gcal)",
+    "filename": "voice-assistant-agent-with-telegram-and-gcal_1E8yLfopslVC5QDu.json",
+    "active": false,
+    "nodes_count": 11
+  },
+  {
+    "id": "x0Xl6wCSAHOSVhu6",
+    "name": "AI-Powered Email Triage & Auto-Response System luca@aimpatmarketingagency.com",
+    "filename": "ai-powered-email-triage-auto-response-system-lucaaimpatmarketingagencycom_x0Xl6wCSAHOSVhu6.json",
+    "active": false,
+    "nodes_count": 68
+  },
+  {
+    "id": "TbNJyorWm3n0hacm",
+    "name": "Lead gen - Clay to LinkedIn",
+    "filename": "lead-gen-clay-to-linkedin_TbNJyorWm3n0hacm.json",
+    "active": false,
+    "nodes_count": 11
+  },
+  {
+    "id": "cvqJEcgPzEsIdepi",
+    "name": "AI Blog Post Draft Creation",
+    "filename": "ai-blog-post-draft-creation_cvqJEcgPzEsIdepi.json",
+    "active": false,
+    "nodes_count": 0
+  },
+  {
+    "id": "P6GHsW1nzsARQQ7a",
+    "name": "AI Clay - LinkedIn",
+    "filename": "ai-clay-linkedin_P6GHsW1nzsARQQ7a.json",
+    "active": false,
+    "nodes_count": 5
+  },
+  {
+    "id": "AAIoY5XaZlnwos4Y",
+    "name": "Clay-LinkedIn",
+    "filename": "clay-linkedin_AAIoY5XaZlnwos4Y.json",
+    "active": false,
+    "nodes_count": 5
+  },
+  {
+    "id": "BxiAgHWA1FYPhEMj",
+    "name": "Joke agent (with HTTP tool)",
+    "filename": "joke-agent-with-http-tool_BxiAgHWA1FYPhEMj.json",
+    "active": false,
+    "nodes_count": 7
+  },
+  {
+    "id": "4O7zwC8CqFFnXQIw",
+    "name": "AI Blog Post Creation and Publication",
+    "filename": "ai-blog-post-creation-and-publication_4O7zwC8CqFFnXQIw.json",
+    "active": false,
+    "nodes_count": 80
+  },
+  {
+    "id": "WVewr8ijezs711wW",
+    "name": "Hubspot Company Research Trigger",
+    "filename": "hubspot-company-research-trigger_WVewr8ijezs711wW.json",
+    "active": false,
+    "nodes_count": 4
+  },
+  {
+    "id": "SNurcBa8QgS14nMY",
+    "name": "AIMPACT Master AI Agent (New)",
+    "filename": "aimpact-master-ai-agent-new_SNurcBa8QgS14nMY.json",
+    "active": false,
+    "nodes_count": 40
+  },
+  {
+    "id": "3RPh3lN6SYYbmpbt",
+    "name": "Lead Generator",
+    "filename": "lead-generator_3RPh3lN6SYYbmpbt.json",
+    "active": false,
+    "nodes_count": 9
+  },
+  {
+    "id": "kxKhejN6CzWwKUox",
+    "name": "2025 08 AI Agent Dynamous",
+    "filename": "2025-08-ai-agent-dynamous_kxKhejN6CzWwKUox.json",
+    "active": false,
+    "nodes_count": 73
+  },
+  {
+    "id": "dfBBMKrsUUZ4aDTt",
+    "name": "My workflow 3",
+    "filename": "my-workflow-3_dfBBMKrsUUZ4aDTt.json",
+    "active": false,
+    "nodes_count": 2
+  },
+  {
+    "id": "k3NeRRZJY2T7TEev",
+    "name": "My workflow 2",
+    "filename": "my-workflow-2_k3NeRRZJY2T7TEev.json",
+    "active": false,
+    "nodes_count": 18
+  },
+  {
+    "id": "RM1nzpG0xgPzSweG",
+    "name": "ClickUp MCP (All Original)",
+    "filename": "clickup-mcp-all-original_RM1nzpG0xgPzSweG.json",
+    "active": false,
+    "nodes_count": 46
+  },
+  {
+    "id": "an7riWJXHrYCpjDH",
+    "name": "Google Sheets MCP",
+    "filename": "google-sheets-mcp_an7riWJXHrYCpjDH.json",
+    "active": false,
+    "nodes_count": 21
+  },
+  {
+    "id": "NFGTa7AVZF4jFeGX",
+    "name": "GoogleCalender MCP",
+    "filename": "googlecalender-mcp_NFGTa7AVZF4jFeGX.json",
+    "active": false,
+    "nodes_count": 18
+  },
+  {
+    "id": "n82Xz3emLJYuJWH3",
+    "name": "Google Drive MCP",
+    "filename": "google-drive-mcp_n82Xz3emLJYuJWH3.json",
+    "active": false,
+    "nodes_count": 19
+  },
+  {
+    "id": "Kfz6ouHhTwkBFcrI",
+    "name": "Hubspot MCP (All Original)",
+    "filename": "hubspot-mcp-all-original_Kfz6ouHhTwkBFcrI.json",
+    "active": false,
+    "nodes_count": 32
+  },
+  {
+    "id": "5bjffwwinMCiFeYt",
+    "name": "Social Media Agent",
+    "filename": "social-media-agent_5bjffwwinMCiFeYt.json",
+    "active": false,
+    "nodes_count": 65
+  },
+  {
+    "id": "H1GTGgAmnqn0SDHh",
+    "name": "Orchestrator",
+    "filename": "orchestrator_H1GTGgAmnqn0SDHh.json",
+    "active": false,
+    "nodes_count": 19
+  },
+  {
+    "id": "9KRC78DcPCyrAVMO",
+    "name": "Gmail MCP Server (Delete)",
+    "filename": "gmail-mcp-server-delete_9KRC78DcPCyrAVMO.json",
+    "active": false,
+    "nodes_count": 2
+  },
+  {
+    "id": "9F4rdhxo0eZKQbyb",
+    "name": "My workflow",
+    "filename": "my-workflow_9F4rdhxo0eZKQbyb.json",
+    "active": false,
+    "nodes_count": 35
+  },
+  {
+    "id": "Jv9qqhogjcCjrHpq",
+    "name": "2025-08-15 Save email attachment",
+    "filename": "2025-08-15-save-email-attachment_Jv9qqhogjcCjrHpq.json",
+    "active": false,
+    "nodes_count": 61
+  },
+  {
+    "id": "tcw6i0qyhrP6xInf",
+    "name": "Upload to Instantly system 3",
+    "filename": "upload-to-instantly-system-3_tcw6i0qyhrP6xInf.json",
+    "active": false,
+    "nodes_count": 31
+  },
+  {
+    "id": "ajKIWtLbcg7IrqVQ",
+    "name": "Possible flow - 2025-08 LeadGen With Hunter",
+    "filename": "possible-flow-2025-08-leadgen-with-hunter_ajKIWtLbcg7IrqVQ.json",
+    "active": false,
+    "nodes_count": 25
+  },
+  {
+    "id": "Bj7nXLVdIiC8fe8O",
+    "name": "2025 08 AI Agent Dynamous",
+    "filename": "2025-08-ai-agent-dynamous_Bj7nXLVdIiC8fe8O.json",
+    "active": false,
+    "nodes_count": 73
+  },
+  {
+    "id": "CXjEawVy2T5wJ8qF",
+    "name": "Gmail MCP Server (All Original)",
+    "filename": "gmail-mcp-server-all-original_CXjEawVy2T5wJ8qF.json",
+    "active": false,
+    "nodes_count": 26
+  },
+  {
+    "id": "9w51eZDgPD9U5XaM",
+    "name": "Gmail MCP Server \u2013 Your All\u2011in\u2011One AI Email Toolkit",
+    "filename": "gmail-mcp-server-your-allinone-ai-email-toolkit_9w51eZDgPD9U5XaM.json",
+    "active": false,
+    "nodes_count": 27
+  }
+]

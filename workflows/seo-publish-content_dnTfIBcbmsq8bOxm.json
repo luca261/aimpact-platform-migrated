@@ -1,0 +1,996 @@
+{
+  "updatedAt": "2026-03-12T13:07:58.967Z",
+  "createdAt": "2025-12-12T13:18:05.758Z",
+  "id": "dnTfIBcbmsq8bOxm",
+  "name": "SEO Publish Content",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "seo-blog-content-publish",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -640,
+        96
+      ],
+      "id": "4dae63f2-3995-49d0-99c5-17940613bc8b",
+      "name": "Webhook",
+      "webhookId": "963a5873-5e12-4f51-a41b-c5bd7104e6a6"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b9bbd13e-5b47-47a9-af04-acd60a676ed9",
+                    "leftValue": "={{ $json.body.Purpose }}",
+                    "rightValue": "draft-tofu-blog-content",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": " draft-tofu-blog-content"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "49576298-4a10-47f1-a229-c471507e60cb",
+                    "leftValue": "={{ $json.body.Purpose }}",
+                    "rightValue": "draft-mofu-blog-content",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "draft-mofu-blog-content"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -256,
+        96
+      ],
+      "id": "33fb2239-3033-49e5-89a4-cb047983fdb0",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appSefqOivfItpdkN",
+          "mode": "list",
+          "cachedResultName": "SEO Content Generation",
+          "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblIhY7tzAnRmc6rr",
+          "mode": "list",
+          "cachedResultName": "MOFU/Silo Topics",
+          "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN/tblIhY7tzAnRmc6rr"
+        },
+        "id": "={{ $json.body.RecordID }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        176
+      ],
+      "id": "e78bb5c0-5fea-4518-9134-1292e98f8966",
+      "name": "Get a record (MOFU Topics)",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "BxJCut85Y8UwY6Ue",
+          "name": "Airtable Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appSefqOivfItpdkN",
+          "mode": "list",
+          "cachedResultName": "SEO Content Generation",
+          "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblJd6jdStghmU7rn",
+          "mode": "list",
+          "cachedResultName": "TOFU/Sub-Silo Topics",
+          "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN/tblJd6jdStghmU7rn"
+        },
+        "id": "={{ $json.body.RecordID }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        -16
+      ],
+      "id": "4d95c397-03a2-4b3c-972a-c05e1355646b",
+      "name": "Get a record (TOFU Sub-Topics)",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "BxJCut85Y8UwY6Ue",
+          "name": "Airtable Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Website }}",
+                    "rightValue": "https://www.the-original-design-shop.com",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "aa31b0c2-2109-4eb6-b68b-5f16d85ea961"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "The Original Design Shop"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1456,
+        64
+      ],
+      "id": "92b385ec-5372-44d6-989b-fcf9eb2ed254",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appSefqOivfItpdkN",
+          "mode": "list",
+          "cachedResultName": "SEO Content Generation",
+          "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblDcRmvQEDDKkEoH",
+          "mode": "list",
+          "cachedResultName": "Companies",
+          "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN/tblDcRmvQEDDKkEoH"
+        },
+        "id": "={{ $json.Company[0] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1248,
+        64
+      ],
+      "id": "840b812c-db3d-4448-bc97-d014d9a39340",
+      "name": "Get a record (Company)1",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "BxJCut85Y8UwY6Ue",
+          "name": "Airtable Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bf59f645-d096-4292-a915-2ddc5ab37865",
+              "name": "blog_type",
+              "value": "MOFU",
+              "type": "string"
+            },
+            {
+              "id": "284fb29c-b81c-4407-a3f4-986265e92216",
+              "name": "Blog Title",
+              "value": "={{ $json['Topic Name'] || $json['Sub-Topic Name'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        752,
+        80
+      ],
+      "id": "0d7b7c60-fa2d-4e08-a233-01939c12739e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "27fa4514-3f92-4a8e-b7a1-31e29a134c6a",
+              "leftValue": "={{ $json['Blog Content'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "24f29c1c-a531-4c1f-877f-03570e223a84",
+              "leftValue": "={{ $json['Blog Title'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        944,
+        80
+      ],
+      "id": "da3013c4-49bc-40e1-a163-7279828adeb7",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "title": "={{ $('Edit Fields').item.json['Blog Title'] }}",
+        "additionalFields": {
+          "content": "={{ $json['Blog Content HTML'] }}"
+        }
+      },
+      "type": "n8n-nodes-base.wordpress",
+      "typeVersion": 1,
+      "position": [
+        1936,
+        64
+      ],
+      "id": "2f0f03c2-285b-472a-8ff6-2343594fb795",
+      "name": "Create a post",
+      "credentials": {
+        "wordpressApi": {
+          "id": "2VuEcjgIswLxrEPJ",
+          "name": "Wordpress Account (Original Design Shop)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "markdownToHtml",
+        "markdown": "={{ $('Edit Fields').item.json['Blog Content'] }}\n\n\n## FAQS\n\n{{ $('Edit Fields').item.json['Blog FAQs'] }}\n\n",
+        "destinationKey": "Blog Content HTML",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        1728,
+        64
+      ],
+      "id": "3b70f356-48ff-4d86-90a3-8c68fdde9e24",
+      "name": "Markdown"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Get a record (TOFU Sub-Topics)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a record (MOFU Topics)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record (TOFU Sub-Topics)": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record (Company)1": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record (MOFU Topics)": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get a record (Company)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-aimpact.up.railway.app",
+            "user-agent": "Mozilla/5.0 (compatible; AirtableScripting; +https://airtable.com/developers/scripting;)",
+            "content-length": "68",
+            "accept": "*/*",
+            "accept-encoding": "gzip,deflate",
+            "content-type": "application/json",
+            "x-airtable-source": "appSefqOivfItpdkN/wflZHhu0buFCm3TXa",
+            "x-forwarded-for": "3.230.135.217",
+            "x-forwarded-host": "n8n-aimpact.up.railway.app",
+            "x-forwarded-proto": "https",
+            "x-railway-edge": "railway/us-east4-eqdc4a",
+            "x-railway-request-id": "HIgGpVY6TrupL_oICx5-qw",
+            "x-real-ip": "3.230.135.217",
+            "x-request-start": "1765561015881"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "RecordID": "recHq9GJMXOuhYvLv",
+            "Purpose": "draft-tofu-blog-content"
+          },
+          "webhookUrl": "https://n8n-aimpact.up.railway.app/webhook/seo-blog-content-publish",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "versionId": "2ea83eeb-a54a-435c-90b6-5692e7e6d28f",
+  "activeVersionId": "2ea83eeb-a54a-435c-90b6-5692e7e6d28f",
+  "versionCounter": 48,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-12-12T13:18:05.758Z",
+      "createdAt": "2025-12-12T13:18:05.758Z",
+      "role": "workflow:owner",
+      "workflowId": "dnTfIBcbmsq8bOxm",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-12T13:08:11.264Z",
+    "createdAt": "2026-03-12T13:07:58.973Z",
+    "versionId": "2ea83eeb-a54a-435c-90b6-5692e7e6d28f",
+    "workflowId": "dnTfIBcbmsq8bOxm",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "seo-blog-content-publish",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          -640,
+          96
+        ],
+        "id": "4dae63f2-3995-49d0-99c5-17940613bc8b",
+        "name": "Webhook",
+        "webhookId": "963a5873-5e12-4f51-a41b-c5bd7104e6a6"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "b9bbd13e-5b47-47a9-af04-acd60a676ed9",
+                      "leftValue": "={{ $json.body.Purpose }}",
+                      "rightValue": "draft-tofu-blog-content",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": " draft-tofu-blog-content"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "49576298-4a10-47f1-a229-c471507e60cb",
+                      "leftValue": "={{ $json.body.Purpose }}",
+                      "rightValue": "draft-mofu-blog-content",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals",
+                        "name": "filter.operator.equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "draft-mofu-blog-content"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.3,
+        "position": [
+          -256,
+          96
+        ],
+        "id": "33fb2239-3033-49e5-89a4-cb047983fdb0",
+        "name": "Switch"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "base": {
+            "__rl": true,
+            "value": "appSefqOivfItpdkN",
+            "mode": "list",
+            "cachedResultName": "SEO Content Generation",
+            "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblIhY7tzAnRmc6rr",
+            "mode": "list",
+            "cachedResultName": "MOFU/Silo Topics",
+            "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN/tblIhY7tzAnRmc6rr"
+          },
+          "id": "={{ $json.body.RecordID }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          448,
+          176
+        ],
+        "id": "e78bb5c0-5fea-4518-9134-1292e98f8966",
+        "name": "Get a record (MOFU Topics)",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "BxJCut85Y8UwY6Ue",
+            "name": "Airtable Account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "base": {
+            "__rl": true,
+            "value": "appSefqOivfItpdkN",
+            "mode": "list",
+            "cachedResultName": "SEO Content Generation",
+            "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblJd6jdStghmU7rn",
+            "mode": "list",
+            "cachedResultName": "TOFU/Sub-Silo Topics",
+            "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN/tblJd6jdStghmU7rn"
+          },
+          "id": "={{ $json.body.RecordID }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          448,
+          -16
+        ],
+        "id": "4d95c397-03a2-4b3c-972a-c05e1355646b",
+        "name": "Get a record (TOFU Sub-Topics)",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "BxJCut85Y8UwY6Ue",
+            "name": "Airtable Account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 3
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.Website }}",
+                      "rightValue": "https://www.the-original-design-shop.com",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "aa31b0c2-2109-4eb6-b68b-5f16d85ea961"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "The Original Design Shop"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.4,
+        "position": [
+          1456,
+          64
+        ],
+        "id": "92b385ec-5372-44d6-989b-fcf9eb2ed254",
+        "name": "Switch2"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "base": {
+            "__rl": true,
+            "value": "appSefqOivfItpdkN",
+            "mode": "list",
+            "cachedResultName": "SEO Content Generation",
+            "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblDcRmvQEDDKkEoH",
+            "mode": "list",
+            "cachedResultName": "Companies",
+            "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN/tblDcRmvQEDDKkEoH"
+          },
+          "id": "={{ $json.Company[0] }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          1248,
+          64
+        ],
+        "id": "840b812c-db3d-4448-bc97-d014d9a39340",
+        "name": "Get a record (Company)1",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "BxJCut85Y8UwY6Ue",
+            "name": "Airtable Account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "bf59f645-d096-4292-a915-2ddc5ab37865",
+                "name": "blog_type",
+                "value": "MOFU",
+                "type": "string"
+              },
+              {
+                "id": "284fb29c-b81c-4407-a3f4-986265e92216",
+                "name": "Blog Title",
+                "value": "={{ $json['Topic Name'] || $json['Sub-Topic Name'] }}",
+                "type": "string"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          752,
+          80
+        ],
+        "id": "0d7b7c60-fa2d-4e08-a233-01939c12739e",
+        "name": "Edit Fields"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 3
+            },
+            "conditions": [
+              {
+                "id": "27fa4514-3f92-4a8e-b7a1-31e29a134c6a",
+                "leftValue": "={{ $json['Blog Content'] }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "exists",
+                  "singleValue": true
+                }
+              },
+              {
+                "id": "24f29c1c-a531-4c1f-877f-03570e223a84",
+                "leftValue": "={{ $json['Blog Title'] }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "exists",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.3,
+        "position": [
+          944,
+          80
+        ],
+        "id": "da3013c4-49bc-40e1-a163-7279828adeb7",
+        "name": "If"
+      },
+      {
+        "parameters": {
+          "title": "={{ $('Edit Fields').item.json['Blog Title'] }}",
+          "additionalFields": {
+            "content": "={{ $json['Blog Content HTML'] }}"
+          }
+        },
+        "type": "n8n-nodes-base.wordpress",
+        "typeVersion": 1,
+        "position": [
+          1936,
+          64
+        ],
+        "id": "2f0f03c2-285b-472a-8ff6-2343594fb795",
+        "name": "Create a post",
+        "credentials": {
+          "wordpressApi": {
+            "id": "2VuEcjgIswLxrEPJ",
+            "name": "Wordpress Account (Original Design Shop)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "mode": "markdownToHtml",
+          "markdown": "={{ $('Edit Fields').item.json['Blog Content'] }}\n\n\n## FAQS\n\n{{ $('Edit Fields').item.json['Blog FAQs'] }}\n\n",
+          "destinationKey": "Blog Content HTML",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.markdown",
+        "typeVersion": 1,
+        "position": [
+          1728,
+          64
+        ],
+        "id": "3b70f356-48ff-4d86-90a3-8c68fdde9e24",
+        "name": "Markdown"
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Switch",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch": {
+        "main": [
+          [
+            {
+              "node": "Get a record (TOFU Sub-Topics)",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Get a record (MOFU Topics)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a record (TOFU Sub-Topics)": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a record (Company)1": {
+        "main": [
+          [
+            {
+              "node": "Switch2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a record (MOFU Topics)": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If": {
+        "main": [
+          [
+            {
+              "node": "Get a record (Company)1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch2": {
+        "main": [
+          [
+            {
+              "node": "Markdown",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Markdown": {
+        "main": [
+          [
+            {
+              "node": "Create a post",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": "Version 2ea83eeb",
+    "description": "",
+    "autosaved": true,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-12T13:08:11.247Z",
+        "id": 366,
+        "workflowId": "dnTfIBcbmsq8bOxm",
+        "versionId": "2ea83eeb-a54a-435c-90b6-5692e7e6d28f",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "updatedAt": "2026-03-12T13:26:34.900Z",
+  "createdAt": "2026-01-31T04:40:33.330Z",
+  "id": "A5rCbH2Eubu3Dq5B",
+  "name": "RITA Content Validator",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// Extract input from webhook\nconst content = $input.item.json.body.content;\nconst client = $input.item.json.body.client || 'commonnet';\nconst language = $input.item.json.body.language || 'en';\n\n// Get voice rules from Pinecone results (from previous HTTP request)\nconst pineconeResults = $input.item.json.matches || [];\n\n// Build voice rules from Pinecone results\nconst voiceRules = pineconeResults.map(match => {\n  const meta = match.metadata;\n  return {\n    category: meta.category,\n    severity: meta.severity,\n    rule: meta.rule,\n    examples: [\n      { violation: meta.example_violation, correct: meta.example_correct }\n    ]\n  };\n});\n\n// Fallback to embedded rules if Pinecone returns nothing\nif (voiceRules.length === 0) {\n  voiceRules.push(\n    {\n      category: 'third_person_voice',\n      severity: 'high',\n      rule: \"Never use 'we', 'our', 'us', 'you', 'your'. Always use third-person: 'CommonNet', 'the team', 'organizations'.\",\n      examples: [\n        { violation: \"At CommonNet, we partner with organizations\", correct: \"CommonNet partners with organizations\" }\n      ]\n    },\n    {\n      category: 'commercial_language',\n      severity: 'high',\n      rule: \"Avoid marketing jargon and buzzwords: 'bedrock of ambition', 'drives progress', 'craft bespoke', 'comprehensive suite', 'seamlessly', 'empower'.\",\n      examples: [\n        { violation: \"CommonNet delivers the bedrock of digital ambition\", correct: \"CommonNet delivers reliable digital infrastructure\" }\n      ]\n    },\n    {\n      category: 'absolute_guarantees',\n      severity: 'high',\n      rule: \"Never make absolute guarantees. Forbidden: 'guarantee', 'ensure', 'always', 'never' (in promises), '100%', 'completely'. Use: 'designed to', 'supports', 'aims to'.\",\n      examples: [\n        { violation: \"We guarantee consistent bandwidth\", correct: \"Designed to provide consistent bandwidth\" }\n      ]\n    },\n    {\n      category: 'partnership_positioning',\n      severity: 'medium',\n      rule: \"CommonNet is an infrastructure partner, not a vendor. Avoid: 'offerings', 'solutions', 'services', 'packages'. Use: 'infrastructure', 'capabilities', 'partnership'.\",\n      examples: [\n        { violation: \"CommonNet offers connectivity solutions\", correct: \"CommonNet provides connectivity infrastructure\" }\n      ]\n    },\n    {\n      category: 'infrastructure_ownership',\n      severity: 'medium',\n      rule: \"Emphasize physical infrastructure ownership. CommonNet owns data centers in Pisa and Massarosa, Italy. Emphasize Italian territory and GDPR/ACN compliance.\",\n      examples: [\n        { violation: \"CommonNet provides cloud services\", correct: \"CommonNet operates data centers in Pisa and Massarosa, providing cloud infrastructure from Italian-owned facilities\" }\n      ]\n    }\n  );\n}\n\n// Build comprehensive validation prompt\nconst validationPrompt = `You are RITA (Rigorous Integrity & Tone Auditor), a specialized content validation system for CommonNet's brand voice.\n\n**Your task:** Analyze the following content and identify violations in these categories:\n\n1. **thirdPersonVoice** - Using 'we', 'our', 'you', 'your' instead of third-person\n2. **commercialLanguage** - Marketing jargon, buzzwords, superlatives\n3. **absoluteGuarantees** - Absolute promises ('guarantee', 'ensure', 'always')\n4. **partnershipPositioning** - Vendor language instead of partnership language\n5. **infrastructureOwnership** - Missing emphasis on physical infrastructure ownership\n\n**CommonNet Voice Rules:**\n\n${voiceRules.map(r => `### ${r.category} (Severity: ${r.severity})\\n${r.rule}\\n\\nExamples:\\n${r.examples.map(e => `- Violation: \"${e.violation}\"\\n  Correct: \"${e.correct}\"`).join('\\n')}`).join('\\n\\n')}\n\n**Content to validate:**\n\n${content}\n\n**Output format (JSON):**\n{\n  \"confidenceScore\": 0-100,\n  \"violations\": {\n    \"thirdPersonVoice\": [\n      {\n        \"text\": \"exact quoted text\",\n        \"reason\": \"why this violates third-person voice\",\n        \"severity\": \"high|medium|low\",\n        \"suggestion\": \"corrected version\"\n      }\n    ],\n    \"commercialLanguage\": [...],\n    \"absoluteGuarantees\": [...],\n    \"partnershipPositioning\": [...],\n    \"infrastructureOwnership\": [...]\n  },\n  \"summary\": \"brief overall assessment\"\n}`;\n\nreturn {\n  content,\n  client,\n  language,\n  validationPrompt,\n  voiceRulesCount: voiceRules.length\n};"
+      },
+      "id": "build-prompt",
+      "name": "Build Validation Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "anthropic/claude-3.5-sonnet"
+            },
+            {
+              "name": "messages",
+              "value": "={{[\n  { role: 'system', content: 'You are RITA, a content validation system. Always respond with valid JSON only.' },\n  { role: 'user', content: $json.validationPrompt }\n]}}"
+            },
+            {
+              "name": "response_format",
+              "value": "={{ { type: 'json_object' } }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "llm-validation",
+      "name": "LLM Validation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        752,
+        304
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "JmlJ2ljjuzFAOsK6",
+          "name": "openrouter-api-key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse LLM response\nconst llmResponse = JSON.parse($input.item.json.choices[0].message.content);\n\n// Calculate status based on confidence score\nlet status;\nif (llmResponse.confidenceScore >= 95) status = 'excellent';\nelse if (llmResponse.confidenceScore >= 85) status = 'good';\nelse if (llmResponse.confidenceScore >= 70) status = 'fair';\nelse if (llmResponse.confidenceScore >= 50) status = 'poor';\nelse status = 'failed';\n\n// Format final response\nconst response = {\n  confidenceScore: llmResponse.confidenceScore,\n  status,\n  violations: llmResponse.violations,\n  summary: llmResponse.summary,\n  timestamp: new Date().toISOString()\n};\n\nreturn response;"
+      },
+      "id": "parse-results",
+      "name": "Parse Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        976,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "respond-webhook",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rita-validate",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -176,
+        560
+      ],
+      "id": "ce161350-fec4-404a-abd7-99e22691113a",
+      "name": "Webhook",
+      "webhookId": "fc5f08af-6a8c-483d-b460-3371085e2a88",
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.pinecone.io/query",
+        "options": {}
+      },
+      "id": "query-pinecone-http",
+      "name": "Query Pinecone Rules (HTTP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        192,
+        544
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Query Pinecone Rules (HTTP)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query Pinecone Rules (HTTP)": {
+      "main": [
+        [
+          {
+            "node": "Build Validation Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Validation Prompt": {
+      "main": [
+        [
+          {
+            "node": "LLM Validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Validation": {
+      "main": [
+        [
+          {
+            "node": "Parse Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Results": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "8411377d-3634-48d3-9582-a550748e8226",
+  "activeVersionId": null,
+  "versionCounter": 42,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-01-31T04:40:33.330Z",
+      "createdAt": "2026-01-31T04:40:33.330Z",
+      "role": "workflow:owner",
+      "workflowId": "A5rCbH2Eubu3Dq5B",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

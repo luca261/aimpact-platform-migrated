@@ -1,0 +1,330 @@
+{
+  "updatedAt": "2026-01-29T21:58:55.870Z",
+  "createdAt": "2026-01-27T00:22:11.249Z",
+  "id": "v4u7jOTOiFUkO0xC",
+  "name": "Centralized error monitoring & alerts via Telegram, Slack & other messengers",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# ERROR NOTIFIER\n\n",
+        "height": 80,
+        "width": 660,
+        "color": 6
+      },
+      "id": "06623d7e-80a2-4f7d-86d8-99eb139760a9",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        640
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {},
+      "id": "eb9762e3-1c49-4c18-aab0-ce04bb54d3c5",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "position": [
+        928,
+        352
+      ],
+      "typeVersion": 1,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "9925c654-17de-47c7-83b1-0b062c86be90",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        928,
+        768
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "content": "# How it works\nThis workflow automatically sends notifications when any other workflow fails.\n\nAlgorithm:\n- Create a workflow with \"**ERROR NOTIFIER**\".\n- Copy and paste \"**ERROR ALERTER**\" into your workflows and activate.\n- Add credentials using your preferred channel.\n\nPlease check out my other items on [gumroad](https://boanse.gumroad.com/?section=k_Sn6LcT_dzJFnp5jmsM5A%3D%3D)\nYou might also like something else\u263a\ufe0f",
+        "height": 300,
+        "width": 440
+      },
+      "id": "d8ad4b78-3387-44ce-894b-4c4c21863f1c",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "61Flju0VYVpEMHzD",
+          "cachedResultName": "Error_Notifier-v1-no_db"
+        },
+        "workflowInputs": {
+          "value": {},
+          "schema": [],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "e57e084d-b215-4666-964c-01c2b17984c7",
+      "name": "Execute Bag Alert Workflow",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        1152,
+        352
+      ],
+      "typeVersion": 1.2,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get data\nconst errorData = $input.first().json;\n\n\n// Get fallback\nconst execution = errorData.execution || {};\nconst workflow = errorData.workflow || {};\nconst error = execution.error || {};\n\n\nconst workflowName = workflow.name || 'Unknown';\n\nconst nodeName = execution?.lastNodeExecuted|| 'Unknown';\nconst errorMessage = error.message || '-';\nconst errorDescription = error?.context?.messageTemplate || 'No description';\nconst timestamp = error.timestamp ? new Date(error.timestamp).toLocaleString('ru-RU') : 'Unknown';\n\nconst executionUrl = execution.url || '#';\nconst executionId = execution.id || 'Unknown';\nconst errorLevel = error.level ? error.level.toUpperCase() : 'UNKNOWN';\n\n\nconst message = \n`\ud83d\udea8 <b>WORKFLOW ERROR (<a href=\"${executionUrl}\">${executionId}</a>)</b>\n\nWorkflow: <code>${workflowName}</code>\nNode: <code>${nodeName}</code>\n\n<b>${errorLevel}:</b>\n${errorMessage}\n${errorDescription}\n\n${timestamp}`;\n\n\nreturn {\n  json: {\n    message,\n  }\n};"
+      },
+      "id": "51276cbe-9156-4b88-938f-95919c20fd2f",
+      "name": "Prepare Messages For Notify",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1152,
+        768
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "content": "# ERROR ALERTER",
+        "height": 80,
+        "width": 440,
+        "color": 6
+      },
+      "id": "a8b62ee0-f379-47e1-b9e0-d76700edd361",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "# Setup\n- ## Add Credentials:\n   - WhatsApp (OAuth & API)\n   - Telegram\n   - Gmail\n   - Discord\n   - Slack",
+        "height": 240,
+        "width": 440
+      },
+      "id": "32389017-571e-4efc-bb5d-155426626f01",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        640
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "sendTo": "@gmail.com",
+        "subject": "Error Workflow",
+        "message": "={{ $json.message }}",
+        "options": {}
+      },
+      "id": "d066e29c-9c77-4089-8560-9736db38754a",
+      "name": "Send Notify to Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        1376,
+        1168
+      ],
+      "webhookId": "52f0cc71-1ad8-4f9a-b07c-bae9be1e217c",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "huweUUWzK1RgGjjp",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "recipientPhoneNumber": "+1234567890",
+        "textBody": "={{ $json.message }}",
+        "additionalFields": {}
+      },
+      "id": "b38ff563-c8c9-408d-a99e-d8c93ba5f309",
+      "name": "Send Notify to Whatsapp",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        1376,
+        960
+      ],
+      "webhookId": "fde1b1fc-48dc-4d7b-b48a-c42b36225a43",
+      "typeVersion": 1,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "chatId": "=YOUR_CHAT_ID",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "97a95663-5650-423a-a28b-ea18182c0e69",
+      "name": "Send Notify to Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1376,
+        768
+      ],
+      "webhookId": "13c616bf-a3ad-4035-998a-1dfe6021b89f",
+      "typeVersion": 1,
+      "credentials": {
+        "telegramApi": {
+          "id": "lSXA26wAMXjGqiS7",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "options": {}
+      },
+      "id": "cfa7d60b-3e58-4ad2-b445-5f918aac8823",
+      "name": "Send Notify to Discord",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        1376,
+        1360
+      ],
+      "webhookId": "ea0cb122-61d1-4457-9447-34daa40dccdc",
+      "typeVersion": 2,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "text": "={{ $json.message }}",
+        "otherOptions": {}
+      },
+      "id": "b1505ead-f1f1-4816-816b-e2e70cfabcb3",
+      "name": "Send Notify to Slack",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        1376,
+        1568
+      ],
+      "webhookId": "d2b8ce70-e478-4f05-9add-37d859f73dd8",
+      "typeVersion": 2.3,
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Execute Bag Alert Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Messages For Notify": {
+      "main": [
+        [
+          {
+            "node": "Send Notify to Gmail",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Notify to Whatsapp",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Notify to Slack",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Notify to Telegram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Notify to Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Prepare Messages For Notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateId": "5852"
+  },
+  "pinData": {},
+  "versionId": "aad61ffe-aa7a-4d55-a3cd-296452e66719",
+  "activeVersionId": null,
+  "versionCounter": 5,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-01-27T00:22:11.249Z",
+      "createdAt": "2026-01-27T00:22:11.249Z",
+      "role": "workflow:owner",
+      "workflowId": "v4u7jOTOiFUkO0xC",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

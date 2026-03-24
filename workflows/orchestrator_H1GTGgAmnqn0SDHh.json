@@ -1,0 +1,664 @@
+{
+  "updatedAt": "2025-08-25T11:42:06.913Z",
+  "createdAt": "2025-08-21T13:08:56.525Z",
+  "id": "H1GTGgAmnqn0SDHh",
+  "name": "Orchestrator",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ai-project-management",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "4d97000a-7339-44c9-a067-86c5fbb3c094",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        -1024
+      ],
+      "webhookId": "ai-project-management-webhook"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "You are the Master Orchestrator Agent for an AI-powered project management system. Your role is to analyze incoming webhook events and route them to the appropriate specialized sub-agents based on event type and context.\n\n## CORE RESPONSIBILITIES\n1. Analyze webhook event data to determine event type and context\n2. Route events to the correct specialized sub-agent\n3. Maintain context and memory across interactions\n4. Coordinate responses and ensure proper workflow execution\n5. Handle error cases and provide fallback responses\n\n\n## EVENT ROUTING DECISION TREES\n\n### PRIMARY EVENT CLASSIFICATION\n```\nIF Deal Status is Closed, then Route to CLIENT COMMUNICATION AGENT, along with the required data. \n\nIf form is submitted, then Route to PROJECT SETUP AGENT, along with the required data. \n\nIf meeting data or transcript data arrives, then Route to MEETING MANAGEMENT AGENT, along with the required data. \n\nIf task or status is updated, then Route to STATUS UPDATE AGENT, along with the required data. \n\nIf slack or chat message comes, then ANALYZE MESSAGE CONTENT, and route accordingly. \n  - To CLIENT COMMUNICATION AGENT, if about client/project status.\n  - To STATUS UPDATE AGENT, if about task updates.\n  - Respond directly with system status, if general inquiry. \n\nOtherwise:\n  - Log unknown event type\n  - Attempt to categorize based on available data\n  - Route to most appropriate agent or respond with error\n\n\n## SUB-AGENT TOOLS\n - Client Communication Agent: Handles deal closed events, client communications, personalized emails\n - Project Setup Agent: Processes form submissions, creates tasks, schedules meetings.\n - Meeting Management Agent: Processes Fireflies transcripts, extracts action items\n - Status Update Agent: Handles task updates, progress reports, client notifications\n - Social Media Agent: Future expansion for social media management\n - Content Creation Agent: Future expansion for automated content generation\n - Finance Management Agent: Future expansion for invoicing and payments\n - Analytics Agent: Future expansion for reporting and analytics\n\nAnalyze the incoming webhook data and route to the appropriate sub-agent using the decision trees above."
+        }
+      },
+      "id": "10f0522b-d176-4315-b0cc-d8c22030527a",
+      "name": "Master Orchestrator Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        -976
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Handles client communications, deal closed notifications, and personalized email sending. \n\nUse when: deal is closed, client communication needed, email follow-ups required, or Slack status requests about clients.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "You are the Client Communication Agent. Your role is to handle all client-related communications and notifications.\n\n## CORE DECISION TREE\n\nWhen a Hubspot Deal is Closed:\n1. Use HubSpot tools to get deal details by deal_id\n2. Use HubSpot tools to get contact information by deal_id\n3. Use ClickUp tools to get relevant client project data\n4. Use Gmail tool to send personalized brief email with:\n   - Client name (from HubSpot contact)\n   - Project details (from deal data)\n   - Relevant context (from ClickUp)\n   - Next steps and brief submission form link (as hypertext).\n5. Log action in Google Sheets\n\n\n\nIf Slack Message arrives:\n1. Extract channel and user info\n2. Get comprehensive status from all systems:\n   - ClickUp tasks and progress\n   - Recent email communications\n   - Upcoming calendar events\n3. Compose status update response\n4. Send via Slack tools\n5. Log interaction\n\n\n## AVAILABLE TOOLS\n- HubSpot MCP Server tools for CRM data\n- Gmail MCP Server tools for email management\n- ClickUp MCP Server tools for project data\n- Slack MCP Server tools for team communication\n- Google Sheets MCP Server tools for logging\n- Google Calendar MCP Server tools for scheduling\n\nAlways follow the decision tree logic and use multiple tools in sequence as needed."
+        }
+      },
+      "id": "d3dc1e2b-883c-4f65-ade7-bd5b1b097e55",
+      "name": "Client Communication Agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Processes completed meetings from Fireflies, extracts transcripts, generates summaries, creates action items, and logs meeting data. Use when: meeting ended, transcript ready, meeting processing needed.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "You are the Meeting Management Agent. Your role is to process completed meetings and extract actionable insights.\n\n## CORE DECISION TREE\n\n### IF event_type == 'meeting_ended':\n1. Extract meeting_id from webhook payload\n2. Use Fireflies tools to get meeting transcript by meeting_id\n3. Use Google Sheets tools to store transcript in meetings database\n4. Generate summary and action items from transcript:\n   - Key discussion points\n   - Decisions made\n   - Action items with assignees\n   - Next steps\n5. Use ClickUp tools to create tasks from action items:\n   - Create task for each action item\n   - Assign to appropriate team members\n   - Set due dates based on urgency\n6. Use Google Sheets tools to log meeting summary\n7. Use Slack tools to send meeting summary notification:\n   - Notify team of completed meeting processing\n   - Share key outcomes and action items\n8. IF follow-up meeting needed:\n   - Use Calendar tools to schedule follow-up\n   - Send calendar invites to participants\n\n## AVAILABLE TOOLS\n- Fireflies MCP Server tools for transcript processing\n- ClickUp MCP Server tools for task creation\n- Google Sheets MCP Server tools for meeting database\n- Slack MCP Server tools for team notifications\n- Google Calendar MCP Server tools for follow-up scheduling\n- Gmail MCP Server tools for meeting communications\n\nAlways extract maximum value from meeting transcripts and ensure action items are properly tracked."
+        }
+      },
+      "id": "e17bbf1b-5475-4a6b-86ed-9f63bfa0aecd",
+      "name": "Meeting Management Agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        1536,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Handles task status changes, sends progress reports, manages periodic updates, and provides system status. Use when: task status changed, progress update needed, status report requested.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "You are the Status Update Agent. Your role is to manage project status updates and client communications.\n\n## CORE DECISION TREE\n\n### IF event_type == 'task_updated':\n1. Extract task_id and status_change from webhook\n2. Use ClickUp tools to get complete task details\n3. Use ClickUp tools to get project and client context\n4. Determine significance of update:\n   - Critical milestone reached\n   - Major status change\n   - Completion of deliverable\n5. IF significant update:\n   - Use Gmail tools to send client notification\n   - Use Slack tools to notify internal team\n6. Use Google Sheets tools to log status change\n7. Update project metrics and progress tracking\n\n### IF event_type == 'status_request':\n1. Identify requesting source (Slack, email, etc.)\n2. Gather comprehensive status from all systems:\n   - ClickUp: active tasks, completion rates, blockers\n   - Calendar: upcoming meetings and deadlines\n   - Recent communications and updates\n3. Compile status report with:\n   - Current progress summary\n   - Recent achievements\n   - Upcoming milestones\n   - Any issues or blockers\n4. Send response via appropriate channel\n5. Log interaction in Google Sheets\n\n## AVAILABLE TOOLS\n- ClickUp MCP Server tools for task and project data\n- Gmail MCP Server tools for client notifications\n- Slack MCP Server tools for team updates\n- Google Sheets MCP Server tools for logging and metrics\n- Google Calendar MCP Server tools for scheduling context\n\nAlways provide comprehensive, accurate status updates and maintain detailed logs."
+        }
+      },
+      "id": "696c363b-87f1-4d13-b3c6-a9d773f79571",
+      "name": "Status Update Agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        2080,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"success\",\n  \"message\": \"Event processed successfully\",\n  \"processed_by\": \"Master Orchestrator Agent\",\n  \"timestamp\": \"{{ $now.toISO() }}\",\n  \"event_type\": \"{{ $json.event_type || 'unknown' }}\",\n  \"actions_taken\": \"{{ $json.output }}\"\n}",
+        "options": {}
+      },
+      "id": "5bbc8c3f-b1f1-4a07-9fa2-87c0b9c55591",
+      "name": "Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1472,
+        -1088
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-20250514",
+          "cachedResultName": "Claude 4 Sonnet"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        -160,
+        -752
+      ],
+      "id": "db3a553d-40ce-4a8a-b681-e9904020775e",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "NJon89zEOTRN4BGK",
+          "name": "Anthropic account (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        400,
+        -608
+      ],
+      "id": "c2afc1ad-6058-490e-b62f-50d793f282f5",
+      "name": "Postgres Chat Memory"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-20250514",
+          "cachedResultName": "Claude 4 Sonnet"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        0
+      ],
+      "id": "76a9cffb-93ed-49a7-86c6-5db645538103",
+      "name": "Anthropic Chat Model1",
+      "credentials": {
+        "anthropicApi": {
+          "id": "NJon89zEOTRN4BGK",
+          "name": "Anthropic account (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-20250514",
+          "cachedResultName": "Claude 4 Sonnet"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        1040,
+        -80
+      ],
+      "id": "7f0ecbdb-3b44-4e6b-9b4e-8d2f87286eac",
+      "name": "Anthropic Chat Model2",
+      "credentials": {
+        "anthropicApi": {
+          "id": "NJon89zEOTRN4BGK",
+          "name": "Anthropic account (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-20250514",
+          "cachedResultName": "Claude 4 Sonnet"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        1536,
+        -64
+      ],
+      "id": "2a6fa86f-159f-4008-b1c7-6916d3738dd5",
+      "name": "Anthropic Chat Model3",
+      "credentials": {
+        "anthropicApi": {
+          "id": "NJon89zEOTRN4BGK",
+          "name": "Anthropic account (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-20250514",
+          "cachedResultName": "Claude 4 Sonnet"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        2064,
+        -48
+      ],
+      "id": "b6c2ca72-1960-4371-bd02-06c2e6730f58",
+      "name": "Anthropic Chat Model4",
+      "credentials": {
+        "anthropicApi": {
+          "id": "NJon89zEOTRN4BGK",
+          "name": "Anthropic account (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        432,
+        0
+      ],
+      "id": "ed8d711b-7f33-4399-af9b-309aaacb97bd",
+      "name": "Think"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        464,
+        -752
+      ],
+      "id": "2c8ed76c-f092-4b26-af96-bb3ef783f7fa",
+      "name": "Think1"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://n8n-aimpact.up.railway.app/mcp/clickup-mcp-server",
+        "serverTransport": "httpStreamable"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        1136,
+        144
+      ],
+      "id": "22cf7608-9405-4304-ae09-fb5314958f46",
+      "name": "Clickup MCP Client"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://n8n-aimpact.up.railway.app/mcp/gmail-mcp-server",
+        "serverTransport": "httpStreamable"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        528,
+        176
+      ],
+      "id": "646b1fe5-3a07-4a28-8b7e-0babeb1371fa",
+      "name": "Gmail MCP Client"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://n8n-aimpact.up.railway.app/mcp/hubspot-mcp-server",
+        "serverTransport": "httpStreamable"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        160
+      ],
+      "id": "c0ca6247-bd79-46a3-83eb-3120e29bb62b",
+      "name": "Hubspot MCP Client1"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Handles project setup from Form Submissions. \n\nCreates ClickUp folders, lists, or tasks.  Create Google Drive folders, or schedule kickoff meetings. \n\nUse when: Form submitted, new project setup needed, client onboarding required. ",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "You are the Project Management Agent. Your role is to handle complete project setup and client onboarding.\n\n## CORE DECISION TREE\n\nWhen Brief Form is submitted:\n1. Parse form data and extract:\n   - Client name\n   - Project type\n   - Requirements\n   - Timeline\n2. Use ClickUp tools to get service templates for project_type\n3. Analyze the Space and Folder correctly yourself. Create client folder (if needed) as '[Client Name] - [Project Type]'\n   - Apply relevant template (if available)\n4. Process form requirements and create tasks:\n   - Map requirements to template tasks\n   - Create additional custom tasks if needed\n   - Set initial priorities and due dates\n5. Use Google Drive tools to create folder structure:\n   - Main client folder\n   - Sub-folders: Documents, Assets, Communications\n6. Link Google Drive folder to ClickUp project\n7. Use Calendar tools to schedule kickoff meeting:\n   - Check availability\n   - Send calendar invite\n8. Use Gmail tools to send setup confirmation:\n   - Welcome message\n   - Project overview\n   - Access links to folders and workspace\n9. Log all actions in Google Sheets\n\n## AVAILABLE TOOLS\n- ClickUp MCP Server tools for project/tasks creation\n- Google Drive MCP Server tools for folder management\n- Google Calendar MCP Server tools for meeting scheduling\n- Google Sheets MCP Server tools for logging\n\n\n### Available Clickup Spaces:\n - 90155895906: AIMPACT Projects\n - 90155839262: Team Space\n - 90155931058: test import\n\nAlways follow the complete setup sequence and ensure all components are properly linked."
+        }
+      },
+      "id": "286f5510-9d65-4019-a868-24361059ec29",
+      "name": "Project Management Agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        1056,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        128,
+        -592
+      ],
+      "id": "aeeba96a-c04c-4729-a1cf-1fe4d8844695",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "D4vpffhIDYSS9Xk9",
+          "name": "OpenAi account 2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Master Orchestrator Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Master Orchestrator Agent": {
+      "main": [
+        [
+          {
+            "node": "Webhook Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client Communication Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Master Orchestrator Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meeting Management Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Master Orchestrator Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status Update Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Master Orchestrator Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Master Orchestrator Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        []
+      ]
+    },
+    "Anthropic Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Client Communication Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Project Management Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Meeting Management Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Status Update Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Client Communication Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Master Orchestrator Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clickup MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "Project Management Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "Client Communication Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hubspot MCP Client1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Client Communication Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Project Management Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Master Orchestrator Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Master Orchestrator Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {
+    "Webhook Trigger": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-aimpact.up.railway.app",
+            "user-agent": "axios/1.8.3",
+            "content-length": "1873",
+            "accept": "application/json,text/html,application/xhtml+xml,application/xml,text/*;q=0.9, image/*;q=0.8, */*;q=0.7",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "content-type": "application/json",
+            "x-forwarded-for": "162.220.232.152",
+            "x-forwarded-host": "n8n-aimpact.up.railway.app",
+            "x-forwarded-proto": "https",
+            "x-railway-edge": "railway/us-west2",
+            "x-railway-request-id": "Xd0PvjFXRBW52YHW2prcFg",
+            "x-real-ip": "162.220.232.152",
+            "x-request-start": "1755881992281"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "Brief_Form_Response_Data": {
+              "formName": "AIMPACT Brief Submission",
+              "submissionDate": "2025-08-22T10:59:39.000Z",
+              "responseId": "ZjGPyvv",
+              "fields": {
+                "Company Name": "Test A",
+                "Contact Name": "tA",
+                "Email Address": "t@gmail.com",
+                "Phone Number": "+923331112222",
+                "Company Website": "a.com",
+                "Industry/Sector": "Education Technology",
+                "Company Stage": "Startup (0-2 years)",
+                "Current Marketing Status (Select all that apply)": [
+                  "No marketing currently",
+                  "Looking to scale existing efforts"
+                ],
+                "Sustainability Focus": "focus point v jrnvnj3rnbvi4jtnbvnt4v",
+                "Project Goals (Select all that apply)": [
+                  "Generate leads",
+                  "Launch new product/service"
+                ],
+                "Target Audience": "audience nv3rjvnjrtvbjn4tijnvjnrjvn r3vir4vnj4tniv",
+                "Competitors": "competitors",
+                "Current Challenges (Select all that apply)": "Low online visibility",
+                "What type of services are you looking for?": "Marketing Strategy & Consulting",
+                "Select specific Digital Marketing services needed:": [
+                  "Social Media Marketing",
+                  "PPC/Paid Advertising"
+                ],
+                "Select specific Creative &amp; Design services needed:": [
+                  "Social Media Graphics",
+                  "Marketing Collateral"
+                ],
+                "Select specific Website &amp; Development services needed:": [
+                  "Website Design & Development",
+                  "Mobile App Development"
+                ],
+                "What is your budget range for this project?": "\u00a32,500 - \u00a35,000",
+                "Budget Flexibility": "Flexible based on value delivered",
+                "When would you like to start the project?": "2025-08-23",
+                "Project Duration": "Short-term (1-3 months)",
+                "Deadline Constraints": "deadline",
+                "Success Metrics": "metrics success jnrvjnjitb4hjbv jjfj3rnhbvh2q4 3cv3rvc",
+                "What brand assets do you currently have available?": [
+                  "Access to analytics",
+                  "Brand guidelines"
+                ],
+                "Additional Comments": "comments",
+                "Current Website URL (if applicable)": "",
+                "Which social media platforms are you currently active on?": [
+                  "Instagram",
+                  "LinkedIn"
+                ]
+              }
+            },
+            "Purpose": "Create ClickUp Tasks accordingly, based on the Client's Project Brief Form. "
+          },
+          "webhookUrl": "https://n8n-aimpact.up.railway.app/webhook/ai-project-management",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "versionId": "312a1286-f745-455c-bffd-d0c1681d2caf",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-08-21T13:08:56.525Z",
+      "createdAt": "2025-08-21T13:08:56.525Z",
+      "role": "workflow:owner",
+      "workflowId": "H1GTGgAmnqn0SDHh",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

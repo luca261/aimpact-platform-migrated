@@ -1,0 +1,112 @@
+{
+  "updatedAt": "2026-02-13T14:06:26.152Z",
+  "createdAt": "2026-01-24T01:20:10.853Z",
+  "id": "zWk4Q7FeM2ixDUZY",
+  "name": "Circle of Truth - Verification v2",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cot-verify-v2",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const webhookData = $input.first().json;\nconst jobId = webhookData.job_id;\nconst rawText = webhookData.content?.raw_text || \"No content provided\";\nconst apiKey = webhookData.api_key;\n\nif (!apiKey) {\n  return {\n    json: {\n      job_id: jobId,\n      status: \"failed\",\n      error: \"No API key provided\",\n      overall_verdict: \"unknown\",\n      confidence_score: 0,\n      summary: \"Failed: No API key provided\",\n      claims: [],\n      pillars: [],\n      chunks: [],\n      processed_at: new Date().toISOString()\n    }\n  };\n}\n\ntry {\n  const response = await fetch(\"https://openrouter.ai/api/v1/chat/completions\", {\n    method: \"POST\",\n    headers: {\n      \"Content-Type\": \"application/json\",\n      \"Authorization\": \"Bearer \" + apiKey,\n      \"HTTP-Referer\": \"https://veristack.manus.space\",\n      \"X-Title\": \"Circle of Truth\"\n    },\n    body: JSON.stringify({\n      model: \"openai/gpt-4o-mini\",\n      messages: [\n        {\n          role: \"system\",\n          content: \"You are a meticulous fact-checker. Analyze the provided content and identify all factual claims. For each claim, determine if it is supported, contradicted, or unknown based on your knowledge. Never invent information - if you cannot verify something, mark it as unknown. Return ONLY valid JSON with this exact structure: {\\\"overall_verdict\\\": \\\"supported|contradicted|mixed|unknown\\\", \\\"confidence_score\\\": 0.0-1.0, \\\"summary\\\": \\\"Brief summary of findings\\\", \\\"claims\\\": [{\\\"claim_text\\\": \\\"The exact claim\\\", \\\"verdict\\\": \\\"supported|contradicted|unknown\\\", \\\"confidence\\\": 0.0-1.0, \\\"reasoning\\\": \\\"Why this verdict\\\"}], \\\"pillars\\\": [{\\\"title\\\": \\\"Main theme\\\", \\\"summary\\\": \\\"Summary\\\", \\\"verdict\\\": \\\"supported|contradicted|unknown\\\"}]}\"\n        },\n        {\n          role: \"user\",\n          content: \"Analyze this content for factual accuracy:\\n\\n\" + rawText\n        }\n      ],\n      response_format: { type: \"json_object\" }\n    })\n  });\n\n  const data = await response.json();\n  let result;\n  \n  try {\n    const content = data.choices?.[0]?.message?.content || \"{}\";\n    result = typeof content === \"string\" ? JSON.parse(content) : content;\n  } catch (e) {\n    result = {\n      overall_verdict: \"unknown\",\n      confidence_score: 0.5,\n      summary: data.choices?.[0]?.message?.content || \"Analysis completed\",\n      claims: [],\n      pillars: []\n    };\n  }\n\n  return {\n    json: {\n      job_id: jobId,\n      status: \"completed\",\n      overall_verdict: result.overall_verdict || \"unknown\",\n      confidence_score: result.confidence_score || 0.5,\n      summary: result.summary || \"Analysis completed\",\n      claims: result.claims || [],\n      pillars: result.pillars || [],\n      chunks: result.chunks || [],\n      processed_at: new Date().toISOString()\n    }\n  };\n} catch (error) {\n  return {\n    json: {\n      job_id: jobId,\n      status: \"failed\",\n      error: error.message,\n      overall_verdict: \"unknown\",\n      confidence_score: 0,\n      summary: \"Failed: \" + error.message,\n      claims: [],\n      pillars: [],\n      chunks: [],\n      processed_at: new Date().toISOString()\n    }\n  };\n}"
+      },
+      "id": "process-verification",
+      "name": "Process Verification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "respond-webhook",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        750,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Process Verification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Verification": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "b8266676-94e9-440a-bd76-ebd0b9787db4",
+  "activeVersionId": null,
+  "versionCounter": 10,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-01-24T01:20:10.853Z",
+      "createdAt": "2026-01-24T01:20:10.853Z",
+      "role": "workflow:owner",
+      "workflowId": "zWk4Q7FeM2ixDUZY",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

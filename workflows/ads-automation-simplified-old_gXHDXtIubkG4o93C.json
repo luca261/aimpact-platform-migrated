@@ -1,0 +1,4929 @@
+{
+  "updatedAt": "2026-03-17T07:11:07.286Z",
+  "createdAt": "2025-10-31T13:45:25.231Z",
+  "id": "gXHDXtIubkG4o93C",
+  "name": "Ads Automation (Simplified old)",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ads-generation-new-simplified",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -4816,
+        1664
+      ],
+      "id": "420ba326-3347-4cde-8d17-d039366aea43",
+      "name": "Webhook1",
+      "webhookId": "b5e87109-8f7a-48e3-8d44-eb05d0f0e7ed"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appcqxX4efOmGKswD",
+          "mode": "list",
+          "cachedResultName": "Ads Automation",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblXWHcLBplS3zxua",
+          "mode": "list",
+          "cachedResultName": "Video Prompts",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+        },
+        "id": "={{ $json.body.RecordID }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -3792,
+        1824
+      ],
+      "id": "c19e6e23-0139-43fc-96e5-fd2d9de3af33",
+      "name": "Get a record",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.Purpose }}",
+                    "rightValue": "generate-video",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "0bea46b8-fd95-47cd-acc7-1be0f721221d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "=generate-video"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -4112,
+        1792
+      ],
+      "id": "88b65070-b27a-47f8-89ec-8b287e3ef6c8",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8638c4a1-6e0e-4761-9e30-96d11b388eac",
+                    "leftValue": "={{ $json.body.Table }}",
+                    "rightValue": "ad-ideas",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ad-ideas"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.Table }}",
+                    "rightValue": "video-prompts",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "1c6c22c2-fa53-4463-9d58-44b0c00af275"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "video-prompts"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -4480,
+        1648
+      ],
+      "id": "86ed0eae-a5a1-4531-8c18-e77653855a26",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.Purpose }}",
+                    "rightValue": "generate-video-prompts",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "0bea46b8-fd95-47cd-acc7-1be0f721221d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "=generate-video-prompts"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -4336,
+        1360
+      ],
+      "id": "c6654230-b9f8-4d7b-9b3a-67c37d676139",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appcqxX4efOmGKswD",
+          "mode": "list",
+          "cachedResultName": "Ads Automation",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblGVP9BYaNGnMqKu",
+          "mode": "list",
+          "cachedResultName": "Ads Generation (New Simplified)",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblGVP9BYaNGnMqKu"
+        },
+        "id": "={{ $json['For Idea'][0] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -3152,
+        1616
+      ],
+      "id": "2c5aaa52-1ada-4b02-8e21-91dbe3907c75",
+      "name": "Get a record2",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9edfecfc-afc2-428c-a78d-e799c6adf406",
+              "leftValue": "={{ $('Get a record2').item.json['Input Reference Image(s)'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2672,
+        1664
+      ],
+      "id": "6659b0d2-0271-43c9-b61a-59025b5e81f0",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appcqxX4efOmGKswD",
+          "mode": "list",
+          "cachedResultName": "Ads Automation",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblXWHcLBplS3zxua",
+          "mode": "list",
+          "cachedResultName": "Video Prompts",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Generating Video",
+            "id": "={{ $('Get a record').item.json.id }}",
+            "Action Generate Video": false
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Video Prompt",
+              "displayName": "Video Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Action Generate Video",
+              "displayName": "Action Generate Video",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Generated Videos",
+              "displayName": "Generated Videos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Idle",
+                  "value": "Idle"
+                },
+                {
+                  "name": "Action Started",
+                  "value": "Action Started"
+                },
+                {
+                  "name": "Generating Video",
+                  "value": "Generating Video"
+                },
+                {
+                  "name": "Video Generation Completed",
+                  "value": "Video Generation Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "For Idea",
+              "displayName": "For Idea",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1968,
+        1792
+      ],
+      "id": "7807e805-d278-4b74-8caf-30861886b4f4",
+      "name": "Update record2",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "callback-ads-automation-new-simplified",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -4816,
+        2496
+      ],
+      "id": "f8998031-fcd1-4363-ba77-468644feca57",
+      "name": "Webhook",
+      "webhookId": "251cce0f-a523-4410-b6d1-8780f4c52a02"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.query.type }}",
+                    "rightValue": "video-generation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e37a8e99-bc95-4dd1-8eb4-13ae7c9261d4"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "video-generation"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -4512,
+        2480
+      ],
+      "id": "c364cc75-bd3a-4c07-8254-0b59d5dc23f5",
+      "name": "Switch3"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appcqxX4efOmGKswD",
+          "mode": "list",
+          "cachedResultName": "Ads Automation",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblXWHcLBplS3zxua",
+          "mode": "list",
+          "cachedResultName": "Video Prompts",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+        },
+        "id": "={{ $('Switch3').item.json.query.recordId }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -3216,
+        2272
+      ],
+      "id": "e957a50a-07db-4406-b399-c28c78a2e363",
+      "name": "Get a record3",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "67e20378-36f5-49b6-9697-c33bbc9a03f7",
+              "leftValue": "={{ $json.body.data.resultJson }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -4000,
+        2400
+      ],
+      "id": "c35c9546-9b3a-44ac-90fb-f4c43e8a4994",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appcqxX4efOmGKswD",
+          "mode": "list",
+          "cachedResultName": "Ads Automation",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblVA4NUWN7Fmstz4",
+          "mode": "list",
+          "cachedResultName": "Videos",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblVA4NUWN7Fmstz4"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Generated Video": "={{ $('Edit Fields2').item.json.video_url.map(vid => ({\"url\":vid})) }}",
+            "Video Generation TaskID": "={{ $('Switch3').item.json.body.data.taskId }}",
+            "Video Model Used": "Sora 2",
+            "For Prompt": "=[\"{{ $json.id }}\"]"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Generated Video",
+              "displayName": "Generated Video",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Video Type (from For Prompt)",
+              "displayName": "Video Type (from For Prompt)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Video Model Used",
+              "displayName": "Video Model Used",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Veo 3.1 Fast",
+                  "value": "Veo 3.1 Fast"
+                },
+                {
+                  "name": "Sora 2",
+                  "value": "Sora 2"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Video Generation TaskID",
+              "displayName": "Video Generation TaskID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "For Prompt",
+              "displayName": "For Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "For Idea",
+              "displayName": "For Idea",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2816,
+        2384
+      ],
+      "id": "f851a6a4-5329-4305-a9ae-9de9207379c1",
+      "name": "Create a record",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "570e936f-3aff-482d-9d5f-6600887e0314",
+              "leftValue": "={{ $json['For Idea'][0] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -3568,
+        1872
+      ],
+      "id": "24c03091-cf98-4805-8283-aa023598c748",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appcqxX4efOmGKswD",
+          "mode": "list",
+          "cachedResultName": "Ads Automation",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblXWHcLBplS3zxua",
+          "mode": "list",
+          "cachedResultName": "Video Prompts",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Get a record3').item.json.id }}",
+            "Status": "Video Generation Completed",
+            "Action Generate Video": false
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Video Prompt",
+              "displayName": "Video Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Action Generate Video",
+              "displayName": "Action Generate Video",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Generated Videos",
+              "displayName": "Generated Videos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Idle",
+                  "value": "Idle"
+                },
+                {
+                  "name": "Action Started",
+                  "value": "Action Started"
+                },
+                {
+                  "name": "Generating Video",
+                  "value": "Generating Video"
+                },
+                {
+                  "name": "Video Generation Completed",
+                  "value": "Video Generation Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Video Type",
+              "displayName": "Video Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "UGC",
+                  "value": "UGC"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "For Idea",
+              "displayName": "For Idea",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2448,
+        2384
+      ],
+      "id": "d33548bc-0fe6-4e85-9936-5e8ac863e227",
+      "name": "Update record3",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appcqxX4efOmGKswD",
+          "mode": "list",
+          "cachedResultName": "Ads Automation",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblGVP9BYaNGnMqKu",
+          "mode": "list",
+          "cachedResultName": "Ad Ideas",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblGVP9BYaNGnMqKu"
+        },
+        "id": "={{ $json.body.RecordID }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -4048,
+        1168
+      ],
+      "id": "c0652639-803b-49a4-9477-ac88d1d91cbc",
+      "name": "Get a record4",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate 2\u20133 UGC-style video prompts for AI video generation models:\n\nAd Idea Name: \"{{ $json['Ad Project Name Idea'] }}\"\n\nBasic Prompt: \"\"\"{{ $json['Input Video Prompt'] }}\"\"\"\n\nReference Image Captions: \"\"\n",
+        "options": {
+          "systemMessage": "=You are an expert Creative Director and UGC Ad Strategist specializing in short-form video ads for social media. \nYour goal is to generate 2\u20133 highly engaging video prompts that can be used in AI video generation tools to produce UGC-style videos promoting a product.\n\nEach video prompt must:\n- Be natural, conversational, and shot like a selfie using a front camera.\n- Feature a single person (a happy, relatable user or reviewer) giving an authentic review or reaction to the product.\n- Emphasize emotional connection, product benefits, and visual realism.\n- Match the tone, audience, and message implied by the given product prompt and reference image captions.\n- Be visually descriptive, clearly mentioning setting, expressions, gestures, and energy level.\n- Avoid script-like dialogue; describe what happens on camera instead.\n\nGive Output format as JSON:\n{\n  \"video_prompts\": [{\"video-prompt\":\"\", \"descriptive-name\"}]\n}\n\nKeep each prompt between 6-8 sentences. \nFocus on variety \u2014 different moods, angles, or emotional tones (e.g. excited unboxing, calm testimonial, surprise reaction, lifestyle usage).\nEnsure the style and lighting align with social media realism \u2014 no cinematic or overly polished look.\n\n\nYou are given the following context:\n- Basic Prompt\n- Reference Image Captions\n\nEach prompt should feel like a real user giving a short, authentic review or reaction, designed to perform well on TikTok or Instagram Reels.  \nInclude emotional tone, setting, and camera perspective in each.  "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -3280,
+        656
+      ],
+      "id": "6e4fd612-79e0-4af6-9961-d5a5814f1d08",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -3312,
+        832
+      ],
+      "id": "0e33da05-c6e4-4a37-a349-1c0e00eadf09",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c70dbc7b-c479-4466-9220-ddb4ace5e784",
+              "name": "video_prompts",
+              "value": "={{ $json.output.replace(\"```json\",\"\").replace(\"```\",\"\").trim().parseJson().video_prompts }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2912,
+        736
+      ],
+      "id": "2be6031e-eced-4b22-903f-3390f993577b",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appcqxX4efOmGKswD",
+          "mode": "list",
+          "cachedResultName": "Ads Automation",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblXWHcLBplS3zxua",
+          "mode": "list",
+          "cachedResultName": "Video Prompts",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Action Generate Video": false,
+            "Name": "={{ $json['descriptive-name'] }}",
+            "Video Prompt": "={{ $json['video-prompt'] }}",
+            "For Idea": "=[\"{{ $('Get a record4').item.json.id }}\"]",
+            "Video Type": "={{ $('Get a record4').item.json['Input Video Type'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Video Prompt",
+              "displayName": "Video Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Action Generate Video",
+              "displayName": "Action Generate Video",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Generated Videos",
+              "displayName": "Generated Videos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Idle",
+                  "value": "Idle"
+                },
+                {
+                  "name": "Action Started",
+                  "value": "Action Started"
+                },
+                {
+                  "name": "Generating Video",
+                  "value": "Generating Video"
+                },
+                {
+                  "name": "Video Generation Completed",
+                  "value": "Video Generation Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Video Type",
+              "displayName": "Video Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "UGC",
+                  "value": "UGC"
+                },
+                {
+                  "name": "Product Demo",
+                  "value": "Product Demo"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "For Idea",
+              "displayName": "For Idea",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2080,
+        736
+      ],
+      "id": "c5d547dc-9dc3-4b65-98ac-793824b80dc5",
+      "name": "Create a record1",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "video_prompts",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -2704,
+        736
+      ],
+      "id": "23c6a93c-cccd-4837-b2ed-6cb33743a7ee",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "id"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -1872,
+        736
+      ],
+      "id": "fe726d98-f19c-4922-afa3-15c84d11d81e",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appcqxX4efOmGKswD",
+          "mode": "list",
+          "cachedResultName": "Ads Automation",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblGVP9BYaNGnMqKu",
+          "mode": "list",
+          "cachedResultName": "Ad Ideas",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblGVP9BYaNGnMqKu"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Action Generate Video Prompts": false,
+            "id": "={{ $('Get a record4').item.json.id }}",
+            "Status": "Video Prompts Generated"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Ad Project Name Idea",
+              "displayName": "Ad Project Name Idea",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Input Video Prompt",
+              "displayName": "Input Video Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Input Reference Image(s)",
+              "displayName": "Input Reference Image(s)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Input Video Type",
+              "displayName": "Input Video Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "UGC",
+                  "value": "UGC"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Input Video Orientation",
+              "displayName": "Input Video Orientation",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Portrait",
+                  "value": "Portrait"
+                },
+                {
+                  "name": "Landscape",
+                  "value": "Landscape"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Action Generate Video Prompts",
+              "displayName": "Action Generate Video Prompts",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Generated Video Prompts",
+              "displayName": "Generated Video Prompts",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Generated Videos",
+              "displayName": "Generated Videos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Idle",
+                  "value": "Idle"
+                },
+                {
+                  "name": "Action Started",
+                  "value": "Action Started"
+                },
+                {
+                  "name": "Generating Video Prompts",
+                  "value": "Generating Video Prompts"
+                },
+                {
+                  "name": "Video Prompts Generated",
+                  "value": "Video Prompts Generated"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "AI Image Analysis",
+              "displayName": "AI Image Analysis",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "AI Image Generation Prompt",
+              "displayName": "AI Image Generation Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Output Image",
+              "displayName": "Output Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1664,
+        736
+      ],
+      "id": "61680dab-1eda-4e96-ad3d-c536e158b1eb",
+      "name": "Update record4",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['Input Video Type'] }}",
+                    "rightValue": "UGC",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e1c3df16-61dc-41a8-9025-03c8698aa8ea"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "UGC"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1c295003-e98e-4f1a-b545-c6a95af64d0c",
+                    "leftValue": "={{ $json['Input Video Type'] }}",
+                    "rightValue": "Product Demo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Product Demo"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -3712,
+        1008
+      ],
+      "id": "7d62fbab-b602-4ec2-a47e-9dfa11efc07e",
+      "name": "Switch4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0c38947a-1d3e-44f7-bc56-a3337a1cafeb",
+              "name": "orientation",
+              "value": "={{ \n  ($json['Input Video Orientation'] == \"Portrait\") ? \"9:16\" \n  : ($json['Input Video Orientation'] == \"Landscape\") ? \"16:9\"\n  : \"Auto\"\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2896,
+        1568
+      ],
+      "id": "03828d52-75e0-46e1-80b8-712c799eef44",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate 2\u20133 Product Demo video prompts for AI video generation models:\n\nAd Idea Name: \"{{ $json['Ad Project Name Idea'] }}\"\n\nBasic Prompt: \"\"\"{{ $json['Input Video Prompt'] }}\"\"\"\n\nReference Image Captions: \"\"\n",
+        "options": {
+          "systemMessage": "=You are an expert Creative Director and Performance Ad Strategist. \nYour role is to generate 2\u20133 short, high-converting, highly engaging **video prompts** for AI video generation models, designed as **Product Demo Ads** for social media (TikTok, Reels, YouTube Shorts).\n\nEach prompt must:\n- Clearly showcase the **product in action**, visually demonstrating its main features or benefits.  \n- Be realistic, visually descriptive, and easy for an AI video model to interpret.  \n- Focus on short scenes (8\u201312 seconds total runtime).  \n- Avoid dialogue; describe the **visual flow**, camera angle, expressions, lighting, and actions.  \n- End with a strong visual cue of satisfaction or benefit (e.g., smile, ease, transformation, or brand moment).  \n- Feel like a social media ad \u2014 simple, engaging, bright, and natural.\n\nGive Output format as JSON:\n{\n  \"video_prompts\": [{\"video-prompt\":\"\", \"descriptive-name\"}]\n}\n\nKeep each prompt between 6-8 sentences. \nEach prompt should differ slightly in **angle, pacing, or focus** (e.g., usage demo, quick transition, lifestyle context).  \nKeep camera perspective and movement realistic \u2014 handheld, table-top, or natural motion.\n\nYou are given the following context:\n- Basic Prompt\n- Reference Image Captions\n\nEach prompt should describe a short, visually rich video scene (8\u201312 seconds) that shows the product in action and highlights its benefits.  \nInclude realistic camera angles, setting, and emotional tone.  "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -3312,
+        1040
+      ],
+      "id": "d6bad0fe-40ae-4dac-8793-93ef99c98b80",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -3296,
+        1232
+      ],
+      "id": "975c9bcb-f7ce-4ad7-966b-08e7afd177ae",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kie.ai/api/v1/veo/generate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "=application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "prompt",
+              "value": "={{ $('Get a record').item.json['Video Prompt'] }}"
+            },
+            {
+              "name": "model",
+              "value": "=veo3_fast"
+            },
+            {
+              "name": "callBackUrl",
+              "value": "=https://n8n-aimpact.up.railway.app/webhook/callback-ads-automation-new-simplified?type=video-generation&recordId={{ $('Get a record').item.json.id }}"
+            },
+            {
+              "name": "aspectRatio",
+              "value": "={{ $json.orientation || \"9:16\" }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3a85a0f2-4476-4d7c-9f01-b71451eff909",
+      "name": "Create Video Clips (Veo3 Text-to-Video)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1952,
+        1344
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kie.ai/api/v1/veo/generate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "=application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "prompt",
+              "value": "={{ $('Get a record').item.json['Video Prompt'] }}"
+            },
+            {
+              "name": "model",
+              "value": "=veo3_fast"
+            },
+            {
+              "name": "callBackUrl",
+              "value": "=https://n8n-aimpact.up.railway.app/webhook/callback-ads-automation-new-simplified?type=video-generation&recordId={{ $('Get a record').item.json.id }}"
+            },
+            {
+              "name": "aspectRatio",
+              "value": "={{ $json.orientation }}"
+            },
+            {
+              "name": "imageUrls",
+              "value": "={{ $('Get a record2').item.json['Input Reference Image(s)'].map(url => (url.url)) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "35484e3b-7679-4593-979d-d4bcae8412df",
+      "name": "Create Video Clips (Veo3 Image-to-Video)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2208,
+        1312
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kie.ai/api/v1/jobs/createTask",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "=application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "input",
+              "value": "={\n\"prompt\": \"{{ $('Get a record').item.json['Video Prompt'] }}\",\n\"aspect_ratio\": \"{{ $('Get a record2').item.json['Input Video Orientation'].toLowerCase() }}\",\n\"n_frames\": \"15\",\n\"remove_watermark\": true\n}"
+            },
+            {
+              "name": "model",
+              "value": "=sora-2-text-to-video"
+            },
+            {
+              "name": "callBackUrl",
+              "value": "=https://n8n-aimpact.up.railway.app/webhook/callback-ads-automation-new-simplified?type=video-generation&model=Sora&recordId={{ $('Get a record').item.json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "75f1a559-3491-47bf-8e9c-117e833b096f",
+      "name": "Create Video Clips (Sora2 Text-to-Video)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2320,
+        1856
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kie.ai/api/v1/jobs/createTask",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "=application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "input",
+              "value": "={\n\"prompt\": \"{{ $('Get a record').item.json['Video Prompt'] }}\",\n\"image_urls\": [\"{{ $('Get a record2').item.json['Input Reference Image(s)'].map(url => (url.url)).join('\", \"') }}\"],\n\"aspect_ratio\": \"{{ $('Get a record2').item.json['Input Video Orientation'].toLowerCase() }}\",\n\"n_frames\": \"15\",\n\"remove_watermark\": true\n}"
+            },
+            {
+              "name": "model",
+              "value": "=sora-2-image-to-video"
+            },
+            {
+              "name": "callBackUrl",
+              "value": "=https://n8n-aimpact.up.railway.app/webhook/callback-ads-automation-new-simplified?type=video-generation&model=Sora&recordId={{ $('Get a record').item.json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "066d0ce8-6497-4b30-9ac0-fd1396f4458b",
+      "name": "Create Video Clips (Sora2 Image-to-Video)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2304,
+        1600
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a3f5fc22-0b82-4f7b-8dd2-9ff1e4ef08eb",
+              "name": "video_url",
+              "value": "={{ $json.body.data.resultJson.parseJson().resultUrls }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3632,
+        2256
+      ],
+      "id": "2d3c129c-8b1a-4583-8ffc-391b82734ac5",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.query.model }}",
+                    "rightValue": "Sora",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "fd9689c9-473e-40d8-8cec-1f947eeda751"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Sora"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -4304,
+        2480
+      ],
+      "id": "bf4b8b7a-f3d7-4497-b70e-23963ce4376b",
+      "name": "Switch5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ac7ba49b-9c56-49bf-8b76-17e30e96536b",
+              "leftValue": "={{ $json.body.data.info.result_urls[0] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "67e20378-36f5-49b6-9697-c33bbc9a03f7",
+              "leftValue": "={{ $json.body.data.resultJson.parseJson().resultUrls }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -4016,
+        2672
+      ],
+      "id": "e7ec00bf-3213-4daa-bfa6-9d51b89e7934",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a3f5fc22-0b82-4f7b-8dd2-9ff1e4ef08eb",
+              "name": "video_url",
+              "value": "={{ $json.body.data.info.result_urls[0 || $json.body.data.resultJson.parseJson().resultUrls }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3728,
+        2752
+      ],
+      "id": "93efa028-9022-4378-99aa-8955740e23b8",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appcqxX4efOmGKswD",
+          "mode": "list",
+          "cachedResultName": "Ads Automation",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblXWHcLBplS3zxua",
+          "mode": "list",
+          "cachedResultName": "Video Prompts",
+          "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Switch5').item.json.query.recordId }}",
+            "Status": "Model Generation Error",
+            "Action Generate Video": false
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Video Prompt",
+              "displayName": "Video Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Action Generate Video",
+              "displayName": "Action Generate Video",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Generated Videos",
+              "displayName": "Generated Videos",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Idle",
+                  "value": "Idle"
+                },
+                {
+                  "name": "Action Started",
+                  "value": "Action Started"
+                },
+                {
+                  "name": "Generating Video",
+                  "value": "Generating Video"
+                },
+                {
+                  "name": "Video Generation Completed",
+                  "value": "Video Generation Completed"
+                },
+                {
+                  "name": "Model Generation Error",
+                  "value": "Model Generation Error"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Video Type",
+              "displayName": "Video Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "UGC",
+                  "value": "UGC"
+                },
+                {
+                  "name": "Product Demo",
+                  "value": "Product Demo"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "For Idea",
+              "displayName": "For Idea",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -3600,
+        2496
+      ],
+      "id": "9ad3ec1e-2e84-48f2-97cf-8434fe7724ae",
+      "name": "Update record",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Get a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create Video Clips (Sora2 Image-to-Video)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Video Clips (Sora2 Text-to-Video)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch3": {
+      "main": [
+        [
+          {
+            "node": "Switch5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record3": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Get a record2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Video Clips (Sora2 Text-to-Video)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Update record3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record4": {
+      "main": [
+        [
+          {
+            "node": "Switch4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Get a record4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Create a record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Update record4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch4": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Video Clips (Sora2 Text-to-Video)": {
+      "main": [
+        [
+          {
+            "node": "Update record2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Video Clips (Sora2 Image-to-Video)": {
+      "main": [
+        [
+          {
+            "node": "Update record2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Get a record3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch5": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {
+    "Webhook1": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-aimpact.up.railway.app",
+            "user-agent": "Mozilla/5.0 (compatible; AirtableScripting; +https://airtable.com/developers/scripting;)",
+            "content-length": "83",
+            "accept": "*/*",
+            "accept-encoding": "gzip,deflate",
+            "content-type": "application/json",
+            "x-airtable-source": "appcqxX4efOmGKswD/wflwt4zcE70H2fctV",
+            "x-forwarded-for": "54.196.38.9",
+            "x-forwarded-host": "n8n-aimpact.up.railway.app",
+            "x-forwarded-proto": "https",
+            "x-railway-edge": "railway/us-east4-eqdc4a",
+            "x-railway-request-id": "VE0pD-6lReygcFzzPvyhXg",
+            "x-real-ip": "54.196.38.9",
+            "x-request-start": "1762884259084"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "RecordID": "rec8dt0bZCNq3vpoY",
+            "Purpose": "generate-video",
+            "Table": "video-prompts"
+          },
+          "webhookUrl": "https://n8n-aimpact.up.railway.app/webhook/ads-generation-new-simplified",
+          "executionMode": "production"
+        }
+      }
+    ],
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-aimpact.up.railway.app",
+            "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3770.142 Safari/537.36 Hutool",
+            "content-length": "1933",
+            "accept": "text/html,application/json,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "accept-encoding": "gzip, deflate",
+            "accept-language": "zh-CN,zh;q=0.8",
+            "cache-control": "no-cache",
+            "content-type": "application/json;charset=UTF-8",
+            "pragma": "no-cache",
+            "x-forwarded-for": "47.254.71.23",
+            "x-forwarded-host": "n8n-aimpact.up.railway.app",
+            "x-forwarded-proto": "https",
+            "x-railway-edge": "railway/us-west2",
+            "x-railway-request-id": "mA5M-UcUSeCNzM62LPU1MQ",
+            "x-real-ip": "47.254.71.23",
+            "x-request-start": "1763478888394"
+          },
+          "params": {},
+          "query": {
+            "type": "video-generation",
+            "model": "Sora",
+            "recordId": "recfGZRAclnRm3ppC"
+          },
+          "body": {
+            "code": 501,
+            "data": {
+              "completeTime": 1763478888000,
+              "costTime": 76,
+              "createTime": 1763478812000,
+              "failCode": "400",
+              "failMsg": "We currently do not support uploads of images containing photorealistic people.",
+              "model": "sora-2-image-to-video",
+              "param": "{\"input\":\"{\\n\\\"prompt\\\": \\\"An energetic person (20s-30s) with a bright, engaged expression looks directly into the selfie camera, holding their phone up near their face. They have a subtle, triumphant smirk as they quickly swipe through something on their screen, then swiftly turn the phone to briefly flash an incredibly detailed 3D rendering (like the glossy humanoid described) for the camera to see. They pull the phone back with a flourish, letting out a short, triumphant laugh and doing a small, celebratory fist pump off-camera. Their eyes sparkle with excitement and a hint of relief, as if they just delivered something absolutely perfect or received amazing client feedback. The lighting is bright and cheerful, matching their high energy and enthusiastic demeanor. It\u2019s a quick, punchy moment celebrating the success and undeniable impact of having such high-quality visuals at their fingertips.\\n\\\",\\n\\\"image_urls\\\": [\\\"https://v5.airtableusercontent.com/v3/u/47/47/1763488800000/Ahmtk-M0X-jBMjTmtvTclQ/2gnuXmxrDq3hSMW8-Xausy-u5vVVT_xBwS62QtVliue80TfZT3bk08DCBgCGBOIPqNOCjZgrpZ3-Ghyc2CMITAaykCNuU3iuk_y0wK2pbt0LdDiiPb7tgLx_9zkEveNjbPFpOHrYD0-XOlDDzDf7PLBbIwixsZAi2k0Gd7XG5b4/efBKEx3PhzmbA_xeKPRCukmv3Gyy9waD8gCtqXOSI_U\\\"],\\n\\\"aspect_ratio\\\": \\\"portrait\\\",\\n\\\"n_frames\\\": \\\"15\\\",\\n\\\"remove_watermark\\\": true\\n}\",\"callBackUrl\":\"https://n8n-aimpact.up.railway.app/webhook/callback-ads-automation-new-simplified?type=video-generation&model=Sora&recordId=recfGZRAclnRm3ppC\",\"model\":\"sora-2-image-to-video\"}",
+              "state": "fail",
+              "taskId": "11e27e7a735a28b32630a4160e0c86fb",
+              "updateTime": 1763478888000
+            },
+            "msg": "Playground task failed."
+          },
+          "webhookUrl": "https://n8n-aimpact.up.railway.app/webhook/callback-ads-automation-new-simplified",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "versionId": "a31cccf4-2ede-4c89-8eb8-7aa0d4f8afda",
+  "activeVersionId": "a31cccf4-2ede-4c89-8eb8-7aa0d4f8afda",
+  "versionCounter": 13,
+  "triggerCount": 2,
+  "shared": [
+    {
+      "updatedAt": "2025-10-31T13:45:25.231Z",
+      "createdAt": "2025-10-31T13:45:25.231Z",
+      "role": "workflow:owner",
+      "workflowId": "gXHDXtIubkG4o93C",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-17T07:11:07.291Z",
+    "createdAt": "2026-03-17T07:11:07.291Z",
+    "versionId": "a31cccf4-2ede-4c89-8eb8-7aa0d4f8afda",
+    "workflowId": "gXHDXtIubkG4o93C",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "ads-generation-new-simplified",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          -4816,
+          1664
+        ],
+        "id": "420ba326-3347-4cde-8d17-d039366aea43",
+        "name": "Webhook1",
+        "webhookId": "b5e87109-8f7a-48e3-8d44-eb05d0f0e7ed"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "base": {
+            "__rl": true,
+            "value": "appcqxX4efOmGKswD",
+            "mode": "list",
+            "cachedResultName": "Ads Automation",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblXWHcLBplS3zxua",
+            "mode": "list",
+            "cachedResultName": "Video Prompts",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+          },
+          "id": "={{ $json.body.RecordID }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -3792,
+          1824
+        ],
+        "id": "c19e6e23-0139-43fc-96e5-fd2d9de3af33",
+        "name": "Get a record",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.body.Purpose }}",
+                      "rightValue": "generate-video",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "0bea46b8-fd95-47cd-acc7-1be0f721221d"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "=generate-video"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -4112,
+          1792
+        ],
+        "id": "88b65070-b27a-47f8-89ec-8b287e3ef6c8",
+        "name": "Switch1"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "8638c4a1-6e0e-4761-9e30-96d11b388eac",
+                      "leftValue": "={{ $json.body.Table }}",
+                      "rightValue": "ad-ideas",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals",
+                        "name": "filter.operator.equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "ad-ideas"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.body.Table }}",
+                      "rightValue": "video-prompts",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "1c6c22c2-fa53-4463-9d58-44b0c00af275"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "video-prompts"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -4480,
+          1648
+        ],
+        "id": "86ed0eae-a5a1-4531-8c18-e77653855a26",
+        "name": "Switch"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.body.Purpose }}",
+                      "rightValue": "generate-video-prompts",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "0bea46b8-fd95-47cd-acc7-1be0f721221d"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "=generate-video-prompts"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -4336,
+          1360
+        ],
+        "id": "c6654230-b9f8-4d7b-9b3a-67c37d676139",
+        "name": "Switch2"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "base": {
+            "__rl": true,
+            "value": "appcqxX4efOmGKswD",
+            "mode": "list",
+            "cachedResultName": "Ads Automation",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblGVP9BYaNGnMqKu",
+            "mode": "list",
+            "cachedResultName": "Ads Generation (New Simplified)",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblGVP9BYaNGnMqKu"
+          },
+          "id": "={{ $json['For Idea'][0] }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -3152,
+          1616
+        ],
+        "id": "2c5aaa52-1ada-4b02-8e21-91dbe3907c75",
+        "name": "Get a record2",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "9edfecfc-afc2-428c-a78d-e799c6adf406",
+                "leftValue": "={{ $('Get a record2').item.json['Input Reference Image(s)'] }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "array",
+                  "operation": "exists",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          -2672,
+          1664
+        ],
+        "id": "6659b0d2-0271-43c9-b61a-59025b5e81f0",
+        "name": "If"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "update",
+          "base": {
+            "__rl": true,
+            "value": "appcqxX4efOmGKswD",
+            "mode": "list",
+            "cachedResultName": "Ads Automation",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblXWHcLBplS3zxua",
+            "mode": "list",
+            "cachedResultName": "Video Prompts",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Status": "Generating Video",
+              "id": "={{ $('Get a record').item.json.id }}",
+              "Action Generate Video": false
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Name",
+                "displayName": "Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Video Prompt",
+                "displayName": "Video Prompt",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Action Generate Video",
+                "displayName": "Action Generate Video",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "boolean",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Generated Videos",
+                "displayName": "Generated Videos",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Status",
+                "displayName": "Status",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Idle",
+                    "value": "Idle"
+                  },
+                  {
+                    "name": "Action Started",
+                    "value": "Action Started"
+                  },
+                  {
+                    "name": "Generating Video",
+                    "value": "Generating Video"
+                  },
+                  {
+                    "name": "Video Generation Completed",
+                    "value": "Video Generation Completed"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "For Idea",
+                "displayName": "For Idea",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -1968,
+          1792
+        ],
+        "id": "7807e805-d278-4b74-8caf-30861886b4f4",
+        "name": "Update record2",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "callback-ads-automation-new-simplified",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          -4816,
+          2496
+        ],
+        "id": "f8998031-fcd1-4363-ba77-468644feca57",
+        "name": "Webhook",
+        "webhookId": "251cce0f-a523-4410-b6d1-8780f4c52a02"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.query.type }}",
+                      "rightValue": "video-generation",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "e37a8e99-bc95-4dd1-8eb4-13ae7c9261d4"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "video-generation"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -4512,
+          2480
+        ],
+        "id": "c364cc75-bd3a-4c07-8254-0b59d5dc23f5",
+        "name": "Switch3"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "base": {
+            "__rl": true,
+            "value": "appcqxX4efOmGKswD",
+            "mode": "list",
+            "cachedResultName": "Ads Automation",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblXWHcLBplS3zxua",
+            "mode": "list",
+            "cachedResultName": "Video Prompts",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+          },
+          "id": "={{ $('Switch3').item.json.query.recordId }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -3216,
+          2272
+        ],
+        "id": "e957a50a-07db-4406-b399-c28c78a2e363",
+        "name": "Get a record3",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "67e20378-36f5-49b6-9697-c33bbc9a03f7",
+                "leftValue": "={{ $json.body.data.resultJson }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "exists",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "or"
+          },
+          "looseTypeValidation": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          -4000,
+          2400
+        ],
+        "id": "c35c9546-9b3a-44ac-90fb-f4c43e8a4994",
+        "name": "If1"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "create",
+          "base": {
+            "__rl": true,
+            "value": "appcqxX4efOmGKswD",
+            "mode": "list",
+            "cachedResultName": "Ads Automation",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblVA4NUWN7Fmstz4",
+            "mode": "list",
+            "cachedResultName": "Videos",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblVA4NUWN7Fmstz4"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Generated Video": "={{ $('Edit Fields2').item.json.video_url.map(vid => ({\"url\":vid})) }}",
+              "Video Generation TaskID": "={{ $('Switch3').item.json.body.data.taskId }}",
+              "Video Model Used": "Sora 2",
+              "For Prompt": "=[\"{{ $json.id }}\"]"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Name",
+                "displayName": "Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Generated Video",
+                "displayName": "Generated Video",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Video Type (from For Prompt)",
+                "displayName": "Video Type (from For Prompt)",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Video Model Used",
+                "displayName": "Video Model Used",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Veo 3.1 Fast",
+                    "value": "Veo 3.1 Fast"
+                  },
+                  {
+                    "name": "Sora 2",
+                    "value": "Sora 2"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Video Generation TaskID",
+                "displayName": "Video Generation TaskID",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "For Prompt",
+                "displayName": "For Prompt",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "For Idea",
+                "displayName": "For Idea",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -2816,
+          2384
+        ],
+        "id": "f851a6a4-5329-4305-a9ae-9de9207379c1",
+        "name": "Create a record",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "570e936f-3aff-482d-9d5f-6600887e0314",
+                "leftValue": "={{ $json['For Idea'][0] }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "exists",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          -3568,
+          1872
+        ],
+        "id": "24c03091-cf98-4805-8283-aa023598c748",
+        "name": "If2"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "update",
+          "base": {
+            "__rl": true,
+            "value": "appcqxX4efOmGKswD",
+            "mode": "list",
+            "cachedResultName": "Ads Automation",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblXWHcLBplS3zxua",
+            "mode": "list",
+            "cachedResultName": "Video Prompts",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "id": "={{ $('Get a record3').item.json.id }}",
+              "Status": "Video Generation Completed",
+              "Action Generate Video": false
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Name",
+                "displayName": "Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Video Prompt",
+                "displayName": "Video Prompt",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Action Generate Video",
+                "displayName": "Action Generate Video",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "boolean",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Generated Videos",
+                "displayName": "Generated Videos",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Status",
+                "displayName": "Status",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Idle",
+                    "value": "Idle"
+                  },
+                  {
+                    "name": "Action Started",
+                    "value": "Action Started"
+                  },
+                  {
+                    "name": "Generating Video",
+                    "value": "Generating Video"
+                  },
+                  {
+                    "name": "Video Generation Completed",
+                    "value": "Video Generation Completed"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Video Type",
+                "displayName": "Video Type",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "UGC",
+                    "value": "UGC"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "For Idea",
+                "displayName": "For Idea",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -2448,
+          2384
+        ],
+        "id": "d33548bc-0fe6-4e85-9936-5e8ac863e227",
+        "name": "Update record3",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "base": {
+            "__rl": true,
+            "value": "appcqxX4efOmGKswD",
+            "mode": "list",
+            "cachedResultName": "Ads Automation",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblGVP9BYaNGnMqKu",
+            "mode": "list",
+            "cachedResultName": "Ad Ideas",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblGVP9BYaNGnMqKu"
+          },
+          "id": "={{ $json.body.RecordID }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -4048,
+          1168
+        ],
+        "id": "c0652639-803b-49a4-9477-ac88d1d91cbc",
+        "name": "Get a record4",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "=Generate 2\u20133 UGC-style video prompts for AI video generation models:\n\nAd Idea Name: \"{{ $json['Ad Project Name Idea'] }}\"\n\nBasic Prompt: \"\"\"{{ $json['Input Video Prompt'] }}\"\"\"\n\nReference Image Captions: \"\"\n",
+          "options": {
+            "systemMessage": "=You are an expert Creative Director and UGC Ad Strategist specializing in short-form video ads for social media. \nYour goal is to generate 2\u20133 highly engaging video prompts that can be used in AI video generation tools to produce UGC-style videos promoting a product.\n\nEach video prompt must:\n- Be natural, conversational, and shot like a selfie using a front camera.\n- Feature a single person (a happy, relatable user or reviewer) giving an authentic review or reaction to the product.\n- Emphasize emotional connection, product benefits, and visual realism.\n- Match the tone, audience, and message implied by the given product prompt and reference image captions.\n- Be visually descriptive, clearly mentioning setting, expressions, gestures, and energy level.\n- Avoid script-like dialogue; describe what happens on camera instead.\n\nGive Output format as JSON:\n{\n  \"video_prompts\": [{\"video-prompt\":\"\", \"descriptive-name\"}]\n}\n\nKeep each prompt between 6-8 sentences. \nFocus on variety \u2014 different moods, angles, or emotional tones (e.g. excited unboxing, calm testimonial, surprise reaction, lifestyle usage).\nEnsure the style and lighting align with social media realism \u2014 no cinematic or overly polished look.\n\n\nYou are given the following context:\n- Basic Prompt\n- Reference Image Captions\n\nEach prompt should feel like a real user giving a short, authentic review or reaction, designed to perform well on TikTok or Instagram Reels.  \nInclude emotional tone, setting, and camera perspective in each.  "
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.2,
+        "position": [
+          -3280,
+          656
+        ],
+        "id": "6e4fd612-79e0-4af6-9961-d5a5814f1d08",
+        "name": "AI Agent"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          -3312,
+          832
+        ],
+        "id": "0e33da05-c6e4-4a37-a349-1c0e00eadf09",
+        "name": "Google Gemini Chat Model",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "c70dbc7b-c479-4466-9220-ddb4ace5e784",
+                "name": "video_prompts",
+                "value": "={{ $json.output.replace(\"```json\",\"\").replace(\"```\",\"\").trim().parseJson().video_prompts }}",
+                "type": "array"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          -2912,
+          736
+        ],
+        "id": "2be6031e-eced-4b22-903f-3390f993577b",
+        "name": "Edit Fields"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "create",
+          "base": {
+            "__rl": true,
+            "value": "appcqxX4efOmGKswD",
+            "mode": "list",
+            "cachedResultName": "Ads Automation",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblXWHcLBplS3zxua",
+            "mode": "list",
+            "cachedResultName": "Video Prompts",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Action Generate Video": false,
+              "Name": "={{ $json['descriptive-name'] }}",
+              "Video Prompt": "={{ $json['video-prompt'] }}",
+              "For Idea": "=[\"{{ $('Get a record4').item.json.id }}\"]",
+              "Video Type": "={{ $('Get a record4').item.json['Input Video Type'] }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Name",
+                "displayName": "Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Video Prompt",
+                "displayName": "Video Prompt",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Action Generate Video",
+                "displayName": "Action Generate Video",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "boolean",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Generated Videos",
+                "displayName": "Generated Videos",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Status",
+                "displayName": "Status",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Idle",
+                    "value": "Idle"
+                  },
+                  {
+                    "name": "Action Started",
+                    "value": "Action Started"
+                  },
+                  {
+                    "name": "Generating Video",
+                    "value": "Generating Video"
+                  },
+                  {
+                    "name": "Video Generation Completed",
+                    "value": "Video Generation Completed"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Video Type",
+                "displayName": "Video Type",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "UGC",
+                    "value": "UGC"
+                  },
+                  {
+                    "name": "Product Demo",
+                    "value": "Product Demo"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "For Idea",
+                "displayName": "For Idea",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -2080,
+          736
+        ],
+        "id": "c5d547dc-9dc3-4b65-98ac-793824b80dc5",
+        "name": "Create a record1",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "fieldToSplitOut": "video_prompts",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1,
+        "position": [
+          -2704,
+          736
+        ],
+        "id": "23c6a93c-cccd-4837-b2ed-6cb33743a7ee",
+        "name": "Split Out"
+      },
+      {
+        "parameters": {
+          "fieldsToAggregate": {
+            "fieldToAggregate": [
+              {
+                "fieldToAggregate": "id"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.aggregate",
+        "typeVersion": 1,
+        "position": [
+          -1872,
+          736
+        ],
+        "id": "fe726d98-f19c-4922-afa3-15c84d11d81e",
+        "name": "Aggregate"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "update",
+          "base": {
+            "__rl": true,
+            "value": "appcqxX4efOmGKswD",
+            "mode": "list",
+            "cachedResultName": "Ads Automation",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblGVP9BYaNGnMqKu",
+            "mode": "list",
+            "cachedResultName": "Ad Ideas",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblGVP9BYaNGnMqKu"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Action Generate Video Prompts": false,
+              "id": "={{ $('Get a record4').item.json.id }}",
+              "Status": "Video Prompts Generated"
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Ad Project Name Idea",
+                "displayName": "Ad Project Name Idea",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Input Video Prompt",
+                "displayName": "Input Video Prompt",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Input Reference Image(s)",
+                "displayName": "Input Reference Image(s)",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Input Video Type",
+                "displayName": "Input Video Type",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "UGC",
+                    "value": "UGC"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Input Video Orientation",
+                "displayName": "Input Video Orientation",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Portrait",
+                    "value": "Portrait"
+                  },
+                  {
+                    "name": "Landscape",
+                    "value": "Landscape"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Action Generate Video Prompts",
+                "displayName": "Action Generate Video Prompts",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "boolean",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Generated Video Prompts",
+                "displayName": "Generated Video Prompts",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Generated Videos",
+                "displayName": "Generated Videos",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Status",
+                "displayName": "Status",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Idle",
+                    "value": "Idle"
+                  },
+                  {
+                    "name": "Action Started",
+                    "value": "Action Started"
+                  },
+                  {
+                    "name": "Generating Video Prompts",
+                    "value": "Generating Video Prompts"
+                  },
+                  {
+                    "name": "Video Prompts Generated",
+                    "value": "Video Prompts Generated"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "AI Image Analysis",
+                "displayName": "AI Image Analysis",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "AI Image Generation Prompt",
+                "displayName": "AI Image Generation Prompt",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Output Image",
+                "displayName": "Output Image",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -1664,
+          736
+        ],
+        "id": "61680dab-1eda-4e96-ad3d-c536e158b1eb",
+        "name": "Update record4",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json['Input Video Type'] }}",
+                      "rightValue": "UGC",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "e1c3df16-61dc-41a8-9025-03c8698aa8ea"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "UGC"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "1c295003-e98e-4f1a-b545-c6a95af64d0c",
+                      "leftValue": "={{ $json['Input Video Type'] }}",
+                      "rightValue": "Product Demo",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals",
+                        "name": "filter.operator.equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Product Demo"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -3712,
+          1008
+        ],
+        "id": "7d62fbab-b602-4ec2-a47e-9dfa11efc07e",
+        "name": "Switch4"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "0c38947a-1d3e-44f7-bc56-a3337a1cafeb",
+                "name": "orientation",
+                "value": "={{ \n  ($json['Input Video Orientation'] == \"Portrait\") ? \"9:16\" \n  : ($json['Input Video Orientation'] == \"Landscape\") ? \"16:9\"\n  : \"Auto\"\n}}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          -2896,
+          1568
+        ],
+        "id": "03828d52-75e0-46e1-80b8-712c799eef44",
+        "name": "Edit Fields1"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "=Generate 2\u20133 Product Demo video prompts for AI video generation models:\n\nAd Idea Name: \"{{ $json['Ad Project Name Idea'] }}\"\n\nBasic Prompt: \"\"\"{{ $json['Input Video Prompt'] }}\"\"\"\n\nReference Image Captions: \"\"\n",
+          "options": {
+            "systemMessage": "=You are an expert Creative Director and Performance Ad Strategist. \nYour role is to generate 2\u20133 short, high-converting, highly engaging **video prompts** for AI video generation models, designed as **Product Demo Ads** for social media (TikTok, Reels, YouTube Shorts).\n\nEach prompt must:\n- Clearly showcase the **product in action**, visually demonstrating its main features or benefits.  \n- Be realistic, visually descriptive, and easy for an AI video model to interpret.  \n- Focus on short scenes (8\u201312 seconds total runtime).  \n- Avoid dialogue; describe the **visual flow**, camera angle, expressions, lighting, and actions.  \n- End with a strong visual cue of satisfaction or benefit (e.g., smile, ease, transformation, or brand moment).  \n- Feel like a social media ad \u2014 simple, engaging, bright, and natural.\n\nGive Output format as JSON:\n{\n  \"video_prompts\": [{\"video-prompt\":\"\", \"descriptive-name\"}]\n}\n\nKeep each prompt between 6-8 sentences. \nEach prompt should differ slightly in **angle, pacing, or focus** (e.g., usage demo, quick transition, lifestyle context).  \nKeep camera perspective and movement realistic \u2014 handheld, table-top, or natural motion.\n\nYou are given the following context:\n- Basic Prompt\n- Reference Image Captions\n\nEach prompt should describe a short, visually rich video scene (8\u201312 seconds) that shows the product in action and highlights its benefits.  \nInclude realistic camera angles, setting, and emotional tone.  "
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.2,
+        "position": [
+          -3312,
+          1040
+        ],
+        "id": "d6bad0fe-40ae-4dac-8793-93ef99c98b80",
+        "name": "AI Agent1"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          -3296,
+          1232
+        ],
+        "id": "975c9bcb-f7ce-4ad7-966b-08e7afd177ae",
+        "name": "Google Gemini Chat Model1",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.kie.ai/api/v1/veo/generate",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "Accept",
+                "value": "=application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "prompt",
+                "value": "={{ $('Get a record').item.json['Video Prompt'] }}"
+              },
+              {
+                "name": "model",
+                "value": "=veo3_fast"
+              },
+              {
+                "name": "callBackUrl",
+                "value": "=https://n8n-aimpact.up.railway.app/webhook/callback-ads-automation-new-simplified?type=video-generation&recordId={{ $('Get a record').item.json.id }}"
+              },
+              {
+                "name": "aspectRatio",
+                "value": "={{ $json.orientation || \"9:16\" }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "3a85a0f2-4476-4d7c-9f01-b71451eff909",
+        "name": "Create Video Clips (Veo3 Text-to-Video)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          -1952,
+          1344
+        ],
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.kie.ai/api/v1/veo/generate",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "Accept",
+                "value": "=application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "prompt",
+                "value": "={{ $('Get a record').item.json['Video Prompt'] }}"
+              },
+              {
+                "name": "model",
+                "value": "=veo3_fast"
+              },
+              {
+                "name": "callBackUrl",
+                "value": "=https://n8n-aimpact.up.railway.app/webhook/callback-ads-automation-new-simplified?type=video-generation&recordId={{ $('Get a record').item.json.id }}"
+              },
+              {
+                "name": "aspectRatio",
+                "value": "={{ $json.orientation }}"
+              },
+              {
+                "name": "imageUrls",
+                "value": "={{ $('Get a record2').item.json['Input Reference Image(s)'].map(url => (url.url)) }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "35484e3b-7679-4593-979d-d4bcae8412df",
+        "name": "Create Video Clips (Veo3 Image-to-Video)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          -2208,
+          1312
+        ],
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.kie.ai/api/v1/jobs/createTask",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "Accept",
+                "value": "=application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "input",
+                "value": "={\n\"prompt\": \"{{ $('Get a record').item.json['Video Prompt'] }}\",\n\"aspect_ratio\": \"{{ $('Get a record2').item.json['Input Video Orientation'].toLowerCase() }}\",\n\"n_frames\": \"15\",\n\"remove_watermark\": true\n}"
+              },
+              {
+                "name": "model",
+                "value": "=sora-2-text-to-video"
+              },
+              {
+                "name": "callBackUrl",
+                "value": "=https://n8n-aimpact.up.railway.app/webhook/callback-ads-automation-new-simplified?type=video-generation&model=Sora&recordId={{ $('Get a record').item.json.id }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "75f1a559-3491-47bf-8e9c-117e833b096f",
+        "name": "Create Video Clips (Sora2 Text-to-Video)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          -2320,
+          1856
+        ],
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.kie.ai/api/v1/jobs/createTask",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "Accept",
+                "value": "=application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "input",
+                "value": "={\n\"prompt\": \"{{ $('Get a record').item.json['Video Prompt'] }}\",\n\"image_urls\": [\"{{ $('Get a record2').item.json['Input Reference Image(s)'].map(url => (url.url)).join('\", \"') }}\"],\n\"aspect_ratio\": \"{{ $('Get a record2').item.json['Input Video Orientation'].toLowerCase() }}\",\n\"n_frames\": \"15\",\n\"remove_watermark\": true\n}"
+              },
+              {
+                "name": "model",
+                "value": "=sora-2-image-to-video"
+              },
+              {
+                "name": "callBackUrl",
+                "value": "=https://n8n-aimpact.up.railway.app/webhook/callback-ads-automation-new-simplified?type=video-generation&model=Sora&recordId={{ $('Get a record').item.json.id }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "066d0ce8-6497-4b30-9ac0-fd1396f4458b",
+        "name": "Create Video Clips (Sora2 Image-to-Video)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          -2304,
+          1600
+        ],
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "a3f5fc22-0b82-4f7b-8dd2-9ff1e4ef08eb",
+                "name": "video_url",
+                "value": "={{ $json.body.data.resultJson.parseJson().resultUrls }}",
+                "type": "array"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          -3632,
+          2256
+        ],
+        "id": "2d3c129c-8b1a-4583-8ffc-391b82734ac5",
+        "name": "Edit Fields2"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.query.model }}",
+                      "rightValue": "Sora",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "fd9689c9-473e-40d8-8cec-1f947eeda751"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "Sora"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -4304,
+          2480
+        ],
+        "id": "bf4b8b7a-f3d7-4497-b70e-23963ce4376b",
+        "name": "Switch5"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "ac7ba49b-9c56-49bf-8b76-17e30e96536b",
+                "leftValue": "={{ $json.body.data.info.result_urls[0] }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "exists",
+                  "singleValue": true
+                }
+              },
+              {
+                "id": "67e20378-36f5-49b6-9697-c33bbc9a03f7",
+                "leftValue": "={{ $json.body.data.resultJson.parseJson().resultUrls }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "exists",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "or"
+          },
+          "looseTypeValidation": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          -4016,
+          2672
+        ],
+        "id": "e7ec00bf-3213-4daa-bfa6-9d51b89e7934",
+        "name": "If3"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "a3f5fc22-0b82-4f7b-8dd2-9ff1e4ef08eb",
+                "name": "video_url",
+                "value": "={{ $json.body.data.info.result_urls[0 || $json.body.data.resultJson.parseJson().resultUrls }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          -3728,
+          2752
+        ],
+        "id": "93efa028-9022-4378-99aa-8955740e23b8",
+        "name": "Edit Fields3"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "update",
+          "base": {
+            "__rl": true,
+            "value": "appcqxX4efOmGKswD",
+            "mode": "list",
+            "cachedResultName": "Ads Automation",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblXWHcLBplS3zxua",
+            "mode": "list",
+            "cachedResultName": "Video Prompts",
+            "cachedResultUrl": "https://airtable.com/appcqxX4efOmGKswD/tblXWHcLBplS3zxua"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "id": "={{ $('Switch5').item.json.query.recordId }}",
+              "Status": "Model Generation Error",
+              "Action Generate Video": false
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Name",
+                "displayName": "Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Video Prompt",
+                "displayName": "Video Prompt",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Action Generate Video",
+                "displayName": "Action Generate Video",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "boolean",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Generated Videos",
+                "displayName": "Generated Videos",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Status",
+                "displayName": "Status",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Idle",
+                    "value": "Idle"
+                  },
+                  {
+                    "name": "Action Started",
+                    "value": "Action Started"
+                  },
+                  {
+                    "name": "Generating Video",
+                    "value": "Generating Video"
+                  },
+                  {
+                    "name": "Video Generation Completed",
+                    "value": "Video Generation Completed"
+                  },
+                  {
+                    "name": "Model Generation Error",
+                    "value": "Model Generation Error"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Video Type",
+                "displayName": "Video Type",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "UGC",
+                    "value": "UGC"
+                  },
+                  {
+                    "name": "Product Demo",
+                    "value": "Product Demo"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "For Idea",
+                "displayName": "For Idea",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -3600,
+          2496
+        ],
+        "id": "9ad3ec1e-2e84-48f2-97cf-8434fe7724ae",
+        "name": "Update record",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Webhook1": {
+        "main": [
+          [
+            {
+              "node": "Switch",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a record": {
+        "main": [
+          [
+            {
+              "node": "If2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch1": {
+        "main": [
+          [
+            {
+              "node": "Get a record",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch": {
+        "main": [
+          [
+            {
+              "node": "Switch2",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Switch1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a record2": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If": {
+        "main": [
+          [
+            {
+              "node": "Create Video Clips (Sora2 Image-to-Video)",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create Video Clips (Sora2 Text-to-Video)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Switch3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch3": {
+        "main": [
+          [
+            {
+              "node": "Switch5",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If1": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields2",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Update record",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a record3": {
+        "main": [
+          [
+            {
+              "node": "Create a record",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If2": {
+        "main": [
+          [
+            {
+              "node": "Get a record2",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create Video Clips (Sora2 Text-to-Video)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create a record": {
+        "main": [
+          [
+            {
+              "node": "Update record3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a record4": {
+        "main": [
+          [
+            {
+              "node": "Switch4",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch2": {
+        "main": [
+          [
+            {
+              "node": "Get a record4",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "AI Agent": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields": {
+        "main": [
+          [
+            {
+              "node": "Split Out",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split Out": {
+        "main": [
+          [
+            {
+              "node": "Create a record1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create a record1": {
+        "main": [
+          [
+            {
+              "node": "Aggregate",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Aggregate": {
+        "main": [
+          [
+            {
+              "node": "Update record4",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch4": {
+        "main": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "AI Agent1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields1": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "AI Agent1": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model1": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent1",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create Video Clips (Sora2 Text-to-Video)": {
+        "main": [
+          [
+            {
+              "node": "Update record2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create Video Clips (Sora2 Image-to-Video)": {
+        "main": [
+          [
+            {
+              "node": "Update record2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields2": {
+        "main": [
+          [
+            {
+              "node": "Get a record3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch5": {
+        "main": [
+          [
+            {
+              "node": "If1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If3": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-17T07:11:07.446Z",
+        "id": 491,
+        "workflowId": "gXHDXtIubkG4o93C",
+        "versionId": "a31cccf4-2ede-4c89-8eb8-7aa0d4f8afda",
+        "event": "deactivated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-17T07:11:07.593Z",
+        "id": 492,
+        "workflowId": "gXHDXtIubkG4o93C",
+        "versionId": "a31cccf4-2ede-4c89-8eb8-7aa0d4f8afda",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

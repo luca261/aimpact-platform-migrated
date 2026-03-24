@@ -1,0 +1,421 @@
+{
+  "updatedAt": "2026-03-24T07:55:39.202Z",
+  "createdAt": "2026-03-24T07:52:44.003Z",
+  "id": "8t5Tg4uepiQB07WK",
+  "name": "Emotion Recognition & Text Analysis",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "emotion-analysis",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-emotion",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        250,
+        300
+      ],
+      "webhookId": "emotion-analysis-wh"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build the Ollama request body for emotion analysis\nconst body = $input.first().json.body;\nconst text = body.text || \"No text provided\";\n\nconst systemPrompt = \"You are an advanced emotion and sentiment analysis engine. Analyze the provided text and return a structured JSON response with the following fields:\\n\\n{\\n  \\\"overall_emotional_tone\\\": \\\"A brief description of the overall emotional tone\\\",\\n  \\\"detected_emotions\\\": [\\n    {\\\"emotion\\\": \\\"name\\\", \\\"confidence\\\": 0.0-1.0, \\\"evidence\\\": \\\"quote or indicator from text\\\"}\\n  ],\\n  \\\"tone_markers\\\": {\\n    \\\"emojis_found\\\": [\\\"list of emojis if any\\\"],\\n    \\\"punctuation_patterns\\\": [\\\"e.g., excessive exclamation marks, ellipsis, caps\\\"],\\n    \\\"notable_word_choices\\\": [\\\"emotionally charged words\\\"]\\n  },\\n  \\\"idioms_and_figurative_language\\\": [\\n    {\\\"expression\\\": \\\"the phrase\\\", \\\"type\\\": \\\"idiom|metaphor|simile|hyperbole|sarcasm\\\", \\\"meaning\\\": \\\"interpretation\\\"}\\n  ],\\n  \\\"sentiment\\\": {\\n    \\\"label\\\": \\\"positive|negative|neutral|mixed\\\",\\n    \\\"score\\\": -1.0 to 1.0,\\n    \\\"explanation\\\": \\\"brief reasoning\\\"\\n  },\\n  \\\"summary\\\": \\\"A 1-2 sentence summary of the emotional analysis\\\"\\n}\\n\\nIMPORTANT: Return ONLY valid JSON. No markdown, no code fences, no explanation outside the JSON.\";\n\nconst requestBody = {\n  model: \"deepseek-v3.2\",\n  messages: [\n    { role: \"system\", content: systemPrompt },\n    { role: \"user\", content: \"Analyze the emotions in this text: \" + text }\n  ],\n  temperature: 0.3,\n  max_tokens: 4096\n};\n\nreturn [{ json: { requestBody: requestBody } }];"
+      },
+      "id": "code-build-emotion-body",
+      "name": "Build Request Body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ollama.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.requestBody) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-ollama-emotion",
+      "name": "Call Ollama - Emotion Analysis",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        750,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fdlXSyDYlXmtnESP",
+          "name": "Ollama Cloud API"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the Ollama response\ntry {\n  const ollamaResponse = $input.first().json;\n  const content = ollamaResponse.choices[0].message.content;\n\n  let parsed;\n  try {\n    const cleaned = content.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n    parsed = JSON.parse(cleaned);\n  } catch (e) {\n    parsed = { raw_response: content, parse_error: \"Could not parse as structured JSON\" };\n  }\n\n  return [{ json: { success: true, analysis: parsed, model: ollamaResponse.model || \"deepseek-v3.2\", usage: ollamaResponse.usage || {} } }];\n} catch (error) {\n  return [{ json: { success: false, error: error.message, raw: $input.first().json } }];\n}"
+      },
+      "id": "code-parse-emotion",
+      "name": "Parse Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "respond-emotion",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({success: false, error: \"Ollama API call failed\", details: $json}) }}",
+        "options": {
+          "responseCode": 500,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "respond-emotion-error",
+      "name": "Error Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1000,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Build Request Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Request Body": {
+      "main": [
+        [
+          {
+            "node": "Call Ollama - Emotion Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Ollama - Emotion Analysis": {
+      "main": [
+        [
+          {
+            "node": "Parse Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "24154a60-6f5e-4d79-bd37-8ce784849755",
+  "activeVersionId": "24154a60-6f5e-4d79-bd37-8ce784849755",
+  "versionCounter": 6,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-03-24T07:52:44.003Z",
+      "createdAt": "2026-03-24T07:52:44.003Z",
+      "role": "workflow:owner",
+      "workflowId": "8t5Tg4uepiQB07WK",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-24T07:55:39.205Z",
+    "createdAt": "2026-03-24T07:55:39.205Z",
+    "versionId": "24154a60-6f5e-4d79-bd37-8ce784849755",
+    "workflowId": "8t5Tg4uepiQB07WK",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "emotion-analysis",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "id": "webhook-emotion",
+        "name": "Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          250,
+          300
+        ],
+        "webhookId": "emotion-analysis-wh"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Build the Ollama request body for emotion analysis\nconst body = $input.first().json.body;\nconst text = body.text || \"No text provided\";\n\nconst systemPrompt = \"You are an advanced emotion and sentiment analysis engine. Analyze the provided text and return a structured JSON response with the following fields:\\n\\n{\\n  \\\"overall_emotional_tone\\\": \\\"A brief description of the overall emotional tone\\\",\\n  \\\"detected_emotions\\\": [\\n    {\\\"emotion\\\": \\\"name\\\", \\\"confidence\\\": 0.0-1.0, \\\"evidence\\\": \\\"quote or indicator from text\\\"}\\n  ],\\n  \\\"tone_markers\\\": {\\n    \\\"emojis_found\\\": [\\\"list of emojis if any\\\"],\\n    \\\"punctuation_patterns\\\": [\\\"e.g., excessive exclamation marks, ellipsis, caps\\\"],\\n    \\\"notable_word_choices\\\": [\\\"emotionally charged words\\\"]\\n  },\\n  \\\"idioms_and_figurative_language\\\": [\\n    {\\\"expression\\\": \\\"the phrase\\\", \\\"type\\\": \\\"idiom|metaphor|simile|hyperbole|sarcasm\\\", \\\"meaning\\\": \\\"interpretation\\\"}\\n  ],\\n  \\\"sentiment\\\": {\\n    \\\"label\\\": \\\"positive|negative|neutral|mixed\\\",\\n    \\\"score\\\": -1.0 to 1.0,\\n    \\\"explanation\\\": \\\"brief reasoning\\\"\\n  },\\n  \\\"summary\\\": \\\"A 1-2 sentence summary of the emotional analysis\\\"\\n}\\n\\nIMPORTANT: Return ONLY valid JSON. No markdown, no code fences, no explanation outside the JSON.\";\n\nconst requestBody = {\n  model: \"deepseek-v3.2\",\n  messages: [\n    { role: \"system\", content: systemPrompt },\n    { role: \"user\", content: \"Analyze the emotions in this text: \" + text }\n  ],\n  temperature: 0.3,\n  max_tokens: 4096\n};\n\nreturn [{ json: { requestBody: requestBody } }];"
+        },
+        "id": "code-build-emotion-body",
+        "name": "Build Request Body",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          500,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://ollama.com/v1/chat/completions",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify($json.requestBody) }}",
+          "options": {
+            "timeout": 120000
+          }
+        },
+        "id": "http-ollama-emotion",
+        "name": "Call Ollama - Emotion Analysis",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          750,
+          300
+        ],
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "fdlXSyDYlXmtnESP",
+            "name": "Ollama Cloud API"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Parse the Ollama response\ntry {\n  const ollamaResponse = $input.first().json;\n  const content = ollamaResponse.choices[0].message.content;\n\n  let parsed;\n  try {\n    const cleaned = content.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n    parsed = JSON.parse(cleaned);\n  } catch (e) {\n    parsed = { raw_response: content, parse_error: \"Could not parse as structured JSON\" };\n  }\n\n  return [{ json: { success: true, analysis: parsed, model: ollamaResponse.model || \"deepseek-v3.2\", usage: ollamaResponse.usage || {} } }];\n} catch (error) {\n  return [{ json: { success: false, error: error.message, raw: $input.first().json } }];\n}"
+        },
+        "id": "code-parse-emotion",
+        "name": "Parse Response",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1000,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify($json) }}",
+          "options": {
+            "responseHeaders": {
+              "entries": [
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            }
+          }
+        },
+        "id": "respond-emotion",
+        "name": "Respond to Webhook",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          1250,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({success: false, error: \"Ollama API call failed\", details: $json}) }}",
+          "options": {
+            "responseCode": 500,
+            "responseHeaders": {
+              "entries": [
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            }
+          }
+        },
+        "id": "respond-emotion-error",
+        "name": "Error Response",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          1000,
+          520
+        ]
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Build Request Body",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Build Request Body": {
+        "main": [
+          [
+            {
+              "node": "Call Ollama - Emotion Analysis",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Call Ollama - Emotion Analysis": {
+        "main": [
+          [
+            {
+              "node": "Parse Response",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Error Response",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse Response": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-24T07:55:39.354Z",
+        "id": 598,
+        "workflowId": "8t5Tg4uepiQB07WK",
+        "versionId": "24154a60-6f5e-4d79-bd37-8ce784849755",
+        "event": "deactivated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-24T07:55:39.454Z",
+        "id": 599,
+        "workflowId": "8t5Tg4uepiQB07WK",
+        "versionId": "24154a60-6f5e-4d79-bd37-8ce784849755",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

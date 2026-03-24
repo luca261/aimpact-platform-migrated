@@ -1,0 +1,821 @@
+{
+  "updatedAt": "2026-02-04T21:33:48.569Z",
+  "createdAt": "2026-01-25T02:11:32.832Z",
+  "id": "KOm4Th3wH82esQG0",
+  "name": "AI engineering department specialized agents",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "allowFileUploads": false
+        }
+      },
+      "id": "engineering-chat-trigger",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        672,
+        48
+      ],
+      "webhookId": "engineering-webhook-id",
+      "typeVersion": 1.1,
+      "notesInFlow": true,
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput",
+      "notes": "Chat"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.sessionId }}{{ $json.action }}{{ $json.chatInput }}",
+        "options": {}
+      },
+      "id": "cto-agent",
+      "name": "CTO Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1344,
+        -176
+      ],
+      "typeVersion": 2.1,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {},
+      "id": "engineering-think",
+      "name": "Think",
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "position": [
+        1488,
+        144
+      ],
+      "typeVersion": 1.1,
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in system architecture, design patterns, technology stack decisions, and scalability planning",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "software-architect-agent",
+      "name": "Software Architect Agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        1648,
+        672
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in CI/CD pipelines, infrastructure automation, containerization, and deployment strategies",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "devops-agent",
+      "name": "DevOps Engineer Agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        2832,
+        512
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in application security, vulnerability assessments, secure coding practices, and compliance frameworks",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "security-agent",
+      "name": "Security Engineer Agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        2032,
+        864
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in test automation, quality assurance strategies, test case design, and performance testing",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "qa-agent",
+      "name": "QA Test Engineer Agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        2448,
+        656
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in server-side development, API design, database architecture, and microservices implementation",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "backend-agent",
+      "name": "Backend Developer Agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        3536,
+        -64
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "call this AI Agent that specializes in user interface development, responsive design, frontend frameworks, and user experience optimization",
+        "text": "={{ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "frontend-agent",
+      "name": "Frontend Developer Agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "position": [
+        3168,
+        208
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "content": "=======================================\n        CTO AGENT WITH ENGINEERING TEAM\n=======================================\nFor any questions or support, please contact:\n    Yaron@nofluff.online\n\nExplore more tips and tutorials here:\n   - YouTube: https://www.youtube.com/@YaronBeen/videos\n   - LinkedIn: https://www.linkedin.com/in/yaronbeen/\n=======================================",
+        "height": 320,
+        "width": 580,
+        "color": 5
+      },
+      "id": "header-sticky",
+      "name": "Sticky Note Header",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -640,
+        -192
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## \ud83e\udde0 **CTO AGENT WITH ENGINEERING TEAM - AI WORKFLOW**\n\n**\ud83d\udd25 Powered by OpenAI O3 & GPT-4.1-mini Multi-Agent System**\n\n#EngineeringAutomation #TechLeadership #n8nWorkflows #OpenAI #SoftwareDevelopment\n\n---\n\n### \ud83d\udcdd **Overview**\n\nThis multi-agent n8n automation simulates a complete engineering department. A strategic CTO agent receives your technical requests, analyzes engineering needs, and delegates to specialized agents for architecture, DevOps, security, QA, backend, and frontend development\u2014delivering comprehensive technical solutions instantly.\n\n---\n\n### \u2699\ufe0f **How It Works**\n\n1. **Chat trigger** receives engineering requests (e.g., \"Design a microservices architecture for e-commerce platform\")\n2. **CTO Agent** (O3) analyzes request and determines required engineering functions\n3. Delegates to specialist agents:\n   - Software Architect Agent\n   - DevOps Engineer Agent\n   - Security Engineer Agent\n   - QA Test Engineer Agent\n   - Backend Developer Agent\n   - Frontend Developer Agent\n4. Each agent uses **GPT-4.1-mini** for fast, focused execution\n5. Results compiled and returned via chat or integrated with development tools\n\n---\n\n### \ud83d\udc65 **Meet Your AI Engineering Team**\n\n| Agent | Purpose | Model | Output |\n|-------|---------|-------|--------|\n| \ud83e\udde0 **CTO Agent** | Technical strategy & team delegation | O3 | Central command |\n| \ud83c\udfd7\ufe0f **Software Architect** | System design, patterns, scalability | GPT-4.1-mini | Architecture docs |\n| \ud83d\ude80 **DevOps Engineer** | CI/CD, infrastructure, deployment | GPT-4.1-mini | Automation scripts |\n| \ud83d\udd12 **Security Engineer** | Security assessments, compliance | GPT-4.1-mini | Security guidelines |\n| \ud83e\uddea **QA Test Engineer** | Test automation, quality strategies | GPT-4.1-mini | Test frameworks |\n| \u2699\ufe0f **Backend Developer** | APIs, databases, microservices | GPT-4.1-mini | Server-side code |\n| \ud83c\udfa8 **Frontend Developer** | UI/UX, responsive design, frameworks | GPT-4.1-mini | Client-side code |\n\n---\n\n### \ud83d\udca1 **Use Cases**\n\n- **Full Stack Development**: End-to-end application architecture and implementation\n- **System Architecture**: Scalable designs for microservices, distributed systems\n- **DevOps Automation**: CI/CD pipelines, containerization, cloud deployment\n- **Security Audits**: Vulnerability assessments, secure coding practices\n- **Quality Assurance**: Test automation frameworks, performance testing\n- **Technical Documentation**: API docs, system diagrams, deployment guides\n\n---\n\n### \ud83d\udcb8 **Cost Optimization**\n\n- **O3 for CTO**: Strategic technical decisions only\n- **GPT-4.1-mini for specialists**: 90% cost reduction\n- **Parallel processing**: All agents work simultaneously\n- **Code template reuse**: Common patterns and frameworks\n\n---\n\n### \ud83c\udff7\ufe0f **Tags**\n\n#SoftwareEngineering #TechStack #DevOps #SecurityFirst #QualityAssurance\n#FullStackDevelopment #Microservices #CloudNative #TechLeadership #n8n\n#OpenAI #MultiAgentSystem #EngineeringExcellence #DevAutomation #TechInnovation",
+        "height": 2500,
+        "width": 740,
+        "color": 5
+      },
+      "id": "main-sticky",
+      "name": "Sticky Note Main",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -640,
+        144
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "model": "openai/o3",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        976,
+        128
+      ],
+      "id": "edc51b0c-5a34-4ee1-8625-60a40576aa12",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1648,
+        848
+      ],
+      "id": "9934f036-0c3f-4714-8a8b-ec5adad5ee98",
+      "name": "OpenRouter Chat Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        2032,
+        1024
+      ],
+      "id": "58a9766d-baba-4441-933d-326fe846d89d",
+      "name": "OpenRouter Chat Model2",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        2448,
+        816
+      ],
+      "id": "52083089-7877-4109-b4b1-b8f2609cfb69",
+      "name": "OpenRouter Chat Model3",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        2832,
+        672
+      ],
+      "id": "0c5cb7a1-ad82-4ae9-a4b3-3071a284207e",
+      "name": "OpenRouter Chat Model4",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        3536,
+        112
+      ],
+      "id": "4d36c901-d7d2-4b29-b43d-57321b3bd228",
+      "name": "OpenRouter Chat Model5",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        3168,
+        384
+      ],
+      "id": "2a9fd8ba-b718-4171-b80a-2a5b861dde94",
+      "name": "OpenRouter Chat Model6",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "a207b9b6-f473-476d-a5ab-370d5e7356e0",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        816,
+        -336
+      ],
+      "id": "96725557-d7dd-4cc2-a666-a7cc25fc3dc9",
+      "name": "Webhook",
+      "webhookId": "a207b9b6-f473-476d-a5ab-370d5e7356e0"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"myField\": \"value\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2016,
+        -320
+      ],
+      "id": "7cceb357-f725-46da-9e2b-4ca423535006",
+      "name": "Respond to Webhook",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1056,
+        -512
+      ],
+      "id": "dc03168e-5dcd-4aa5-81ad-1e2ea6f1ac64",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1120,
+        176
+      ],
+      "id": "a5ba295f-b9d4-40a9-a4a7-fcad8e8362cb",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "04a16a80-f680-49d4-803b-5f6be88d04a1",
+      "name": "SerpAPI",
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "position": [
+        1408,
+        256
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "serpApi": {
+          "id": "oh43LXxwvmrgJOMS",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        672,
+        -176
+      ],
+      "id": "a92c7350-39d3-4428-b276-ddc87f5da243",
+      "name": "When clicking \u2018Execute workflow\u2019"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "0e7d04fd-e294-4ce8-b0cc-63ae7da7fb6b",
+      "name": "OpenAI Chat Model2",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        1264,
+        720
+      ],
+      "typeVersion": 1.1,
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "8dd9633e-f896-453f-9820-9bb48cc5d948",
+      "name": "Embeddings OpenAI3",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "position": [
+        912,
+        880
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "="
+      },
+      "id": "d6c97159-8329-487a-b7da-76823b783790",
+      "name": "MarketingLadder",
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "position": [
+        1008,
+        496
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "aimpactonmanusdb1",
+          "mode": "list",
+          "cachedResultName": "aimpactonmanusdb1"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        912,
+        688
+      ],
+      "id": "fdc035a4-a385-484c-9754-59f306be4d50",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "SlhA155BAxXxI6zI",
+          "name": "PineconeApi luca@aimpactagency.ai"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DevOps Engineer Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QA Test Engineer Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backend Developer Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Security Engineer Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Frontend Developer Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Software Architect Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Software Architect Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Security Engineer Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "QA Test Engineer Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "DevOps Engineer Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Backend Developer Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Frontend Developer Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CTO Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI": {
+      "ai_tool": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking \u2018Execute workflow\u2019": {
+      "main": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "MarketingLadder",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI3": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "MarketingLadder",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MarketingLadder": {
+      "ai_tool": [
+        [
+          {
+            "node": "CTO Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timeSavedMode": "fixed",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": true,
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "ucXiZVBqJkyYBUJN"
+  },
+  "staticData": null,
+  "meta": {
+    "templateId": "6911",
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {
+    "Respond to Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-aimpact.up.railway.app",
+            "user-agent": "curl/7.81.0",
+            "content-length": "22",
+            "accept": "*/*",
+            "content-type": "application/json",
+            "x-forwarded-for": "72.44.32.85",
+            "x-forwarded-host": "n8n-aimpact.up.railway.app",
+            "x-forwarded-proto": "https",
+            "x-railway-edge": "railway/us-east4-eqdc4a",
+            "x-railway-request-id": "tEGNcKPfRS2X_9q-ezItjw",
+            "x-real-ip": "72.44.32.85",
+            "x-request-start": "1769719573556",
+            "accept-encoding": "gzip"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "test": "connection"
+          },
+          "webhookUrl": "https://n8n-aimpact.up.railway.app/webhook/a207b9b6-f473-476d-a5ab-370d5e7356e0",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "versionId": "7712a6b3-7818-44a2-852e-f8643c41222a",
+  "activeVersionId": null,
+  "versionCounter": 72,
+  "triggerCount": 2,
+  "shared": [
+    {
+      "updatedAt": "2026-01-25T02:11:32.832Z",
+      "createdAt": "2026-01-25T02:11:32.832Z",
+      "role": "workflow:owner",
+      "workflowId": "KOm4Th3wH82esQG0",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

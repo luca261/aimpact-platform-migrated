@@ -1,0 +1,1163 @@
+{
+  "updatedAt": "2025-08-22T10:19:06.029Z",
+  "createdAt": "2025-08-21T14:08:00.186Z",
+  "id": "Kfz6ouHhTwkBFcrI",
+  "name": "Hubspot MCP (All Original)",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new contact in HubSpot. AI-configurable parameters: Email (string) - contact email address; First_Name (string) - contact's first name; Last_Name (string) - contact's last name; Company (string) - company name; Phone (string) - phone number; Website (string) - website URL; Job_Title (string) - job title; Lead_Status (string) - lead status.",
+        "authentication": "oAuth2",
+        "email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', '', 'string') }}",
+        "additionalFields": {},
+        "options": {}
+      },
+      "id": "c5b70307-41b0-4ac8-b804-195de9c1c38b",
+      "name": "createContact",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        320,
+        448
+      ],
+      "webhookId": "contact-create-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a specific contact in HubSpot. AI-configurable parameters: Contact_ID (string) - the ID of the contact to retrieve; Contact_Properties (string) - comma-separated list of properties to include.",
+        "authentication": "oAuth2",
+        "operation": "get",
+        "contactId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Contact_ID', '', 'string') }}"
+        },
+        "additionalFields": {
+          "propertiesCollection": {
+            "propertiesValues": {
+              "properties": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Contact_Properties', '', 'string') }}",
+              "propertyMode": "valueOnly"
+            }
+          }
+        }
+      },
+      "id": "0039c7cc-12c0-44b7-8c57-4aa6ec2299de",
+      "name": "getContact",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        528,
+        448
+      ],
+      "webhookId": "contact-get-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a contact from HubSpot. AI-configurable parameters: Contact_ID (string) - the ID of the contact to delete.",
+        "authentication": "oAuth2",
+        "operation": "delete",
+        "contactId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Contact_ID', '', 'string') }}"
+        }
+      },
+      "id": "f1832b1e-f098-4d1d-9891-b51fe52937cd",
+      "name": "deleteContact",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        720,
+        448
+      ],
+      "webhookId": "contact-delete-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Search for contacts in HubSpot. AI-configurable parameters: Search_Query (string) - search query; Return_All (boolean) - return all results; Limit (number) - maximum number of results.",
+        "authentication": "oAuth2",
+        "operation": "search",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', '', 'boolean') }}",
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', '50', 'number') }}",
+        "additionalFields": {
+          "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search_Query', '', 'string') }}"
+        }
+      },
+      "id": "3ce2b724-364a-4d7c-9f77-c1ebdbc22051",
+      "name": "searchContacts",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        928,
+        448
+      ],
+      "webhookId": "contact-search-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all contacts from HubSpot. AI-configurable parameters: Return_All (boolean) - return all contacts; Limit (number) - maximum number of contacts; Contact_Properties (string) - comma-separated properties to include.",
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', '', 'boolean') }}",
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', '100', 'number') }}",
+        "additionalFields": {
+          "propertiesCollection": {
+            "propertiesValues": {
+              "properties": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Contact_Properties', '', 'string') }}",
+              "propertyMode": "valueOnly"
+            }
+          }
+        }
+      },
+      "id": "e8f9cd01-1c77-499d-96b8-224529106359",
+      "name": "getAllContacts",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        1120,
+        448
+      ],
+      "webhookId": "contact-getall-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new company in HubSpot. AI-configurable parameters: Company_Name (string) - company name; Domain (string) - company domain; Industry (string) - company industry; City (string) - company city; State (string) - company state; Country (string) - company country; Phone (string) - company phone; Description (string) - company description.",
+        "authentication": "oAuth2",
+        "resource": "company",
+        "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Company_Name', '', 'string') }}",
+        "additionalFields": {
+          "city": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('City', '', 'string') }}",
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', '', 'string') }}",
+          "industry": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Industry', '', 'string') }}"
+        }
+      },
+      "id": "de6e4a0f-6da6-4d41-b3ec-f2e761346c2e",
+      "name": "createCompany",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        320,
+        640
+      ],
+      "webhookId": "company-create-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a specific company in HubSpot. AI-configurable parameters: Company_ID (string) - the ID of the company to retrieve; Company_Properties (string) - comma-separated list of properties to include.",
+        "authentication": "oAuth2",
+        "resource": "company",
+        "operation": "get",
+        "companyId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Company_ID', '', 'string') }}"
+        },
+        "additionalFields": {}
+      },
+      "id": "0a280309-ea61-4d6a-9210-263484c92689",
+      "name": "getCompany",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        528,
+        640
+      ],
+      "webhookId": "company-get-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing company in HubSpot. AI-configurable parameters: Company_ID (string) - the ID of the company to update; Company_Name (string) - new company name; Domain (string) - new company domain; Industry (string) - new company industry; Phone (string) - new company phone.",
+        "authentication": "oAuth2",
+        "resource": "company",
+        "operation": "update",
+        "companyId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Company_ID', '', 'string') }}"
+        },
+        "updateFields": {
+          "industry": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Industry', '', 'string') }}",
+          "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Company_Name', '', 'string') }}"
+        }
+      },
+      "id": "9da016f8-1171-48ca-9575-cd83ee18477b",
+      "name": "updateCompany",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        720,
+        640
+      ],
+      "webhookId": "company-update-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a company from HubSpot. AI-configurable parameters: Company_ID (string) - the ID of the company to delete.",
+        "authentication": "oAuth2",
+        "resource": "company",
+        "operation": "delete",
+        "companyId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Company_ID', '', 'string') }}"
+        }
+      },
+      "id": "0ea43240-25e0-460a-b17e-f45413184122",
+      "name": "deleteCompany",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        928,
+        640
+      ],
+      "webhookId": "company-delete-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all companies from HubSpot. AI-configurable parameters: Return_All (boolean) - return all companies; Limit (number) - maximum number of companies; Company_Properties (string) - comma-separated properties to include.",
+        "authentication": "oAuth2",
+        "resource": "company",
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', '', 'boolean') }}",
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', '100', 'number') }}",
+        "options": {}
+      },
+      "id": "e3b4b3ad-15cb-4f3f-b121-53d8fbfa11ea",
+      "name": "getAllCompanies",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        1120,
+        640
+      ],
+      "webhookId": "company-getall-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new deal in HubSpot. AI-configurable parameters: Deal_Name (string) - deal name; Pipeline (string) - pipeline name; Deal_Stage (string) - deal stage; Amount (number) - deal amount; Close_Date (string) - close date in YYYY-MM-DD format; Deal_Type (string) - deal type; Priority (string) - deal priority.",
+        "authentication": "oAuth2",
+        "resource": "deal",
+        "additionalFields": {
+          "amount": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Amount', '', 'number') }}",
+          "pipeline": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Pipeline', '', 'string') }}"
+        }
+      },
+      "id": "ac2a3e3c-da26-4d19-8c0e-f26a200aa886",
+      "name": "createDeal",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        320,
+        848
+      ],
+      "webhookId": "deal-create-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a specific deal in HubSpot. AI-configurable parameters: Deal_ID (string) - the ID of the deal to retrieve; Deal_Properties (string) - comma-separated list of properties to include.",
+        "authentication": "oAuth2",
+        "resource": "deal",
+        "operation": "get",
+        "dealId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Deal_ID', '', 'string') }}"
+        },
+        "filters": {}
+      },
+      "id": "24779097-f14f-4502-a021-bbf2971dd23a",
+      "name": "getDeal",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        528,
+        848
+      ],
+      "webhookId": "deal-get-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing deal in HubSpot. AI-configurable parameters: Deal_ID (string) - the ID of the deal to update; Deal_Name (string) - new deal name; Deal_Stage (string) - new deal stage; Amount (number) - new deal amount; Close_Date (string) - new close date; Priority (string) - new priority.",
+        "authentication": "oAuth2",
+        "resource": "deal",
+        "operation": "update",
+        "dealId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Deal_ID', '', 'string') }}"
+        },
+        "updateFields": {
+          "amount": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Amount', '', 'number') }}"
+        }
+      },
+      "id": "26f5bdff-bfd3-4b90-ba3b-b7756b7b0d89",
+      "name": "updateDeal",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        720,
+        848
+      ],
+      "webhookId": "deal-update-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a deal from HubSpot. AI-configurable parameters: Deal_ID (string) - the ID of the deal to delete.",
+        "authentication": "oAuth2",
+        "resource": "deal",
+        "operation": "delete",
+        "dealId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Deal_ID', '', 'string') }}"
+        }
+      },
+      "id": "a9bbe5f3-2f0f-4047-96cc-8654896da350",
+      "name": "deleteDeal",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        928,
+        848
+      ],
+      "webhookId": "deal-delete-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all deals from HubSpot. AI-configurable parameters: Return_All (boolean) - return all deals; Limit (number) - maximum number of deals; Deal_Properties (string) - comma-separated properties to include.",
+        "authentication": "oAuth2",
+        "resource": "deal",
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', '', 'boolean') }}",
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', '100', 'number') }}",
+        "filters": {}
+      },
+      "id": "a0cbb512-06a4-4b6d-a004-6a0c3313ceb6",
+      "name": "getAllDeals",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        1120,
+        848
+      ],
+      "webhookId": "deal-getall-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new ticket in HubSpot. AI-configurable parameters: Subject (string) - ticket subject; Content (string) - ticket content; Category (string) - ticket category; Priority (string) - ticket priority; Source (string) - ticket source; Status (string) - ticket status.",
+        "authentication": "oAuth2",
+        "resource": "ticket",
+        "additionalFields": {
+          "category": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Category', '', 'string') }}"
+        }
+      },
+      "id": "caa92533-a5b7-469f-89c4-9128c5bc2325",
+      "name": "createTicket",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        320,
+        1040
+      ],
+      "webhookId": "ticket-create-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a specific ticket in HubSpot. AI-configurable parameters: Ticket_ID (string) - the ID of the ticket to retrieve; Ticket_Properties (string) - comma-separated list of properties to include.",
+        "authentication": "oAuth2",
+        "resource": "ticket",
+        "operation": "get",
+        "ticketId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Ticket_ID', '', 'string') }}"
+        },
+        "additionalFields": {}
+      },
+      "id": "4e1df129-f4fa-4b4d-88a1-8833edcc2dac",
+      "name": "getTicket",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        528,
+        1040
+      ],
+      "webhookId": "ticket-get-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing ticket in HubSpot. AI-configurable parameters: Ticket_ID (string) - the ID of the ticket to update; Subject (string) - new ticket subject; Content (string) - new ticket content; Priority (string) - new ticket priority; Status (string) - new ticket status.",
+        "authentication": "oAuth2",
+        "resource": "ticket",
+        "operation": "update",
+        "ticketId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Ticket_ID', '', 'string') }}"
+        },
+        "updateFields": {}
+      },
+      "id": "e844016d-6f61-4ca2-8875-d0e34e110cc0",
+      "name": "updateTicket",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        720,
+        1040
+      ],
+      "webhookId": "ticket-update-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a ticket from HubSpot. AI-configurable parameters: Ticket_ID (string) - the ID of the ticket to delete.",
+        "authentication": "oAuth2",
+        "resource": "ticket",
+        "operation": "delete",
+        "ticketId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Ticket_ID', '', 'string') }}"
+        }
+      },
+      "id": "0e1fcfbf-2895-42e8-8d9e-40949985595d",
+      "name": "deleteTicket",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        928,
+        1040
+      ],
+      "webhookId": "ticket-delete-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all tickets from HubSpot. AI-configurable parameters: Return_All (boolean) - return all tickets; Limit (number) - maximum number of tickets; Ticket_Properties (string) - comma-separated properties to include.",
+        "authentication": "oAuth2",
+        "resource": "ticket",
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', '', 'boolean') }}",
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', '100', 'number') }}",
+        "additionalFields": {}
+      },
+      "id": "1d52c08e-3987-40d9-b12a-ed451e5dc96a",
+      "name": "getAllTickets",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        1120,
+        1040
+      ],
+      "webhookId": "ticket-getall-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new engagement (note, email, task, call, meeting) in HubSpot. AI-configurable parameters: Body (string) - engagement body/content; Subject (string) - engagement subject; Contact_ID (string) - contact ID to associate.",
+        "authentication": "oAuth2",
+        "resource": "engagement",
+        "type": "NOTE",
+        "additionalFields": {}
+      },
+      "id": "be63ea75-d182-408d-88b1-cd6a1b2681de",
+      "name": "createEngagement",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        320,
+        1248
+      ],
+      "webhookId": "engagement-create-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a specific engagement in HubSpot. AI-configurable parameters: Engagement_ID (string) - the ID of the engagement to retrieve.",
+        "authentication": "oAuth2",
+        "resource": "engagement",
+        "operation": "get",
+        "engagementId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Engagement_ID', '', 'string') }}"
+      },
+      "id": "dae5dbd0-1763-4d75-b370-52f0d58844dd",
+      "name": "getEngagement",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        528,
+        1248
+      ],
+      "webhookId": "engagement-get-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete an engagement from HubSpot. AI-configurable parameters: Engagement_ID (string) - the ID of the engagement to delete.",
+        "authentication": "oAuth2",
+        "resource": "engagement",
+        "operation": "delete",
+        "engagementId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Engagement_ID', '', 'string') }}"
+      },
+      "id": "775272f7-a0d6-447e-8b24-dcccd3d9b7d0",
+      "name": "deleteEngagement",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        720,
+        1248
+      ],
+      "webhookId": "engagement-delete-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all engagements from HubSpot. AI-configurable parameters: Return_All (boolean) - return all engagements; Limit (number) - maximum number of engagements.",
+        "authentication": "oAuth2",
+        "resource": "engagement",
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', '', 'boolean') }}",
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', '100', 'number') }}"
+      },
+      "id": "a00e3807-1cc4-4043-95e1-1e7d4c301182",
+      "name": "getAllEngagements",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        928,
+        1248
+      ],
+      "webhookId": "engagement-getall-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Add a contact to a HubSpot contact list. AI-configurable parameters: Contact_ID (number) - the contact ID to add; List_ID (number) - the list ID to add contact to.",
+        "authentication": "oAuth2",
+        "resource": "contactList",
+        "by": "id",
+        "id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Contact_ID', '', 'number') }}",
+        "listId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('List_ID', '', 'number') }}"
+      },
+      "id": "db54ef05-3301-4b80-afff-d6c3753935d0",
+      "name": "addToContactList",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        1120,
+        1248
+      ],
+      "webhookId": "contactlist-add-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Remove a contact from a HubSpot contact list. AI-configurable parameters: Contact_ID (number) - the contact ID to remove; List_ID (number) - the list ID to remove contact from.",
+        "authentication": "oAuth2",
+        "resource": "contactList",
+        "operation": "remove",
+        "id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Contact_ID', '', 'number') }}",
+        "listId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('List_ID', '', 'number') }}"
+      },
+      "id": "e90393e4-8e77-4d63-b6a3-574fd139fdba",
+      "name": "removeFromContactList",
+      "type": "n8n-nodes-base.hubspotTool",
+      "position": [
+        320,
+        1440
+      ],
+      "webhookId": "contactlist-remove-webhook-01",
+      "typeVersion": 2.1,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "bWwksznaTzYA9FH8",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Contact Management Tools\n\nComplete CRUD operations for HubSpot contacts including creation, retrieval, updates, deletion, and search.",
+        "height": 280,
+        "width": 900
+      },
+      "id": "f8214779-c510-46b8-918a-f60e050013d7",
+      "name": "Contact Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        224,
+        352
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Company Management Tools\n\nManage HubSpot companies with full CRUD operations and company-specific properties.",
+        "height": 280,
+        "width": 900,
+        "color": 4
+      },
+      "id": "8c95fd1f-16fd-4a6b-a19e-9fadb54aed0e",
+      "name": "Company Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        224,
+        544
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Deal Management Tools\n\nManage HubSpot deals with pipeline stages, amounts, close dates, and deal properties.",
+        "height": 280,
+        "width": 900,
+        "color": 5
+      },
+      "id": "17c0b7f3-7ef2-47af-944d-0cc4edc2932c",
+      "name": "Deal Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        224,
+        752
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Ticket Management Tools\n\nManage HubSpot service tickets with priority, status, and category management.",
+        "height": 280,
+        "width": 900,
+        "color": 6
+      },
+      "id": "0ac72646-e4cd-4ee2-a1ea-cfc5b1f414bf",
+      "name": "Ticket Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        224,
+        944
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Engagement & List Management Tools\n\nCreate notes, emails, tasks, calls, meetings, and manage contact lists.",
+        "height": 280,
+        "width": 900,
+        "color": 7
+      },
+      "id": "7217e462-90a7-43f0-81c6-2bca424de7c5",
+      "name": "Engagement & List Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        224,
+        1152
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "path": "hubspot-comprehensive"
+      },
+      "id": "7eed348c-6366-4b09-adfe-ac9af7aa7f24",
+      "name": "HubSpot MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        720,
+        240
+      ],
+      "webhookId": "hubspot-mcp-server-webhook",
+      "typeVersion": 2
+    }
+  ],
+  "connections": {
+    "createContact": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getContact": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteContact": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "searchContacts": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllContacts": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createCompany": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getCompany": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateCompany": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteCompany": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllCompanies": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createDeal": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getDeal": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateDeal": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteDeal": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllDeals": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createTicket": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getTicket": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateTicket": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteTicket": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllTickets": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createEngagement": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getEngagement": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteEngagement": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllEngagements": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addToContactList": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "removeFromContactList": {
+      "ai_tool": [
+        [
+          {
+            "node": "HubSpot MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "079789f3-0662-40b0-8603-3396c925a558",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2025-08-21T14:08:00.186Z",
+      "createdAt": "2025-08-21T14:08:00.186Z",
+      "role": "workflow:owner",
+      "workflowId": "Kfz6ouHhTwkBFcrI",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

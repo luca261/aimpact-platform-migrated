@@ -1,0 +1,112 @@
+{
+  "updatedAt": "2026-03-11T20:32:03.990Z",
+  "createdAt": "2026-02-01T03:39:51.424Z",
+  "id": "EgGGN5qL7LkTxrnw",
+  "name": "RITA V2.1 - Simple Test",
+  "description": null,
+  "active": false,
+  "isArchived": true,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rita-simple-test",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        200,
+        300
+      ],
+      "id": "webhook-trigger-simple",
+      "name": "Webhook Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Simple test - just echo back the input with a timestamp\nconst body = $input.item.json.body || $input.item.json;\n\nreturn {\n  status: 'success',\n  message: 'RITA V2.1 is operational',\n  receivedContent: body.content || 'No content provided',\n  timestamp: new Date().toISOString()\n};"
+      },
+      "id": "simple-process",
+      "name": "Simple Process",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "respond-simple",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        600,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Simple Process",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Process": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "67c287d5-9d38-40d6-963a-794f8f40cef9",
+  "activeVersionId": null,
+  "versionCounter": 7,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-02-01T03:39:51.424Z",
+      "createdAt": "2026-02-01T03:39:51.424Z",
+      "role": "workflow:owner",
+      "workflowId": "EgGGN5qL7LkTxrnw",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

@@ -1,0 +1,23 @@
+# Environment files
+.env
+*.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Backups (created by deploy.sh)
+infrastructure/backups/
+
+# Node modules (if any tooling is added)
+node_modules/
+
+# Python
+__pycache__/
+*.pyc

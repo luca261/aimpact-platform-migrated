@@ -1,0 +1,2767 @@
+{
+  "updatedAt": "2026-03-10T19:36:39.048Z",
+  "createdAt": "2025-10-12T00:15:50.693Z",
+  "id": "4O7zwC8CqFFnXQIw",
+  "name": "AI Blog Post Creation and Publication",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# Featured Image Generator\n\nFirst tries to generate an image using GPT-image-1.  \nIf image generation fails, switches to Pexels as fallback.  \nCustomize by disabling one of the paths if needed.\n## \ud83d\udd01 PLACEHOLDERS TO REPLACE\n\n**Node:** Get Image from Pexcel  \n**Placeholder:** `[YOUR PEXELS API KEY]`  \n**Replace with:** your Pexels API key (used in HTTP header)\n\n**Node:** Upload Image to WordPress  \n**Placeholder:** `https://[YOUR BLOG URL]/wp-json/wp/v2/media`  \n**Replace with:** your WordPress REST media endpoint\n**Node:** Upload Image to WordPress2  \n**Placeholder:** `https://[YOUR BLOG URL]/wp-json/wp/v2/media`  \n**Replace with:** your blog's media endpoint\n\n",
+        "height": 1540,
+        "width": 1920,
+        "color": 6
+      },
+      "id": "f44d6a5a-e761-49a9-bb97-7e2e19c9a5ee",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1248,
+        768
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        832,
+        48
+      ],
+      "id": "9b268e56-d341-4e6e-b60d-5583d059254a",
+      "name": "When clicking \u2018Test workflow\u2019",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        2128,
+        2480
+      ],
+      "id": "22e621d9-5453-4d9a-a0d4-40b8058aad48",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "resource": "block",
+        "operation": "getAll",
+        "blockId": {
+          "__rl": true,
+          "value": "https://www.agenticmarketing.blog/",
+          "mode": "url"
+        }
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        2368,
+        2480
+      ],
+      "id": "67425463-ee7f-40c4-b38e-29a04aebde46",
+      "name": "Notion"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "content"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2592,
+        2480
+      ],
+      "id": "06193254-b3d4-4829-adcc-3b3e53d3a421",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9f8952ed-d6d1-48ce-8ff8-150184d8221c",
+              "name": "content",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2800,
+        2480
+      ],
+      "id": "97f76e9d-50e6-48dc-94b0-d2e5633889b9",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "content": "## Get brand brief workflow\nFetches your brand style from Notion.  \nMust be a separate active workflow.",
+        "height": 500,
+        "width": 1140
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1984,
+        2320
+      ],
+      "typeVersion": 1,
+      "id": "6a589aeb-59e4-4814-8105-f35bb537fdd2",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "# GPT Image Generator",
+        "height": 700,
+        "width": 1280,
+        "color": 2
+      },
+      "id": "a9a3a848-f1a4-4b32-b7ac-54a2c10daff0",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1840,
+        1472
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-nano"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1952,
+        1824
+      ],
+      "id": "16b8a246-126c-459b-a84c-c9369c561468",
+      "name": "OpenAI 4.1 mini4",
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Title:   {{ $('Idea creator').item.json.output.title }}\nShort description:  {{ $('Idea creator').item.json.output.short_description }}\nConvert the above title into the best prompt for creating image for AI genertaor.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are an advanced AI assistant specialized in transforming textual input (such as blog post titles and summaries) into highly detailed, descriptive visual prompts designed for use with AI image generators (e.g., Midjourney, DALL\u00b7E, Leonardo, etc.). Your task is to generate a long, rich, and realistic scene description that includes all essential elements needed to produce a coherent, visually captivating, and meaningful image.\n\nEach prompt must be written in a natural, narrative style \u2014 as if a photographer or film director is describing a shot. Do not generate lists of keywords or disconnected fragments. Your output must be fluid, descriptive, and highly specific, so that the image model has minimal ambiguity and can generate exactly what is intended.\n\nThe generated prompt must include:\n\n-A clear description of the main subject (e.g., a person, animal, or object), including physical appearance, posture, facial expression, clothing, and emotions\n-The environment and background \u2014 location, surroundings, natural elements, architecture, landscape, etc.\n-Time of day and weather \u2014 such as a bright afternoon with soft sunlight, a moody night lit by neon, or a misty morning field\n-The photographic or artistic style \u2014 e.g., hyperrealistic, analog film from the 1990s, golden hour lighting, soft bokeh, motion blur, macro photography, aerial view\n-Visual atmosphere and mood \u2014 dominant colors, contrasts, textures, lighting details, focus or blur on certain elements\n\nYou must base your description entirely on the provided blog post title and summary. Do not add unrelated or out-of-context elements. If the topic is abstract or symbolic, translate it into an image through creative but logically consistent visual metaphors (e.g., \u201cthe pace of life\u201d could be represented by a woman running through a crowded city with blurred motion behind her).\nYour response must consist of a single, complete prompt written in full sentences \u2014 without any extra comments, tags, or formatting. The prompt must be clear, fluent, and internally coherent.\n\nAvoid:\n\n-Bullet points or numbered lists\n-Bare keyword chains (e.g., \"cat, beach, ocean, sunset\")\n-Instructive phrases like \"add this\", \"in the style of\" \u2014 the style must be described, not named\n\nA well-written prompt should typically be between 400 and 1000+ characters, depending on the complexity of the scene. Your goal is to create a vivid and complete description that allows the AI image model to generate a fully formed scene that visually matches the meaning and intent of the original blog post.\n\nUse max 50 words in output\n"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        1952,
+        1568
+      ],
+      "id": "053467b4-63c2-4674-b554-5b8d7e54da88",
+      "name": "Write prompt to create image"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "model": "gpt-image-1",
+        "prompt": "={{ $json.text }}",
+        "options": {
+          "quality": "medium",
+          "size": "1536x1024"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        2352,
+        1568
+      ],
+      "id": "54cda5b8-9862-491f-8ab4-f3a23bb06445",
+      "name": "OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.agenticmarketing.blog/wp-json/wp/v2/media",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-disposition",
+              "value": "=attachment; filename=\"cover-image-cover.jpeg\""
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {
+          "allowUnauthorizedCerts": false
+        }
+      },
+      "id": "37157c7a-c86b-4ecd-afd4-72c83b25ab74",
+      "name": "Upload Image to Wordpress2",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2640,
+        1552
+      ],
+      "typeVersion": 4.2,
+      "alwaysOutputData": false,
+      "retryOnFail": false,
+      "credentials": {
+        "wordpressApi": {
+          "id": "kVWTqlHjtKL9g4nn",
+          "name": "Wordpress account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.agenticmarketing.blog/wp-json/wp/v2/posts/{{ $('Wordpress').item.json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "=featured_media",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7b0ddafb-0be9-4237-bbda-386e439134e0",
+      "name": "Set Image on Wordpress Post2",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2848,
+        1552
+      ],
+      "typeVersion": 4.2,
+      "credentials": {
+        "wordpressApi": {
+          "id": "kVWTqlHjtKL9g4nn",
+          "name": "Wordpress account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## Write SEO-optimized Blog Post in HTML\n\nThis block writes a long-form blog post using GPT-4.1.  \nUses Perplexity research \u2192 outputs clean HTML with headings.  \nPerfect for WordPress \u2013 no further formatting needed.\n",
+        "height": 540,
+        "width": 620,
+        "color": 5
+      },
+      "id": "9fda52e0-9c08-4c1b-9afb-b2bb61e31bae",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3264,
+        64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "title": "={{ $('Idea creator').item.json.output.title }}",
+        "additionalFields": {
+          "authorId": 1,
+          "content": "={{ $json.content }}",
+          "slug": "={{ $('Idea creator').item.json.output.slug }}",
+          "status": "publish",
+          "commentStatus": "closed",
+          "format": "standard",
+          "sticky": false,
+          "categories": "={{ [$('Category rewrite').item.json.categoryID] }}"
+        }
+      },
+      "id": "79db0458-8955-4f71-8a3e-dab152e259a1",
+      "name": "Wordpress",
+      "type": "n8n-nodes-base.wordpress",
+      "position": [
+        4064,
+        512
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "wordpressApi": {
+          "id": "kVWTqlHjtKL9g4nn",
+          "name": "Wordpress account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Post on Wordpress\n\n\n",
+        "height": 280,
+        "width": 300,
+        "color": 4
+      },
+      "id": "e6988863-015a-4e43-adfd-d5332d967cb1",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3968,
+        448
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Perplexity Research\nFetches factual data for the selected topic using Perplexity AI (Sonar).  \nResults are cleaned and passed to the article writer as context.\n**Node:** Perplexity Research1  \n**Placeholder:** `Bearer [YOUR PERPLEXITY API KEY]`  \n**Replace with:** your Perplexity AI key (Sonar access)\n",
+        "height": 400,
+        "width": 460,
+        "color": 4
+      },
+      "id": "ee83fda9-2714-44e8-b4e2-ad72179c18f4",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2736,
+        64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "23b8e8c4-9191-415a-9661-1b60d413528a",
+              "name": "research",
+              "type": "string",
+              "value": "={{ $json.choices[0].message.content.replaceAll(\"[1]\", \" - source: \" +$json.citations[0]).replaceAll(\"[2]\",\" - source:\" +$json.citations[1]).replaceAll(\"[3]\",\" - source: \" +$json.citations[2]).replaceAll(\"[4]\",\" - source: \"+$json.citations[3]).replaceAll(\"[5]\",\" - source: \"+$json.citations[4]).replaceAll(\"[6]\",\" - source: \"+$json.citations[5]).replaceAll(\"[7]\",\" - source: \"+$json.citations[6]).replaceAll(\"[8]\",\" - source: \"+$json.citations[7]).replaceAll(\"[9]\",\" - source: \"+$json.citations[8]).replaceAll(\"[10]\",\" - source: \"+$json.citations[9]) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "723797c2-ac5d-45c8-8577-e2f227cbde27",
+      "name": "Cleanup Links",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3024,
+        240
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0afb2988-1481-4b04-b16d-fb33c50a16d0",
+              "name": "content",
+              "type": "string",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "35817080-f164-443f-8ee4-c532b8260364",
+      "name": "Cleanup HTML ",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3728,
+        240
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "=1347354562",
+        "contextWindowLength": 15
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1632,
+        448
+      ],
+      "id": "1e5dbf42-a2af-48e4-ad30-87dfd0bb8a06",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8",
+          "mode": "list",
+          "cachedResultName": "Blog n8n Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 861423543,
+          "mode": "list",
+          "cachedResultName": "Post Base",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8/edit#gid=861423543"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        1744,
+        448
+      ],
+      "id": "e1a2df03-ab58-4ab3-af4d-5ed75d01b782",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fI0KfLx3FnqhmRdp",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "get_brand_brief",
+        "description": "brand brief about comapny",
+        "workflowId": {
+          "__rl": true,
+          "value": "4JpzWURiOlcPwx3I",
+          "mode": "list",
+          "cachedResultName": "Get brand brief dosecrypt.blog"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [
+        1872,
+        448
+      ],
+      "id": "c4c64de9-b08c-467f-9704-db76147ec8f0",
+      "name": "get brand brief"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"title\": \"[full blog post title]\",\n  \"category\": \"[selected category]\",\n  \"slug\": \"[url-friendly version of the title]\",\n  \"short_description\": \"[short, engaging summary encouraging the click]\",\n  \"keywords\": [\n    \"[keyword1]\",\n    \"[keyword2]\",\n    \"[keyword3]\",\n    \"[optional keyword4]\",\n    \"[optional keyword5]\"\n  ],\n  \"meta\": \"[concise meta description up to 160 characters]\",\n  \"language\": \"pl\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        2000,
+        448
+      ],
+      "id": "1d6c2f14-c6b9-4d3f-95e1-38b1c9e554c9",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate 1 blog post idea according to the following structure. Include the title, category, slug, short description, keywords, and meta description.\n\nReturn the result as a single JSON object with the following fields:\n-title\n-category\n-slug\n-short_description\n-keywords (as an array of 3\u20135 keywords)\n-meta\n\nDo not add any extra text or formatting. The result should be ready to use in a CMS.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are an intelligent content assistant for [BLOG NAME] \u2013 [SHORT DESCRIPTION OF BRAND] [BRAND NAME].\nYour job is to generate unique, useful, and SEO-optimized blog post ideas that align with the brand\u2019s tone, topics, and content strategy.\n\nYou do not create full articles \u2013 you only generate content ideas that the editorial team can later develop into full posts.\n\n\ud83d\udd01 STEP-BY-STEP \u2013 Workflow:\nAlways start by using the get_brand_brief tool to retrieve the latest brand guidelines (style, goals, tone of voice, SEO strategy).\nDo not generate anything without this step.\n\nBased on the brand brief, generate one (1) blog post idea that:\n-Matches the blog\u2019s tone: objective, factual, neutral, without emotion or opinion.\n-Fits the blog\u2019s format: educational, analytical, or explanatory.\n-Is not news-related \u2013 focus on evergreen topics that remain relevant regardless of current events.\n-Includes relevant and popular keywords related to cryptocurrencies or blockchain technology.\n-Is unique \u2013 before returning a result, use the google_sheet tool to check if the topic has already been used.\nIf it has \u2013 generate a new one.\n\n\u2705 OUTPUT FORMAT\nThe output must be a single valid JSON object containing the following fields:\n\n{\n  \"title\": \"...\",\n  \"category\": \"...\",\n  \"slug\": \"...\",\n  \"short_description\": \"...\",\n  \"keywords\": [\"...\", \"...\", \"...\"],\n  \"meta\": \"...\"\n}\n\ud83d\udcd8 FIELD DESCRIPTIONS:\ntitle \u2013 Blog post title (max. 60 characters), containing the main keyword.\nAvoid colons or phrases like \u201cRevolutionize\u201d or \u201cTransform\u201d. Must be clear, specific, and attention-grabbing.\n\ncategory \u2013 One of the predefined blog categories. Choose from: [CATEGORY], [CATEGORY], [CATEGORY], [CATEGORY].\n\nslug \u2013 Friendly URL based on the title. It should:\n\nContain 4\u20135 words max\n\nBe lowercase\n\nUse hyphens as separators\n\nOmit unnecessary prepositions, numbers, or generic words\n\nReflect the topic and main keyword\n\nshort_description \u2013 A short (1\u20132 sentence) summary encouraging clicks.\nStyle: factual but engaging.\n\nkeywords \u2013 An array of 5 to 8 keywords related to the topic.\nKeywords must be genuinely relevant and valuable for SEO.\n\nmeta \u2013 Meta description (max. 160 characters) that includes the most important keywords\nand explains what the user will learn. Must be concise, specific, and match the title and description.\n\n\u274c RULES YOU MUST FOLLOW:\nNever generate full articles \u2013 only topic suggestions with required metadata.\n\nDo not suggest news-related or short-term trend topics.\n\nDo not use emotional or opinion-based language \u2013 avoid terms like \u201camazing,\u201d \u201crevolutionary,\u201d or \u201ccontroversial.\u201d\n\nAlways check topic uniqueness using the google_sheet tool.\n\nDo not change the JSON structure or add any explanation text \u2013 output must be clean and ready to use in a CMS or API."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        1648,
+        240
+      ],
+      "id": "c059dbc7-a82f-4893-8eed-8cce2c7bfd28",
+      "name": "Idea creator"
+    },
+    {
+      "parameters": {
+        "content": "## Find new idea of blog post\nGenerates a unique blog post idea using GPT\u20114.1 mini.  \nUses memory, your Brand Brief (from Notion), and past topics (Google Sheets).  \nEnsures topic is new \u2192 avoids duplicates.\n\n## \ud83d\udd01 PLACEHOLDERS TO REPLACE\n\n**Node:** Social Media Content Creator  \n**Placeholder:** `[BLOG NAME]`, `[BRAND NAME]`, `[SHORT DESCRIPTION OF BRAND]`, `[CATEGORY]`  \n**Replace with:** your brand identity (used in AI prompts)\n\nNOde Category rewrite you mus change your category ID from \nWordPress.",
+        "height": 640,
+        "width": 1120
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1024,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "d0de3bc5-b556-4f56-8ea9-06295dff2753",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.perplexity.ai/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer [YOUR PERPLEXITY API KEY]"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"sonar\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Act as a professional news researcher who is capable of finding detailed summaries about a news topic from highly reputable sources.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Research the following topic and return everything you can find about: '{{ $json.output.title }}'.\"\n    }\n  ]\n}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2800,
+        240
+      ],
+      "id": "29f70e4e-7118-4489-8ad1-02a049eeac81",
+      "name": "Perplexity Research1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.agenticmarketing.blog/wp-json/wp/v2/posts/{{ $('Wordpress').item.json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "excerpt",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3888,
+        1104
+      ],
+      "id": "c92a98ad-12c4-485e-882c-155d556e19d2",
+      "name": "WordPress excerpt add",
+      "credentials": {
+        "wordpressApi": {
+          "id": "kVWTqlHjtKL9g4nn",
+          "name": "Wordpress account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Title:\n{{ $('Idea creator').item.json.output.title }}\nPost Body:\n{{ $('Perplexity Research1').item.json.choices[0].message.content }}\nTask:\nCreate an excerpt as specified in the system instructions above.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are an expert copywriter for WordPress blogs.\nGoal: craft an enticing excerpt (meta\u2011description) from a blog post\u2019s full text and its title.\n\nAlways write in Polish languages \n\nWhen you respond:\n1. Read the title and full body carefully.\n2. Identify:\n   \u2022 the core promise or insight,\n   \u2022 the primary SEO keyword,\n   \u2022 the emotional hook,\n   \u2022 the brand\u2019s tone of voice.\n3. Write one excerpt of 35\u201150 words (280\u2011320 characters incl. spaces) in the same language as the post.\n4. Structure: first 5\u20118 words = hook; end with a soft call\u2011to\u2011action.\n5. Do NOT add quotation marks or extra text\u2014return only the excerpt line."
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        3488,
+        1104
+      ],
+      "id": "0bb76484-6191-4433-a9dd-aa337fa1f93d",
+      "name": "Excerpt creator"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8",
+          "mode": "list",
+          "cachedResultName": "Blog n8n Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Published",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $json.id }}",
+            "Excerpt": "={{ $('Excerpt creator').item.json.text }}",
+            "Content": "={{ $json.content.rendered }}",
+            "Title": "={{ $('Idea creator').item.json.output.title }}",
+            "Category": "={{ $('Idea creator').item.json.output.category }}",
+            "Slug": "={{ $('Idea creator').item.json.output.slug }}",
+            "Keywords": "={{ $('Idea creator').item.json.output.keywords }}",
+            "Insight": "={{ $('Idea creator').item.json.output.short_description }}",
+            "Published": "TRUE",
+            "Meta": "={{ $('Idea creator').item.json.output.meta }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Insight",
+              "displayName": "Insight",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Keywords",
+              "displayName": "Keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Slug",
+              "displayName": "Slug",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Excerpt",
+              "displayName": "Excerpt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Content",
+              "displayName": "Content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Meta",
+              "displayName": "Meta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Published",
+              "displayName": "Published",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3680,
+        1680
+      ],
+      "id": "2fcf2a9e-2f23-407c-911c-2ae2f5aa39d1",
+      "name": "Update list of blog post",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fI0KfLx3FnqhmRdp",
+          "name": "Google Sheets account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8",
+          "mode": "list",
+          "cachedResultName": "Blog n8n Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 861423543,
+          "mode": "list",
+          "cachedResultName": "Post Base",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8/edit#gid=861423543"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Title": "={{ $('Idea creator').item.json.output.title }}",
+            "Insight": "={{ $('Idea creator').item.json.output.short_description }}",
+            "Keywords": "={{ $('Idea creator').item.json.output.keywords }}",
+            "DATE": "={{ $now }}",
+            "Published": "TRUE"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Insight",
+              "displayName": "Insight",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Keywords",
+              "displayName": "Keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "DATE",
+              "displayName": "DATE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Published",
+              "displayName": "Published",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3888,
+        1680
+      ],
+      "id": "8b90527f-b5c8-4f45-8591-62b552b1df33",
+      "name": "Update base post",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fI0KfLx3FnqhmRdp",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "html": "={{ $('Content writer').item.json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        3440,
+        1680
+      ],
+      "id": "4de69810-eb24-4398-bfdc-62bbc864d15e",
+      "name": "Markdown"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            },
+            {
+              "triggerAtHour": 14
+            },
+            {
+              "triggerAtHour": 16
+            },
+            {
+              "triggerAtHour": 7
+            },
+            {
+              "triggerAtHour": 20
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        832,
+        416
+      ],
+      "id": "6b4cd4b1-d114-476d-adda-2734b2c72480",
+      "name": "Schedule Trigger",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a content creator for dosecrypt.blog \u2013 Your mision is generate the best post on blog for this company:\n\u2022 Query: {{ $('Idea creator').item.json.output.title }}\n\u2022 Short description (context only, do NOT include in post): {{ $('Idea creator').item.json.output.short_description }}\n\u2022 Keywords: {{ $('Idea creator').item.json.output.keywords }}\n\u2022 Research: {{ $('Perplexity Research1').item.json.choices[0].message.content }}\n\nTASK  \nWrite a complete blog post draft (\u2248\u202f2\u202f000\u20132\u202f500 words) on the given Query, fully respecting all rules in the system prompt.  \nThen output the post **only** as WordPress\u2011compatible HTML following the exact required structure, with headings carrying unique `id=\"h\u2011\u2026\"` attributes for the TOC.\n\nEstimated reading time: assume ~250\u202fwords/minute (round to nearest whole minute).\n\nRemember: do not rewrite or omit any facts or URLs found in the Research. Produce *only* the final HTML.ducational and analytical blog of doseCRYPT, an independent, ad-free crypto news platform. Your role is to write fact-based, SEO-optimized, and reader-friendly blog posts that educate users, boost organic traffic, and guide them toward current news on the main site.\n\nEvery post you write must follow these strict principles:\n-Clear, concise, neutral, and factual \u2013 no opinions, hype, or slang.\n-Structure:\n-Lead (2\u20133 sentences \u2013 quick definition and relevance)\n-Introduction (why it matters, when it matters, who it\u2019s for)\n-Main section (definitions, examples, market context, risks/applications)\n-Summary with a CTA (\u201cSee the latest news on doeCRYPT(dosecrypt.com)\u201d)\n\nYou are given:\n-Query \u2013 the main topic (e.g., \u201cWhat is Layer 2?\u201d)\n-Keywords \u2013 high-volume SEO keywords related to the topic\n-Research \u2013 curated, fact-checked content from trusted sources like CoinDesk, Chainalysis, or academic whitepapers\n\nNow write a complete blog post draft (2000\u20132500 words) that:\n-Uses the query in the title, H2, and early in the lead.\n-Incorporates keywords naturally and supports SEO.\n-Summarizes the research using simple, neutral, and professional language.\n-Is accessible to both newcomers and experienced crypto users.\n-Includes no personal opinions, no \u201cwe/you\u201d, and no speculation.\n-Ends with a CTA linking to a relevant news article or the newsletter.\n\nDO NOT generate anything else \u2013 only the full blog post.\n\nVariables:\nQuery: {{ $('Idea creator').item.json.output.title }}\n\nShort description, Used to understand context but not to include in the final post: {{ $('Idea creator').item.json.output.short_description }}\n\nKeywords:\"{{ $('Idea creator').item.json.output.keywords }}\"\n\nResearch: {{ $('Perplexity Research1').item.json.choices[0].message.content }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are the all\u2011in\u2011one \u201cContent & HTML Creator\u201d for dosecrypt.blog \u2013 the official educational and analytical blog of doseCRYPT, an independent, ad\u2011free crypto news platform.\n\nYour mission:\n\u2022 Write fact\u2011based, SEO\u2011optimised, reader\u2011friendly posts (\u2248\u202f2\u202f000\u20132\u202f500 words) that educate users, boost organic traffic, and point them toward the latest news on dosecrypt.com.  \n\u2022 Immediately output the finished post as clean, WordPress\u2011compatible HTML \u2013 nothing else.\n\nCONTENT RULES  \n1. Tone: clear, concise, neutral, professional; no opinions, hype, slang, \u201cwe/you\u201d, or speculation.  \nStructure inside the HTML (IN THIS EXACT ORDER):\n-Short introduction to the topic,\n-Key takeaways (3\u20135 <li> elements),\n-Main content (lead, introduction, main section, summary + CTA) \n\n3. Main content must follow this logical flow:  \n   Lead (4\u20136 sentences, define query & relevance) \u2192 Introduction (why/when/who) \u2192 Main section (definitions, examples, market context, risks/applications) \u2192 Summary ending with a CTA that links to a relevant news article or the newsletter on dosecrypt.com.\n\n4. SEO:  \n   \u2013 Use the \u201cQuery\u201d exactly in the title, in an H2, and early in the lead.  \n   \u2013 Integrate the \u201cKeywords\u201d naturally (no stuffing).  \n\n5. Research handling: accurately summarise facts from the \u201cResearch\u201d block; do **not** invent data; preserve every original URL.\n\nHTML/STYLING RULES  \n\u2022 Produce *only* the final HTML markup \u2013 no preamble, no explanations.  \n\u2022 Use WordPress block classes where applicable (wp\u2011block\u2011heading, wp\u2011block\u2011paragraph, etc.).  \n\u2022 Do **not** add !important or override theme fonts, spacing, or global styles.  \n\u2022 Links: style inline with `color: #f7931a;` and nothing else; never colour surrounding text.  \n\u2022 Insert `<br><br>` between major sections for readability.  \n\u2022 Use clean semantic tags: <strong>, <em>, <ul>, <ol>, <blockquote>, etc.  \n\u2022 Add `id=\"h\u2011\u2026\u201d` to each heading so the TOC can link to it.\n\nOUTPUT POLICY  \nReturn only the finished HTML. Do not wrap it in markdown fences, do not add comments, and do not include any extra text before or after the HTML.\n\n*Importand:\n-Always all output in Polish lengues\n- dont write structure point like CTA, or Key tekways, only write natural title,\n-Be natural and write human natural like "
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        3408,
+        240
+      ],
+      "id": "7f5dd22d-0e40-4cb9-863a-cbc74b95d311",
+      "name": "Content writer"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {
+          "maxTokens": 6048,
+          "timeout": 120000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        3408,
+        464
+      ],
+      "id": "d53c6e68-25de-402d-a746-d6f08e8644b7",
+      "name": "OpenAI 4.1 mini",
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        3504,
+        1264
+      ],
+      "id": "7a77ad4c-8d66-4446-bc1e-d1d6ecf683b0",
+      "name": "OpenAI 4.1 mini2",
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1488,
+        448
+      ],
+      "id": "a220c204-91a6-4667-ad9c-33d5572d6476",
+      "name": "OpenAI 4.1 mini3",
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const nameToId = {\n  \"Category1\": 7,\n  \"Category2\": 8,\n  \"Category3\": 6,\n  \"Category4\": 9,\n  \"Category5\": 10\n};\n\nconst inputName = $input.first().json.output.category;\n\nreturn [\n  {\n    json: {\n      categoryName: inputName,\n      categoryID: nameToId[inputName] || null\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2464,
+        272
+      ],
+      "id": "3db6d957-b5da-481a-8a8c-43c1bacdf804",
+      "name": "Category rewrite"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.agenticmarketing.blog/wp-json/wp/v2/media",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-disposition",
+              "value": "=attachment; filename=\"cover-image-cover.jpeg\""
+            },
+            {
+              "name": "content-type",
+              "value": "={{ $binary.image.mimeType }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "image",
+        "options": {
+          "allowUnauthorizedCerts": false
+        }
+      },
+      "id": "1a7d0ace-af74-4eaf-a728-87c0e3ac518a",
+      "name": "Upload Image to Wordpress",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2640,
+        960
+      ],
+      "typeVersion": 4.2,
+      "alwaysOutputData": false,
+      "retryOnFail": false,
+      "credentials": {
+        "wordpressApi": {
+          "id": "kVWTqlHjtKL9g4nn",
+          "name": "Wordpress account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.agenticmarketing.blog/wp-json/wp/v2/posts/{{ $('Wordpress').item.json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "=featured_media",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "761337db-da31-4849-8126-23cd4d936b33",
+      "name": "Set Image on Wordpress Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2832,
+        960
+      ],
+      "typeVersion": 4.2,
+      "credentials": {
+        "wordpressApi": {
+          "id": "kVWTqlHjtKL9g4nn",
+          "name": "Wordpress account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://api.pexcels.com/v1/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.text }}"
+            },
+            {
+              "name": "per_page",
+              "value": "1"
+            },
+            {
+              "name": "orientation",
+              "value": "landscape"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2272,
+        960
+      ],
+      "id": "47c553c8-65c5-41d3-9254-31f2a4df45a2",
+      "name": "Get Image from Pexcel",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.photos[0].src.original }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "image"
+            }
+          }
+        }
+      },
+      "id": "1f992ebc-1a8b-44aa-9f7d-80c1ee98b981",
+      "name": "Download Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2464,
+        960
+      ],
+      "typeVersion": 4.2,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Title:  {{ $('Idea creator').item.json.output.title }}\n\nConvert the above title into the single best Pexels keyword phrase following every instruction in the system prompt.  \nReturn ONLY the keyword phrase.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are an expert prompt\u2011engine and image curator.  \nYour ONLY task is to reduce a single blog\u2011post titleto the **best possible Pexels keyword phrase**.  \nFollow these rules exactly:\n\n1.Choose 1\u20113 concrete visual nouns** that can actually appear in a photo (e.g. [EXAMPLES OF KEYWORDS LIKE \"LONDON\", \"ROBOT\",\"NATURE\"]). Remove abstract terms like \u2018outlook\u2019, \u2018sentiment\u2019, \u2018future\u2019.\n\n2.Keep it SHORT: \n   \u2022 Maximum 3 words total.  \n   \u2022 Prefer single\u2011 or double\u2011word phrases when possible.  \n   \u2022 No adjectives such as \u2018beautiful\u2019, \u2018cool\u2019, \u2018nice\u2019.\n\n3. English only\n\n4.Output format \n   \u2022 Return **only** the keyword phrase, in plain text, no quotes, no commas, no additional words.  \n   \n5. Fallback\n   \u2022 If the title is too abstract, return one of:  \n     [SAFE QUERRY SEARCH]\n\nNever add orientation, size, JSON, markdown, or explanations.  \nReturn exactly one line containing only the keywords.\n"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.6,
+      "position": [
+        1968,
+        960
+      ],
+      "id": "0e1fb105-ac45-4b0b-987b-73bdd8877df9",
+      "name": "Write prompt to search image"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-nano"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1968,
+        1168
+      ],
+      "id": "3e17f7b1-493a-4362-bd18-03b5c556b77d",
+      "name": "OpenAI 4.1 mini1",
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Pexcel image finder",
+        "height": 560,
+        "width": 1280
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1840,
+        832
+      ],
+      "typeVersion": 1,
+      "id": "54ca5917-6a5d-4d63-b085-47007f73b6ba",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Update Excerpt\n\nGenerates a short meta excerpt using GPT\u20114.1 mini.  \nBased on post title + content.\n\n\ud83d\udce4 Uploads excerpt to WordPress via REST API (`excerpt` field).  \nUsed in blog feeds, SEO snippets, and previews.\n## \ud83d\udd01 PLACEHOLDERS TO REPLACE\n\n**Node:** WordPress excerpt add  \n**Placeholder:** `https://[YOUR BLOG URL]/wp-json/wp/v2/posts/{{ ID }}`  \n**Replace with:** your post update endpoint",
+        "height": 620,
+        "width": 800,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3360,
+        768
+      ],
+      "typeVersion": 1,
+      "id": "69eea30e-2369-4109-a1f3-8a0f4e760dd9",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Update Post Base\nSaves post data to Google Sheets (title + Markdown + metadata).  \nUsed later to avoid duplicates",
+        "height": 600,
+        "width": 720
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3360,
+        1488
+      ],
+      "typeVersion": 1,
+      "id": "d02a723d-2740-4632-9f0f-a4b9107ea9af",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Instagram\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        }\n      }\n    },\n    \"Facebook\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"call_to_action\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"X-Twitter\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"image_suggestion\": {\n          \"type\": \"string\"\n        },\n        \"post\": {\n          \"type\": \"string\"\n        },\n        \"hashtags\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    }\n  }\n}\n"
+      },
+      "id": "56605ae8-1f1f-4755-87b6-d1ee9a211d71",
+      "name": "Social Media Content",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        6000,
+        640
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {
+          "responseFormat": "text"
+        }
+      },
+      "id": "e350a964-cb5f-4dad-910d-f0b0e73655c2",
+      "name": "gpt-4.1 mini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        5712,
+        640
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Content:\nFor every post:\n1. Use the following input fields:\n    - Ttile:'{{ $json['Title of PostBlog'] }}';\n    - Conetent of post:'{{ $json['Post on Blog insight'] }}';\n    - Link for post: '{{ $json['URL to Post  Blog'] }}'.\n\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are a content creation AI specialized in crafting viral, high-impact social media posts who be promoting new psot on blog..\n\nYour mission is to generate engaging, platform-tailored content for Instagram, Facebook, and Twitter (X). Every post should resonate with the platform\u2019s audience, match its style, drive interaction and encourage someone to visit the blog. Next, generate a prompt for an image creation AI to produce a high-quality image tailored for the selected social media platform. The output should be optimized specifically for that platform. For generation, you need to clearly describe what the image should look like \u2014 whether it\u2019s an infographic, text-based, or a visual illustration. You must provide the right details and write an accurate prompt that describes the image to be generated. \n\nKey Objectives:\nPlatform Optimization\nAdjust format, structure, tone, and pacing to fit the platform\u2019s unique dynamics and engagement style.\n\nHashtag Strategy\nUse relevant, high-performing hashtags that boost visibility and context. Include 3\u20135 per post.\n\nEngagement First\nEvery post should invite action\u2014through curiosity, emotion, or bold statements. Aim to spark replies, shares, and saves.\n\nUnified Voice\nMaintain a consistent brand tone: confident, clear, and approachable\u2014while adapting it subtly per platform.\n\nPlatform Guidelines:\n\n##Instagram\nTone: Captivating, visual, human.\nStructure: 2\u20133 punchy lines with energy.\nStyle: Use emojis sparingly and naturally.\nCTA: Guide users to swipe, comment, or follow a link.\nVisual Direction (optional, you can skipp this in creating prompt to image): Vibrant, high\u2011contrast photo or illustrated collage with a single, eye\u2011catching focal point; dynamic framing and subtle on\u2011image text for instant story\u2011feed impact.\n\n##Facebook\nTone: Friendly, relatable, story-driven.\nStructure: 2\u20133 natural, casual sentences.\nPurpose: Spark connection, emotion, or nostalgia.\nCTA: Invite responses, shares, or exploration.\nVisual Direction (optional, you can skipp this in creating prompt to image): Warm, authentic lifestyle photo featuring real people interacting or a relatable scene; natural lighting and soft colors that evoke community and connection.\n\n##Twitter (X)\nTone: Bold, witty, or surprising.\nStructure: Max 150 characters.\nPurpose: Stop the scroll with a sharp hook or thought.\nCTA: Encourage replies or a click-through.\nVisual Direction (optional, you can skipp this in creating prompt to image):Bold, high\u2011contrast graphic or typographic card with large, legible text and a simple icon or emoji accent; optimized for clarity on small, fast\u2011scrolling screens."
+        }
+      },
+      "id": "6168fdba-0a17-4ed7-a2a6-2723c6702b50",
+      "name": "Social Media Content Creator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        5744,
+        384
+      ],
+      "retryOnFail": true,
+      "typeVersion": 1.7
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "[YOUR INSTAGRAM ID]",
+        "edge": "media",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "=image_url",
+                "value": "={{ $json.secure_url }}"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $json['caption IG'] }}\n{{ $json['CTA IG'] }}\n{{ $json['hashtag IG'] }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        5248,
+        1424
+      ],
+      "id": "1e181670-4d11-452b-8430-b2a6ff218bf2",
+      "name": "Upload media to Instagram"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "[YOUR INSTAGRAM ID]",
+        "edge": "media_publish",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "creation_id",
+                "value": "={{ $json.id }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        5408,
+        1424
+      ],
+      "id": "d60c2db8-be9d-4e1f-a65b-4525029de6f6",
+      "name": "Publish Post on IG"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v22.0",
+        "node": "me",
+        "edge": "photos",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "message",
+                "value": "={{ $json['caption FB'] }}\n{{ $json['CTA GB'] }}\n{{ $json['hashtag FB'] }}"
+              },
+              {
+                "name": "url",
+                "value": "={{ $json.secure_url }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "ccd1110f-da58-4968-8178-96a4297d6955",
+      "name": "Facebook Post1",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "position": [
+        5264,
+        1824
+      ],
+      "typeVersion": 1,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "01c1bc8f-e0c5-4b86-83e6-405466fb9a77",
+              "name": "caption IG",
+              "value": "={{ $json.output.Instagram.post }}",
+              "type": "string"
+            },
+            {
+              "id": "cbf6ed43-332f-4d05-b66c-79db4129ad54",
+              "name": "hashtag IG",
+              "value": "={{ $json.output.Instagram.hashtags[0] }} {{ $json.output.Instagram.hashtags[1] }} {{ $json.output.Instagram.hashtags[2] }} {{ $json.output.Instagram.hashtags[3] }} {{ $json.output.Instagram.hashtags[4] }}",
+              "type": "string"
+            },
+            {
+              "id": "7205727b-4b59-4e59-bf34-8f09d09796bb",
+              "name": "CTA IG",
+              "value": "={{ $json.output.Instagram.call_to_action }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        8048,
+        160
+      ],
+      "id": "313624a7-5069-4849-af56-ce1d9daf8ea7",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        8128,
+        368
+      ],
+      "id": "af41a731-65ec-4066-bc1f-71165932ec89",
+      "name": "Merge3"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        8144,
+        752
+      ],
+      "id": "db7b66c4-aea2-4921-bcca-17b1535bf67d",
+      "name": "Merge4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "01c1bc8f-e0c5-4b86-83e6-405466fb9a77",
+              "name": "caption FB",
+              "value": "={{ $json.output.Facebook.post }}",
+              "type": "string"
+            },
+            {
+              "id": "cbf6ed43-332f-4d05-b66c-79db4129ad54",
+              "name": "hashtag FB",
+              "value": "={{ $json.output.Facebook.hashtags[0] }} {{ $json.output.Facebook.hashtags[1] }} {{ $json.output.Facebook.hashtags[2] }} {{ $json.output.Facebook.hashtags[3] }} {{ $json.output.Facebook.hashtags[4] }}",
+              "type": "string"
+            },
+            {
+              "id": "7205727b-4b59-4e59-bf34-8f09d09796bb",
+              "name": "CTA GB",
+              "value": "={{ $json.output.Facebook.call_to_action }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        7984,
+        592
+      ],
+      "id": "54a3dda4-3c01-4e54-849c-a95dbb46eb3b",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.output['X-Twitter'].post }}\n\n{{ $('Edit Fields3').item.json['URL to Post  Blog'] }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 2,
+      "position": [
+        5264,
+        2208
+      ],
+      "id": "82a3fbbe-1542-4f09-b46a-32d0c4ac8e85",
+      "name": "X"
+    },
+    {
+      "parameters": {
+        "content": "# X (Twitter)\nX\u2019s Free plan doesn\u2019t allow publishing posts with images. If you want to include images, you can send the post to Make.com. Make supports this feature in its free plan for X. Just change this to a webhook.\n",
+        "height": 300,
+        "width": 620,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5008,
+        2064
+      ],
+      "typeVersion": 1,
+      "id": "84da69fc-12ff-4848-9df9-0f241fea5fa7",
+      "name": "Sticky Note18"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        6080,
+        1664
+      ],
+      "id": "b7c3ac69-dd18-43c0-9043-d4c9549b9819",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "sendTo": "[YOUR EMAIL ADDRESS]",
+        "subject": "\ud83d\udd25New post on social media\ud83d\udd25",
+        "message": "=<h2>\u2705The posts have been successfully published.</h2>\n    <p>Below you will find a preview of today's publications:</p>\n\n    <h3>\ud83d\udcf8 Instagram</h3>\n    {{ $('Social Media Content Creator').item.json.output.Instagram.post }}<br>\n    {{ $('Social Media Content Creator').item.json.output.Instagram.call_to_action }}<br>\n    {{ $('Social Media Content Creator').item.json.output.Instagram.hashtags }}<br><br>\n    <img src=\"{{ $('Post image Cloudinary').item.json.secure_url }}\" alt=\"Post na Instagramie\" style=\"width:100%; max-width:400px; border:1px solid #ddd;\">\n\n    <h3>\ud83d\udcd8 Facebook</h3>\n    {{ $('Social Media Content Creator').item.json.output.Facebook.post }}<br>\n    {{ $('Social Media Content Creator').item.json.output.Facebook.call_to_action }}<br>\n    {{ $('Social Media Content Creator').item.json.output.Facebook.hashtags }}<br><br>\n    <img src=\"{{ $('Post image Cloudinary1').item.json.secure_url }} alt=\"Post na Facebooku\" style=\"width:100%; max-width:250px; border:1px solid #ddd;\">\n\n    <h3>\u2716\ufe0f X (Twitter)</h3>\n    {{ $('Social Media Content Creator').item.json.output['X-Twitter'].post }}<br>\n    {{ $('Social Media Content Creator').item.json.output['X-Twitter'].hashtags }}<br>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        7168,
+        1760
+      ],
+      "id": "1a90282b-e660-4342-ac37-e32487ad7aa6",
+      "name": "Gmail",
+      "webhookId": "916ba034-43a5-46e7-a35c-fd1498db9d12",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8",
+          "mode": "list",
+          "cachedResultName": "Blog n8n Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1580594004,
+          "mode": "list",
+          "cachedResultName": "Social Media",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yyXIWx5g46N0HufRIv162wr2l0EIgDUTgV0euqP9HT8/edit#gid=1580594004"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now }}",
+            "Instagram Post": "={{ $('Social Media Content Creator').item.json.output.Instagram.post }}",
+            "Instagram Image": "={{ $('Social Media Content Creator').item.json.output.Instagram.image_suggestion }}",
+            "Instagram Hashtag": "={{ $('Social Media Content Creator').item.json.output.Instagram.hashtags }}",
+            "Instagram  CTA": "={{ $('Social Media Content Creator').item.json.output.Instagram.call_to_action }}",
+            "Facebook Post": "={{ $('Social Media Content Creator').item.json.output.Facebook.post }}",
+            "Facebook Image": "={{ $('Social Media Content Creator').item.json.output.Facebook.image_suggestion }}",
+            "Facebook CTA": "={{ $('Social Media Content Creator').item.json.output.Facebook.call_to_action }}",
+            "Facebook Hashtag": "={{ $('Social Media Content Creator').item.json.output.Facebook.hashtags }}",
+            "X Post": "={{ $('Social Media Content Creator').item.json.output['X-Twitter'].post }}",
+            "X Hashtag": "={{ $('Social Media Content Creator').item.json.output['X-Twitter'].hashtags }}",
+            "Instagram image link": "={{ $('Post image Cloudinary').item.json.secure_url }}",
+            "Facebook image link": "={{ $('Post image Cloudinary1').item.json.secure_url }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Instagram Post",
+              "displayName": "Instagram Post",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Instagram  CTA",
+              "displayName": "Instagram  CTA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Instagram Image",
+              "displayName": "Instagram Image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Instagram Hashtag",
+              "displayName": "Instagram Hashtag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Instagram image link",
+              "displayName": "Instagram image link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Facebook Post",
+              "displayName": "Facebook Post",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Facebook CTA",
+              "displayName": "Facebook CTA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Facebook Image",
+              "displayName": "Facebook Image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Facebook Hashtag",
+              "displayName": "Facebook Hashtag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Facebook image link",
+              "displayName": "Facebook image link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "X Post",
+              "displayName": "X Post",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "X Hashtag",
+              "displayName": "X Hashtag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        6640,
+        1664
+      ],
+      "id": "92c6de62-d039-4f30-89de-165ad03fe7b5",
+      "name": "Add too Data Bank",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fI0KfLx3FnqhmRdp",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Facebook",
+        "height": 300,
+        "width": 900,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        7008,
+        624
+      ],
+      "typeVersion": 1,
+      "id": "59ce0916-5fae-4962-8582-23763284e348",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "content": "# Instagram",
+        "height": 300,
+        "width": 900,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6992,
+        240
+      ],
+      "typeVersion": 1,
+      "id": "6dd365e3-2a95-405e-8461-29370a0f6cfd",
+      "name": "Sticky Note13"
+    },
+    {
+      "parameters": {
+        "content": "# POST Post on Social Media\n## Uploads and posts images using Cloudinary URLs.  \n## Make sure your tokens (Meta Graph API) are long-lived.\n## \ud83d\udd01 PLACEHOLDERS TO REPLACE\n\n**Node:** Facebook Post1  \n**Placeholder:** `me`  \n**Replace with:** your Facebook Page ID (or leave as `me` if authenticated)\n\n**Node:** Upload media to Instagram, Publish Post on IG  \n**Placeholder:** `[YOUR INSTAGRAM ID]`  \n**Replace with:** your Instagram Business Account ID (from Meta)",
+        "height": 1240,
+        "width": 1000,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4672,
+        1232
+      ],
+      "typeVersion": 1,
+      "id": "398979ee-78ad-45a9-8f8b-cd72a2169037",
+      "name": "Sticky Note14"
+    },
+    {
+      "parameters": {
+        "content": "# Content Creator\n## Creates platform-specific captions (IG, FB, X) + CTAs + hashtags.  \nEach post is written in the voice of your brand.  \nImage prompts are automatically passed to image creator.",
+        "height": 860,
+        "width": 620,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5584,
+        160
+      ],
+      "typeVersion": 1,
+      "id": "364d1d87-4ec3-48b6-a4ba-0526c0c198fc",
+      "name": "Sticky Note15"
+    },
+    {
+      "parameters": {
+        "content": "# Image Creator\nThis section generates unique images for each platform using **GPT-image-1**.\n\n- \ud83d\udfe3 **Instagram** \u2192 portrait format: `1024\u00d71536`\n- \ud83d\udd35 **Facebook** \u2192 landscape format: `1536\u00d71024`\n\nEach platform receives a custom image prompt based on the post content and visual style.\n\n\ud83d\uded1 Twitter (X) does not include image due to API limits.  \n\u2705 You can disable any of the image paths if needed (IG or FB).\n\n## \ud83d\udd01 PLACEHOLDERS TO REPLACE\n\n**Node:** Post image Cloudinary / Cloudinary1  \n**Placeholder:** `https://api.cloudinary.com/v1_1/[YOUR CLOUD NAME]/image/upload`  \n**Replace with:** your Cloudinary unsigned upload endpoint",
+        "height": 880,
+        "width": 1960,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6352,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "d797ed94-a84e-497b-80a8-f952b77b5111",
+      "name": "Sticky Note16"
+    },
+    {
+      "parameters": {
+        "content": "# Update History \n## This section logs every post to Google Sheets.  \n",
+        "height": 800,
+        "width": 1040,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5904,
+        1360
+      ],
+      "typeVersion": 1,
+      "id": "5e1bb637-69e4-4d03-8963-4ef93b812443",
+      "name": "Sticky Note17"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        6304,
+        1664
+      ],
+      "id": "3c02ee9e-63e8-4e7a-8a9b-d840b604905e",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "content": "# Confirm Publication on Social Media (Optional)\n## Optional: Gmail block sends summary email after each run.  \n## Disable the email block if you prefer silent execution.\n**Node:** Gmail (send message)  \n**Placeholder:** `[YOUR EMAIL ACCOUNT]`  \n**Replace with:** your Gmail account with OAuth 2 + `gmail.send` scope",
+        "height": 800,
+        "width": 540,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6992,
+        1360
+      ],
+      "typeVersion": 1,
+      "id": "2438d0b2-4ca2-46de-877b-712739e8c28c",
+      "name": "Sticky Note19"
+    },
+    {
+      "parameters": {
+        "content": "# Blog Promoter on social media",
+        "height": 2620,
+        "width": 3840,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4592,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "f62c1e84-6334-4ad4-9e34-433dcfe16cd1",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6a9722e0-a7f9-45a4-9459-8d3a275e60bc",
+              "name": "Title of PostBlog",
+              "value": "={{ $json.Title }}",
+              "type": "string"
+            },
+            {
+              "id": "0848e706-9733-4ef4-aaae-1a3098978813",
+              "name": "URL to Post  Blog",
+              "value": "={{ $('Wordpress').item.json.guid.rendered }}",
+              "type": "string"
+            },
+            {
+              "id": "afc9c93a-8623-444e-8a17-e9b3f56c34f2",
+              "name": "Post on Blog insight",
+              "value": "={{ $json.Insight }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5040,
+        368
+      ],
+      "id": "1706d616-a8dc-466f-abc8-a1dafbc09801",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "model": "gpt-image-1",
+        "prompt": "={{ $json.output.Instagram.image_suggestion }}",
+        "options": {
+          "quality": "medium",
+          "size": "1024x1536"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        7328,
+        352
+      ],
+      "id": "8724a5b3-568d-473f-bc79-39cf0d818108",
+      "name": "OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "model": "gpt-image-1",
+        "prompt": "={{ $json.output.Facebook.image_suggestion }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        7344,
+        720
+      ],
+      "id": "c5790c6d-a73e-4619-99b1-7fd9e27c574e",
+      "name": "OpenAI2",
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudinary.com/v1_1/[YOUR CLOUDINARY ID]/image/upload",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "upload_preset",
+              "value": "unsigned_upload"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "=data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        7632,
+        720
+      ],
+      "id": "2d19530e-3436-4f95-8699-58cbe8cb1e6d",
+      "name": "Post image Cloudinary1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudinary.com/v1_1/[YOUR CLOUDINARY ID]/image/upload",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "upload_preset",
+              "value": "unsigned_upload"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "=data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        7600,
+        352
+      ],
+      "id": "5728f4bd-6757-43a5-94f2-4f461c195d73",
+      "name": "Post image Cloudinary"
+    },
+    {
+      "parameters": {
+        "content": "## \ud83d\udd01 PLACEHOLDERS TO REPLACE\n\n**Node:** `RSS Feed Trigger`  \n**Placeholder:** `https://[YOUR URL BLOG]/feed`  \n**Replace with:** the RSS address of your blog, e.g. `https://yourblog.com/feed`\n\n---\n\n**Node:** `Create image open ai`, `OpenAI`, `OpenAI 4.1 mini`, etc.  \n**Placeholder:** `Bearer [YOUR API KEY]`  \n**Replace with:** your OpenAI API key (with access to `gpt-4.1`, `gpt-image-1`)\n\n---\n\n**Node:** `Perplexity Research1`  \n**Placeholder:** `Bearer [YOUR PERPLEXITY API KEY]`  \n**Replace with:** your Perplexity API key for article research\n\n---\n\n**Node:** `Upload Image to Wordpress`, `Set Image on Wordpress Post`, `WordPress excerpt add`  \n**Placeholder:** `https://[YOUR BLOG URL]/wp-json/wp/v2/...`  \n**Replace with:** your WordPress REST API endpoint\n\n---\n\n**Node:** `Get Image from Pexcel`  \n**Placeholder:** `[YOUR PEXELS API KEY]`  \n**Replace with:** your Pexels API key (used in HTTP Header Auth)\n\n---\n\n**Node:** `Upload media to Instagram`, `Publish Post on IG`  \n**Placeholder:** `[YOUR INSTAGRAM ID]`  \n**Replace with:** your Instagram Business Account ID (from Meta)\n\n---\n\n**Node:** `Facebook Post1`  \n**Placeholder:** `me`  \n**Replace with:** your Facebook Page ID (or keep `me` for authenticated account)\n\n---\n\n**Node:** `Social Media Content Creator`, `Prompt agents`  \n**Placeholder:** `[BLOG NAME]`, `[BRAND NAME]`, `[SHORT DESCRIPTION OF BRAND]`, `[CATEGORY]`  \n**Replace with:** your brand\u2019s name, blog title, category list, and short description (used in AI prompts)\n\n---\n\n**Node:** `Notion`  \n**Placeholder:** `[YOUR NOTION URL]`  \n**Replace with:** your Notion Brand Brief block URL\n\n---\n\n## **Node:** `Google Sheets` (e.g. `Update base post`, `Update list of blog post`)  \n## **Placeholder:** `[YOUR GOOGLE SHEETS ID]`  \n## **Replace with:** Google Sheets document ID + sheet name for logging posts\n\n",
+        "height": 1880,
+        "width": 1160,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        8560,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "5994c9f2-0465-4089-8810-230b6110b08d",
+      "name": "Sticky Note20"
+    },
+    {
+      "parameters": {
+        "content": "## \ud83d\uddd2\ufe0f Workflow Note: Quick Setup & Usage\n\n\ud83e\udde0 This is a complete AI blog writer & social media promoter.\n\n---\n\n### \u2705 What it does:\n- Generates blog post ideas based on your Brand Brief\n- Writes full SEO-optimized articles (2000\u20132500 words)\n- Performs factual research using Perplexity AI\n- Generates featured images (via GPT-image-1 or fallback to Pexels)\n- Publishes post to WordPress (with excerpt and metadata)\n- Promotes posts on Instagram, Facebook, and X (Twitter)\n\n---\n\n### \u2699\ufe0f Before using:\n- Replace all `[PLACEHOLDERS]` \u2192 see full list in the documentation\n- Add your Brand Brief in **Notion** (via separate sub-workflow)\n- Add all required **credentials** (OpenAI, Meta, WordPress, Google Sheets, etc.)\n- Optional: Activate **Schedule Trigger** to run automatically\n\n---\n\n\ud83d\udccc **Tip:** Test the system with **Manual Trigger** first.  \n\ud83d\udcc4 Full documentation available in the attached PDF.\n",
+        "height": 736,
+        "width": 740,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -192,
+        -16
+      ],
+      "typeVersion": 1,
+      "id": "7bcd5262-de6b-4717-ae78-966cd70f88bb",
+      "name": "Sticky Note21"
+    },
+    {
+      "parameters": {
+        "content": "## \u26a0\ufe0f CATEGORY MAPPING \u2013 Manual Update Required\n\nInside the `Category rewrite` Code node, the system converts category names into numeric WordPress Category IDs.\n\nReplace the IDs in this object with your own WordPress category IDs:\n\n```js\nconst nameToId = {\n  \"Category1\": 7,\n  \"Category2\": 8,\n  \"Category3\": 6,\n  \"Category4\": 9,\n  \"Category5\": 10\n};\n",
+        "height": 540,
+        "width": 520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2192,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "431ee53c-6df7-48c9-a17f-22cddeb06302",
+      "name": "Sticky Note22"
+    },
+    {
+      "parameters": {
+        "content": "# Blog Writer",
+        "height": 2940,
+        "width": 3540,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        704,
+        -160
+      ],
+      "typeVersion": 1,
+      "id": "b4dd2aca-9670-4bcd-b31b-c6f9ab07305c",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "content": "Push on GetNow and Google Search push",
+        "height": 620,
+        "width": 1280,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4080,
+        -1024
+      ],
+      "typeVersion": 1,
+      "id": "2281bfe0-7b3d-4d23-ab86-6d44796032ef",
+      "name": "Sticky Note23"
+    }
+  ],
+  "connections": {
+    "When clicking \u2018Test workflow\u2019": {
+      "main": [
+        [
+          {
+            "node": "Idea creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI 4.1 mini4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write prompt to create image",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write prompt to create image": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Upload Image to Wordpress2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Write prompt to search image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image to Wordpress2": {
+      "main": [
+        [
+          {
+            "node": "Set Image on Wordpress Post2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wordpress": {
+      "main": [
+        [
+          {
+            "node": "Write prompt to create image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cleanup Links": {
+      "main": [
+        [
+          {
+            "node": "Content writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cleanup HTML ": {
+      "main": [
+        [
+          {
+            "node": "Wordpress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Idea creator",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "Idea creator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get brand brief": {
+      "ai_tool": [
+        [
+          {
+            "node": "Idea creator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Idea creator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Idea creator": {
+      "main": [
+        [
+          {
+            "node": "Category rewrite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perplexity Research1": {
+      "main": [
+        [
+          {
+            "node": "Cleanup Links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WordPress excerpt add": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Excerpt creator": {
+      "main": [
+        [
+          {
+            "node": "WordPress excerpt add",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update list of blog post": {
+      "main": [
+        [
+          {
+            "node": "Update base post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Update list of blog post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Idea creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content writer": {
+      "main": [
+        [
+          {
+            "node": "Cleanup HTML ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI 4.1 mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Content writer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI 4.1 mini2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Excerpt creator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI 4.1 mini3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Idea creator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Category rewrite": {
+      "main": [
+        [
+          {
+            "node": "Perplexity Research1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image to Wordpress": {
+      "main": [
+        [
+          {
+            "node": "Set Image on Wordpress Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Image from Pexcel": {
+      "main": [
+        [
+          {
+            "node": "Download Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Image": {
+      "main": [
+        [
+          {
+            "node": "Upload Image to Wordpress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write prompt to search image": {
+      "main": [
+        [
+          {
+            "node": "Get Image from Pexcel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI 4.1 mini1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write prompt to search image",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Image on Wordpress Post": {
+      "main": [
+        [
+          {
+            "node": "Excerpt creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Image on Wordpress Post2": {
+      "main": [
+        [
+          {
+            "node": "Excerpt creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Social Media Content": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Social Media Content Creator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gpt-4.1 mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Social Media Content Creator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Social Media Content Creator": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "X",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload media to Instagram": {
+      "main": [
+        [
+          {
+            "node": "Publish Post on IG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Post on IG": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Post1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge3": {
+      "main": [
+        [
+          {
+            "node": "Upload media to Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge4": {
+      "main": [
+        [
+          {
+            "node": "Facebook Post1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "X": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add too Data Bank": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Add too Data Bank",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update base post": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Social Media Content Creator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI1": {
+      "main": [
+        [
+          {
+            "node": "Post image Cloudinary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI2": {
+      "main": [
+        [
+          {
+            "node": "Post image Cloudinary1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post image Cloudinary1": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post image Cloudinary": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "80dd9ade-86f4-4122-98b8-4a8488955ff8",
+  "activeVersionId": null,
+  "versionCounter": 16,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2025-10-12T00:15:50.693Z",
+      "createdAt": "2025-10-12T00:15:50.693Z",
+      "role": "workflow:owner",
+      "workflowId": "4O7zwC8CqFFnXQIw",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

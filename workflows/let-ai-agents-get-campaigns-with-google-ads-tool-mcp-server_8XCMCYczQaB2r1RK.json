@@ -1,0 +1,148 @@
+{
+  "updatedAt": "2026-01-25T02:13:00.734Z",
+  "createdAt": "2026-01-25T02:13:00.734Z",
+  "id": "8XCMCYczQaB2r1RK",
+  "name": "Let AI agents get campaigns with \ud83d\udee0\ufe0f Google Ads tool MCP server",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## \ud83d\udee0\ufe0f Google Ads Tool MCP Server\n\n### \ud83d\udccb Available Operations (2 total)\n\n**Campaign**: get all, get\n\n### \u2699\ufe0f Setup Instructions\n\n1. **Import Workflow**: Load this workflow into your n8n instance\n\n1. **\ud83d\udd11 Add Credentials**: Configure Google Ads Tool authentication in one tool node then open and close all others.\n2. **\ud83d\ude80 Activate**: Enable this workflow to start your MCP server\n3. **\ud83d\udd17 Get URL**: Copy webhook URL from MCP trigger (right side)\n4. **\ud83e\udd16 Connect**: Use MCP URL in your AI agent configurations\n\n### \u2728 Ready-to-Use Features\n\n\u2022 Zero configuration - all 2 operations pre-built\n\u2022 AI agents automatically populate parameters via `$fromAI()` expressions\n\u2022 Every resource and operation combination available\n\u2022 Native n8n error handling and response formatting\n\u2022 Modify parameter defaults in any tool node as needed\n\n### \ud83d\udcac Need Help?\nCheck the [n8n documentation](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/) or ping me on [discord](https://discord.me/cfomodz) for MCP integration guidance or customizations.",
+        "height": 760,
+        "width": 420
+      },
+      "id": "c3630d25-5ef6-428f-a7b1-ae5509da8386",
+      "name": "Workflow Overview 0",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "path": "google-ads-tool-mcp"
+      },
+      "id": "666967ee-c5fe-4187-9be5-d07bddfe69b5",
+      "name": "Google Ads Tool MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        1168,
+        272
+      ],
+      "webhookId": "b36a71b8-41e4-4fcc-a1f0-30a95be8f641",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "campaigsNotice": "={{ $fromAI('Campaigs_Notice', ``, 'string') }}",
+        "managerCustomerId": "={{ $fromAI('Manager_Customer_Id', ``, 'string') }}",
+        "clientCustomerId": "={{ $fromAI('Client_Customer_Id', ``, 'string') }}",
+        "additionalOptions": {},
+        "requestOptions": {}
+      },
+      "id": "8ec237bc-6a57-42d9-942c-8c0b104e367c",
+      "name": "Get many campaigns",
+      "type": "n8n-nodes-base.googleAdsTool",
+      "position": [
+        1040,
+        560
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "campaigsNotice": "={{ $fromAI('Campaigs_Notice', ``, 'string') }}",
+        "managerCustomerId": "={{ $fromAI('Manager_Customer_Id', ``, 'string') }}",
+        "clientCustomerId": "={{ $fromAI('Client_Customer_Id', ``, 'string') }}",
+        "campaignId": "={{ $fromAI('Campaign_Id', ``, 'string') }}",
+        "requestOptions": {}
+      },
+      "id": "c082536b-9762-4ad7-86b9-28d8adcdde32",
+      "name": "Get a campaign",
+      "type": "n8n-nodes-base.googleAdsTool",
+      "position": [
+        1248,
+        560
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Campaign",
+        "height": 180,
+        "width": 620,
+        "color": 4
+      },
+      "id": "3102d683-89b8-40fd-9713-5a0e84679c50",
+      "name": "Sticky Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        832,
+        544
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "Get a campaign": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Ads Tool MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many campaigns": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Ads Tool MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateId": "5262"
+  },
+  "pinData": {},
+  "versionId": "a2cb81a4-e1f7-4be5-9668-7c85a45c30d1",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-01-25T02:13:00.734Z",
+      "createdAt": "2026-01-25T02:13:00.734Z",
+      "role": "workflow:owner",
+      "workflowId": "8XCMCYczQaB2r1RK",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

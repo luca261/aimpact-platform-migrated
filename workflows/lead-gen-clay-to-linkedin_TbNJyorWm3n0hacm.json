@@ -1,0 +1,435 @@
+{
+  "updatedAt": "2025-10-12T00:43:27.444Z",
+  "createdAt": "2025-10-12T00:40:13.412Z",
+  "id": "TbNJyorWm3n0hacm",
+  "name": "Lead gen - Clay to LinkedIn",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "id": "092ee46b-c9ca-46a5-accd-029e6a41fc38",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1760,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.linkedin.com/v2/people-search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "keywords",
+              "value": "={{ $json.searchKeywords || 'marketing manager' }}"
+            },
+            {
+              "name": "facet",
+              "value": "geoUrn:(urn:li:fs_geo:103644278)"
+            },
+            {
+              "name": "count",
+              "value": "10"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "LinkedIn-Version",
+              "value": "202310"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "00189432-5e82-405f-8d7e-27dee0f7dade",
+      "name": "LinkedIn Lead Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -1536,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Process LinkedIn response and prepare for Clay\nconst linkedinData = $input.all();\nconst processedLeads = [];\n\nfor (const item of linkedinData) {\n  if (item.json && item.json.elements) {\n    for (const person of item.json.elements) {\n      processedLeads.push({\n        firstName: person.firstName?.localized?.en_US || '',\n        lastName: person.lastName?.localized?.en_US || '',\n        headline: person.headline?.localized?.en_US || '',\n        profileUrl: `https://linkedin.com/in/${person.vanityName}`,\n        industryName: person.industryName || '',\n        location: person.location?.name || '',\n        connectionCount: person.numConnections || 0,\n        linkedinId: person.id\n      });\n    }\n  }\n}\n\nreturn processedLeads.map(lead => ({ json: lead }));"
+      },
+      "id": "3ae48d02-f835-4171-bb30-257b2044babf",
+      "name": "Process LinkedIn Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1328,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.clay.com/api/v1/tables/{{ $vars.CLAY_TABLE_ID }}/rows",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "e842582a-f416-4952-b8cb-3c1ab8c0ed84",
+      "name": "Add to Clay Table",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -1104,
+        64
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.clay.com/api/v1/tables/{{ $vars.CLAY_TABLE_ID }}/enrich",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "b4d8f019-dbf4-4701-971d-3a59ad3b9b17",
+      "name": "Clay Email Enrichment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -880,
+        64
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "7ee4cb8d-82c5-48bd-85a5-253693a5c754",
+      "name": "Wait for Enrichment",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -656,
+        64
+      ],
+      "webhookId": "9ad9b3c0-6e18-482e-9f79-7bd3e4073e71"
+    },
+    {
+      "parameters": {
+        "url": "https://api.clay.com/api/v1/tables/{{ $vars.CLAY_TABLE_ID }}/rows/{{ $json.row_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "703795c9-569f-49c2-bc6a-a3ae735ecb17",
+      "name": "Get Enriched Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -448,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "condition1",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "36f66635-5843-462f-92c0-c9e846fcddfb",
+      "name": "Check Email Found",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.instantly.ai/api/v1/lead/add",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "c380f37b-7a50-4449-874f-f4d1b1641d38",
+      "name": "Add to Instantly Campaign",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"status\": \"success\",\n  \"lead_added\": true,\n  \"email\": \"{{ $json.email }}\",\n  \"name\": \"{{ $json['First Name'] }} {{ $json['Last Name'] }}\",\n  \"campaign\": \"{{ $vars.INSTANTLY_CAMPAIGN_ID }}\",\n  \"timestamp\": \"{{ new Date().toISOString() }}\"\n}",
+        "options": {}
+      },
+      "id": "11ae72a9-dda0-4434-8e57-c1b54d1d9646",
+      "name": "Success Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"status\": \"skipped\",\n  \"reason\": \"No email found\",\n  \"name\": \"{{ $json['First Name'] }} {{ $json['Last Name'] }}\",\n  \"linkedin_url\": \"{{ $json['LinkedIn URL'] }}\",\n  \"timestamp\": \"{{ new Date().toISOString() }}\"\n}",
+        "options": {}
+      },
+      "id": "fd430fcf-9067-44ee-96b6-fd9a490c1780",
+      "name": "No Email Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        0,
+        128
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn Lead Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn Lead Search": {
+      "main": [
+        [
+          {
+            "node": "Process LinkedIn Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process LinkedIn Data": {
+      "main": [
+        [
+          {
+            "node": "Add to Clay Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to Clay Table": {
+      "main": [
+        [
+          {
+            "node": "Clay Email Enrichment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clay Email Enrichment": {
+      "main": [
+        [
+          {
+            "node": "Wait for Enrichment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Enrichment": {
+      "main": [
+        [
+          {
+            "node": "Get Enriched Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Enriched Data": {
+      "main": [
+        [
+          {
+            "node": "Check Email Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Email Found": {
+      "main": [
+        [
+          {
+            "node": "Add to Instantly Campaign",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Email Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to Instantly Campaign": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "b283b5f8-a4e0-42e4-b85c-310ed778ce1e",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2025-10-12T00:40:13.412Z",
+      "createdAt": "2025-10-12T00:40:13.412Z",
+      "role": "workflow:owner",
+      "workflowId": "TbNJyorWm3n0hacm",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [
+    {
+      "updatedAt": "2025-09-24T13:58:03.099Z",
+      "createdAt": "2025-09-24T13:58:03.099Z",
+      "id": "mt9BFyEr93rAGCj5",
+      "name": "Lead Generation"
+    },
+    {
+      "updatedAt": "2025-10-12T00:39:36.977Z",
+      "createdAt": "2025-10-12T00:39:36.977Z",
+      "id": "OBTNCn6QxHV3Pnuh",
+      "name": "Outreach Automation"
+    }
+  ],
+  "activeVersion": null
+}

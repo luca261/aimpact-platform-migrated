@@ -1,0 +1,1174 @@
+{
+  "updatedAt": "2026-02-13T14:09:03.099Z",
+  "createdAt": "2025-08-22T10:55:33.037Z",
+  "id": "IthZ904ttAC6UfoX",
+  "name": "Project Brief Form Submission Trigger",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// N8N Code Module - Tally Form Data Processor\n// This code extracts useful data from Tally webhook payload\n\nconst inputData = $input.all();\n\nfunction processTallyData(item) {\n  const formData = item.json.body?.data;\n  \n  if (!formData || !formData.fields) {\n    return {\n      error: \"No form data found in webhook payload\"\n    };\n  }\n\n  const processedData = {\n    formName: formData.formName,\n    submissionDate: formData.createdAt,\n    responseId: formData.responseId,\n    \n    fields: {}\n  };\n\n  formData.fields.forEach(field => {\n    const fieldLabel = field.label;\n    let fieldValue = field.value;\n\n    if (Array.isArray(fieldValue)) {\n      // For dropdown/multi-select fields, extract the text values\n      if (field.options && fieldValue.length > 0) {\n        fieldValue = fieldValue.map(selectedId => {\n          const option = field.options.find(opt => opt.id === selectedId);\n          return option ? option.text : selectedId;\n        });\n        \n        // If single selection, convert array to string\n        if (fieldValue.length === 1) {\n          fieldValue = fieldValue[0];\n        }\n      }\n    }\n\n    // Handle null/empty values\n    if (fieldValue === null || fieldValue === undefined) {\n      fieldValue = \"\";\n    }\n\n    // Add to processed fields\n    processedData.fields[fieldLabel] = fieldValue;\n  });\n\n  return processedData;\n}\n\nconst processedResults = inputData.map(item => {\n  return {\n    json: processTallyData(item)\n  };\n});\n\n\nreturn processedResults;\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "be39765a-ce28-4ca2-92d6-fb1255a8bb1d",
+      "name": "Process Response Data"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "755da60d-631b-4dd0-b930-3d16976550f8",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "cd1192fd-3d99-4c0f-991f-8f2338ae6dc4",
+      "name": "Brief Form Response Trigger",
+      "webhookId": "755da60d-631b-4dd0-b930-3d16976550f8"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/aimpact-master-ai-agent",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "Brief_Form_Response_Data",
+              "value": "={{ $json }}"
+            },
+            {
+              "name": "Your_Purpose",
+              "value": "=Create ClickUp Tasks, based on the Client's Project Brief Form. "
+            },
+            {
+              "name": "Source_Trigger",
+              "value": "=Project's Brief Submission Form is submitted by Client."
+            },
+            {
+              "name": "Your_Action_Items",
+              "value": "=1. Process Brief Form's requirements.\n\n2. Create New ClickUp Folder, with Client's Name, on the Space \"AIMPACT Clients\".\n3. Create New ClickUp Lists, under the newly created Folder, for each 'Main service category' field (under Brief Form's requirement). \n\n4. Fetch Valid Tags and valid Assignees from the Database. \n\n5. Start creating ClickUp Tasks based on the 'specific Services' field (under Brief Form's requirement), under the proper List (main Service Category)\n  a. Write proper Task Descriptions, Priorities, Start/Due Dates, and Time Estimates.\n  b. Add proper Task Tags to the Tasks (Valid Tags need to be fetched first from Database). \n  c. Add proper Persons as Assignees to the Tasks (Valid Assignees need to be fetched first from Database).\n\n6. Create New ClickUp Doc, with Client's Name (insert \"Doc\" after the Name), under the Client's Folder. Also, create a Page named \"Meetings\" under that Doc.\n\n\n7. Create new Google Drive Folder with the Client's Name. And, under that folder, upload all the Assets Files (whose links are given). \n\n8. Send Personalized Email to the Client, about the Project Setup confirmation and Brief's Form Analysis.\n   - Welcome Message\n   - Project Overview\n\n\nNote: \n- Use Task's Creation inspiration from Google Sheets File. \n- Create sub-tasks or nested tasks, accordingly. (Need to use Parent Task ID for that)\n- No need to must add the Tag or Assignee to all Tasks.\n\n"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 7200000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        512,
+        0
+      ],
+      "id": "f5d62078-06d2-4018-b35e-89e6a8bf698d",
+      "name": "Send Webhook to our AIMPACT Agent"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A",
+          "mode": "list",
+          "cachedResultName": "AIMPACT Agent Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "={{ $json.status }}",
+            "Message": "={{ $json.message }}",
+            "Processed_by": "={{ $json.processed_by }}",
+            "Timestamp": "={{ $json.timestamp }}",
+            "Event Type": "={{ $json.event_type }}",
+            "Actions Taken": "={{ $json.actions_taken }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Processed_by",
+              "displayName": "Processed_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Event Type",
+              "displayName": "Event Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Actions Taken",
+              "displayName": "Actions Taken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        848,
+        16
+      ],
+      "id": "729413a0-73dc-434d-ab34-d8b206872255",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fI0KfLx3FnqhmRdp",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/aimpact-master-ai-agent",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "Brief_Form_Response_Data",
+              "value": "={{ $json }}"
+            },
+            {
+              "name": "Your_Purpose",
+              "value": "=Send Email to the Client, based on the Client's Project Brief Form. "
+            },
+            {
+              "name": "Source_Trigger",
+              "value": "=Project's Brief Submission Form is submitted by Client."
+            },
+            {
+              "name": "Your_Action_Items",
+              "value": "=1. Process Brief Form's requirements.\n\n2. Send Personalized Email to the Client, about the Project Setup confirmation and Brief's Form Analysis.\n   - Welcome Message\n   - Project Overview\n\n\n"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        864,
+        272
+      ],
+      "id": "e6179a0b-3b50-4e71-9f43-50f0cbbe251c",
+      "name": "Send Webhook to our AIMPACT Agent2"
+    }
+  ],
+  "connections": {
+    "Brief Form Response Trigger": {
+      "main": [
+        [
+          {
+            "node": "Process Response Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Response Data": {
+      "main": [
+        [
+          {
+            "node": "Send Webhook to our AIMPACT Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Webhook to our AIMPACT Agent": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {
+    "Brief Form Response Trigger": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-aimpact.up.railway.app",
+            "user-agent": "Tally Webhooks",
+            "content-length": "10462",
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "baggage": "sentry-environment=production,sentry-release=04eeac058de25052355f17b1a29d1fa2c2f7a952,sentry-public_key=6af4b6673f1648edaa8fef3f2ca43405,sentry-trace_id=995102310b45e0486f60c5fade57f974,sentry-org_id=407628,sentry-sampled=false,sentry-sample_rand=0.3139736509619402,sentry-sample_rate=0.001",
+            "content-type": "application/json",
+            "sentry-trace": "995102310b45e0486f60c5fade57f974-c65fff53eb1a4ebb-0",
+            "x-forwarded-for": "34.96.41.50",
+            "x-forwarded-host": "n8n-aimpact.up.railway.app",
+            "x-forwarded-proto": "https",
+            "x-railway-edge": "railway/europe-west4-drams3a",
+            "x-railway-request-id": "jWIrgzSVRXSGxkBljUJq2g",
+            "x-real-ip": "34.96.41.50",
+            "x-request-start": "1757607513426"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "eventId": "a90de12b-f5f8-48ff-8e8c-b99c1de2d156",
+            "eventType": "FORM_RESPONSE",
+            "createdAt": "2025-09-11T16:18:33.379Z",
+            "data": {
+              "responseId": "zx26ER1",
+              "submissionId": "zx26ER1",
+              "respondentId": "R7kXo4",
+              "formId": "wvZekd",
+              "formName": "AIMPACT Brief Submission",
+              "createdAt": "2025-09-11T16:18:33.000Z",
+              "fields": [
+                {
+                  "key": "question_KV1RK7",
+                  "label": "Client Company Name",
+                  "type": "INPUT_TEXT",
+                  "value": "a"
+                },
+                {
+                  "key": "question_LPpo21",
+                  "label": "Client Contact Name",
+                  "type": "INPUT_TEXT",
+                  "value": "a"
+                },
+                {
+                  "key": "question_pDOZ2b",
+                  "label": "Email Address",
+                  "type": "INPUT_EMAIL",
+                  "value": "a@gmail.com"
+                },
+                {
+                  "key": "question_19VBaW",
+                  "label": "Phone Number",
+                  "type": "INPUT_PHONE_NUMBER",
+                  "value": "+923331112222"
+                },
+                {
+                  "key": "question_MERGxX",
+                  "label": "Company Website",
+                  "type": "INPUT_LINK",
+                  "value": "a.com"
+                },
+                {
+                  "key": "question_JOzB4d",
+                  "label": "Client Industry-Sector",
+                  "type": "DROPDOWN",
+                  "value": null,
+                  "options": [
+                    {
+                      "id": "2a66b6b5-6780-412d-8f6d-6ce7ab40e5c1",
+                      "text": "FinTech"
+                    },
+                    {
+                      "id": "cd6d263e-17e0-473f-8d8d-4b5dd36a1485",
+                      "text": "Healthcare Innovation"
+                    },
+                    {
+                      "id": "0c6df19b-5eba-4752-82bd-263927527586",
+                      "text": "GreenTech & CleanTech"
+                    },
+                    {
+                      "id": "422589c3-4fdf-4f90-ada2-5d669a20934d",
+                      "text": "Sustainable Fashion"
+                    },
+                    {
+                      "id": "870e1ace-8e45-4287-bbb8-428a675035d5",
+                      "text": "Education Technology"
+                    },
+                    {
+                      "id": "aa860400-06cf-492d-93e9-6acab10ff2ce",
+                      "text": "Social Enterprise"
+                    },
+                    {
+                      "id": "8f00e07b-c52b-45ee-850f-f3bdfa65938a",
+                      "text": "Other",
+                      "isOtherOption": true,
+                      "optionId": "8f00e07b-c52b-45ee-850f-f3bdfa65938a"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_0eOAKZ",
+                  "label": "Company Stage",
+                  "type": "MULTIPLE_CHOICE",
+                  "value": null,
+                  "options": [
+                    {
+                      "id": "11a9942f-0142-4543-83f4-8bd45dc35071",
+                      "text": "Pre-launch/Idea stage"
+                    },
+                    {
+                      "id": "2be8105b-f75c-4ea0-b2f2-5df0c93414b1",
+                      "text": "Startup (0-2 years)"
+                    },
+                    {
+                      "id": "30a5f1d9-9d7a-4f96-a666-a0938b1639ba",
+                      "text": "Growth (2-5 years)"
+                    },
+                    {
+                      "id": "54a2175f-bdfc-46e9-9d0d-97625e2cbbef",
+                      "text": "Established (5+ years)"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_z7Ybk1",
+                  "label": "Current Marketing Status",
+                  "type": "MULTI_SELECT",
+                  "value": null,
+                  "options": [
+                    {
+                      "id": "c61ad60e-1bf3-428c-9a89-face2e405659",
+                      "text": "No marketing currently"
+                    },
+                    {
+                      "id": "ef24836e-dc11-4886-92bd-65ca46c0dc89",
+                      "text": "DIY/In-house basic marketing"
+                    },
+                    {
+                      "id": "d02b6918-2ba5-4574-8d0a-e2002fdd5187",
+                      "text": "Working with freelancers"
+                    },
+                    {
+                      "id": "8ed69f95-cb46-41df-862f-33299e7fbd33",
+                      "text": "Previous agency experience"
+                    },
+                    {
+                      "id": "02060d87-0000-483a-be7f-7d190f4b665a",
+                      "text": "Looking to scale existing efforts"
+                    },
+                    {
+                      "id": "65d4a7a1-e002-4d43-b42f-ecf25af3cbb3",
+                      "text": "Other",
+                      "isOtherOption": true,
+                      "optionId": "65d4a7a1-e002-4d43-b42f-ecf25af3cbb3"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_5ZxOJM",
+                  "label": "Sustainability Focus Comment",
+                  "type": "TEXTAREA",
+                  "value": null
+                },
+                {
+                  "key": "question_d9dROz",
+                  "label": "Project Goals",
+                  "type": "MULTI_SELECT",
+                  "value": null,
+                  "options": [
+                    {
+                      "id": "57ca8c23-319c-4bac-9892-033ba5826a45",
+                      "text": "Increase brand awareness"
+                    },
+                    {
+                      "id": "a4de156a-95d7-434d-abb4-99fdd45bef63",
+                      "text": "Generate leads"
+                    },
+                    {
+                      "id": "69587099-0927-46e2-80e6-bbbd4294c7c0",
+                      "text": "Drive sales/conversions"
+                    },
+                    {
+                      "id": "9faa5f89-92b1-4e16-87dd-63a66c6a737a",
+                      "text": "Build community"
+                    },
+                    {
+                      "id": "e8ddb056-6b6c-4c17-81ee-3e24e2ada0f6",
+                      "text": "Launch new product/service"
+                    },
+                    {
+                      "id": "d7db189d-ad24-43de-9b82-ba1f99ef07d7",
+                      "text": "Enter new market"
+                    },
+                    {
+                      "id": "f173e36a-2faa-4139-b967-6ac7f3e0a1c7",
+                      "text": "Improve customer retention"
+                    },
+                    {
+                      "id": "af24c732-e3a1-4ee4-b592-8ef6e397ee2f",
+                      "text": "Enhance sustainability messaging"
+                    },
+                    {
+                      "id": "365e2c7a-ff4b-409f-bc9b-3ec2552e507f",
+                      "text": "Other",
+                      "isOtherOption": true,
+                      "optionId": "365e2c7a-ff4b-409f-bc9b-3ec2552e507f"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_Y4aq1q",
+                  "label": "Target Audience Comment",
+                  "type": "TEXTAREA",
+                  "value": null
+                },
+                {
+                  "key": "question_D7zWjb",
+                  "label": "Client Competitors Comment",
+                  "type": "TEXTAREA",
+                  "value": null
+                },
+                {
+                  "key": "question_l6r4x5",
+                  "label": "Current Challenges",
+                  "type": "MULTI_SELECT",
+                  "value": null,
+                  "options": [
+                    {
+                      "id": "641f2763-88db-4d86-aa90-82b8f16ed7f5",
+                      "text": "Limited budget"
+                    },
+                    {
+                      "id": "1f711eec-1dc0-434c-bce9-fd2b7d55cefc",
+                      "text": "Lack of internal expertise"
+                    },
+                    {
+                      "id": "d69b1ba5-6cb0-459a-a05e-44b90a2bffa8",
+                      "text": "Inconsistent brand messaging"
+                    },
+                    {
+                      "id": "72def9cd-d88a-416e-8d7d-427f9e279953",
+                      "text": "Low online visibility"
+                    },
+                    {
+                      "id": "329ecaee-6764-441d-91f8-ba79ace6a943",
+                      "text": "Poor conversion rates"
+                    },
+                    {
+                      "id": "c070f404-6fa7-4140-8f71-066a35da787c",
+                      "text": "Weak social media presence"
+                    },
+                    {
+                      "id": "fe874afa-c05d-44e6-8392-506fc3131d42",
+                      "text": "No clear strategy"
+                    },
+                    {
+                      "id": "a87494c1-caf3-4c30-8769-298012dfc3d6",
+                      "text": "Time constraints"
+                    },
+                    {
+                      "id": "1e00577c-b2d4-45f0-a3e5-6ae2bedeb542",
+                      "text": "Other",
+                      "isOtherOption": true,
+                      "optionId": "1e00577c-b2d4-45f0-a3e5-6ae2bedeb542"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_ExWAzL",
+                  "label": "Main Service Categories",
+                  "type": "MULTIPLE_CHOICE",
+                  "value": [
+                    "aa42b4ae-6b40-4a4b-9c4d-3123e5848fdd"
+                  ],
+                  "options": [
+                    {
+                      "id": "5a2129e5-1747-47b3-9c78-d6d54bff0d0c",
+                      "text": "Digital Marketing Services"
+                    },
+                    {
+                      "id": "dba72747-d57a-44ae-a92a-1d67865570a4",
+                      "text": "Creative & Design Services"
+                    },
+                    {
+                      "id": "aa42b4ae-6b40-4a4b-9c4d-3123e5848fdd",
+                      "text": "Development"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_roPgyL",
+                  "label": "Specific Digital Marketing services needed",
+                  "type": "MULTI_SELECT",
+                  "value": null,
+                  "options": [
+                    {
+                      "id": "d0e5860b-00d2-456f-9b85-6bdfe661c799",
+                      "text": "SEO Optimization"
+                    },
+                    {
+                      "id": "6ced8fba-ff54-4f8e-b76b-00230d6e1859",
+                      "text": "Social Media Marketing"
+                    },
+                    {
+                      "id": "ec329d30-7290-4645-b500-0a1ad49f6ed1",
+                      "text": "Email Marketing"
+                    },
+                    {
+                      "id": "cf7ae6ac-3aed-49f6-9ff7-8a55c6503217",
+                      "text": "PPC/Paid Advertising"
+                    },
+                    {
+                      "id": "95771fb7-f236-4885-ada0-b9609e59330c",
+                      "text": "Content Marketing"
+                    },
+                    {
+                      "id": "4afc7daf-69cd-43ef-9101-27596a0a3e5c",
+                      "text": "Influencer Marketing\n"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_4KrEXo",
+                  "label": "Specific Creative Design services needed",
+                  "type": "MULTI_SELECT",
+                  "value": null,
+                  "options": [
+                    {
+                      "id": "4ef64c45-b663-4691-b033-e038f877f89f",
+                      "text": "Logo & Brand Identity"
+                    },
+                    {
+                      "id": "ee0f717f-f79e-4a39-babe-ba13f63efe1e",
+                      "text": "Marketing Collateral"
+                    },
+                    {
+                      "id": "4f571b9b-0794-4484-8b32-a7b16b092ae8",
+                      "text": "Social Media Graphics"
+                    },
+                    {
+                      "id": "fa5282fd-b85b-4768-a5b6-5ea30a3ae7ca",
+                      "text": "Video Production"
+                    },
+                    {
+                      "id": "999b0164-bd73-4bcf-a067-52a137ea9708",
+                      "text": "Photography"
+                    },
+                    {
+                      "id": "652c89d5-6caa-4d65-9b59-1042342d2729",
+                      "text": "Packaging Design"
+                    },
+                    {
+                      "id": "2e6c93d5-45d7-4ce7-8823-8651cb5feeaa",
+                      "text": "Presentation Design"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_d9dgWD",
+                  "label": "Specific Development services needed",
+                  "type": "MULTI_SELECT",
+                  "value": [
+                    "2968931d-5fb8-4230-be67-1510202649fe"
+                  ],
+                  "options": [
+                    {
+                      "id": "2968931d-5fb8-4230-be67-1510202649fe",
+                      "text": "Website Design & Development"
+                    },
+                    {
+                      "id": "59a7d6b5-c6de-4dac-96ac-b130191c8160",
+                      "text": "E-commerce Development"
+                    },
+                    {
+                      "id": "6f97d605-58f0-4bd4-ae7b-354aa2c26d92",
+                      "text": "Web Application"
+                    },
+                    {
+                      "id": "117d808d-8f6d-4c63-922c-efbbb2dcfa1b",
+                      "text": "Mobile App Development"
+                    },
+                    {
+                      "id": "5f7e6544-bb32-4279-8e67-c9f366cc308a",
+                      "text": "CMS Integration"
+                    },
+                    {
+                      "id": "4357ce56-5ddc-4e66-8c16-238aa427ce30",
+                      "text": "Website Maintenance"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_Z2zZve",
+                  "label": "Additional Services Comments",
+                  "type": "TEXTAREA",
+                  "value": null
+                },
+                {
+                  "key": "question_Y4ae5z",
+                  "label": "Project Budget range",
+                  "type": "DROPDOWN",
+                  "value": [
+                    "ebb6bc74-8207-4475-953e-31e93528fc28"
+                  ],
+                  "options": [
+                    {
+                      "id": "ebb6bc74-8207-4475-953e-31e93528fc28",
+                      "text": "Under \u00a32,500"
+                    },
+                    {
+                      "id": "475408f5-5c1c-4546-a4b7-f801a0e4bd68",
+                      "text": "\u00a32,500 - \u00a35,000"
+                    },
+                    {
+                      "id": "f6c724fd-50fa-4900-a525-656b478765c6",
+                      "text": "\u00a35,000 - \u00a310,000"
+                    },
+                    {
+                      "id": "8252ca34-1ad6-4ac8-b2ce-b2b8b3af906b",
+                      "text": "\u00a310,000 - \u00a325,000"
+                    },
+                    {
+                      "id": "f01e7359-93fa-475a-8608-34b626a66268",
+                      "text": "\u00a325,000 - \u00a350,000"
+                    },
+                    {
+                      "id": "5ef56a4b-7eff-4bfd-91b0-b49731b28811",
+                      "text": "\u00a350,000+"
+                    },
+                    {
+                      "id": "e473a12e-5785-4faa-b3f9-cdf69af5830a",
+                      "text": "Ongoing monthly retainer preferred"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_D7zb4X",
+                  "label": "Budget Flexibility",
+                  "type": "MULTIPLE_CHOICE",
+                  "value": null,
+                  "options": [
+                    {
+                      "id": "05c64bdd-98e6-4c38-a6a6-23e5cee7fae9",
+                      "text": "Fixed budget - no flexibility"
+                    },
+                    {
+                      "id": "012f882c-467e-448c-b490-a39f52832d68",
+                      "text": "Some flexibility (\u00b110%)"
+                    },
+                    {
+                      "id": "00031432-1cd6-4b0e-b335-0d19660a1e02",
+                      "text": "Flexible based on value delivered"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_l6rgbV",
+                  "label": "Project Start Date",
+                  "type": "INPUT_DATE",
+                  "value": "2025-09-20"
+                },
+                {
+                  "key": "question_RDP2Gv",
+                  "label": "Project Duration",
+                  "type": "DROPDOWN",
+                  "value": [
+                    "be9e9b0e-75bc-4601-ac17-2b33bfccf21e"
+                  ],
+                  "options": [
+                    {
+                      "id": "be9e9b0e-75bc-4601-ac17-2b33bfccf21e",
+                      "text": "One-off project (under 1 month)"
+                    },
+                    {
+                      "id": "1977dfa7-6515-4298-91f0-45b0f66558d9",
+                      "text": "Short-term (1-3 months)"
+                    },
+                    {
+                      "id": "48b8f4ea-dc03-4924-8b55-ee53344231fb",
+                      "text": "Medium-term (3-6 months)"
+                    },
+                    {
+                      "id": "e215d821-2f88-4d79-8ad4-fc5545698f19",
+                      "text": "Long-term (6-12 months)"
+                    },
+                    {
+                      "id": "53289e39-0076-40d0-b0ff-2c0073dc3760",
+                      "text": "Ongoing/Retainer basis"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_a2dkQW",
+                  "label": "Deadline Constraints Comment",
+                  "type": "TEXTAREA",
+                  "value": null
+                },
+                {
+                  "key": "question_6ZN48o",
+                  "label": "Success Metrics Comment",
+                  "type": "TEXTAREA",
+                  "value": "wdftyeufbv wrevwrvgbirwbvrwvb "
+                },
+                {
+                  "key": "question_7NxjR6",
+                  "label": "Currently Available brand assets",
+                  "type": "MULTI_SELECT",
+                  "value": null,
+                  "options": [
+                    {
+                      "id": "0529fe9f-8480-4a90-a7d7-02b902fb544b",
+                      "text": "Logo files"
+                    },
+                    {
+                      "id": "27433656-93e8-48d9-a171-8c8ce893deea",
+                      "text": "Brand guidelines"
+                    },
+                    {
+                      "id": "33508dac-8ca2-4bea-98be-7725fbbc254b",
+                      "text": "Photography/imagery"
+                    },
+                    {
+                      "id": "38bb8ddb-70e3-4f9a-a568-0e1ecbac344b",
+                      "text": "Video content"
+                    },
+                    {
+                      "id": "2ff32e43-98cf-4f70-82f8-933d976fde14",
+                      "text": "Previous marketing materials"
+                    },
+                    {
+                      "id": "127d714f-e2e2-43ae-8b42-d023aa353ce7",
+                      "text": "Product samples"
+                    },
+                    {
+                      "id": "c22d4703-4ed8-43a4-9551-67f73152dc89",
+                      "text": "Access to analytics"
+                    },
+                    {
+                      "id": "1dec1339-d152-4025-8257-71df6856c7cb",
+                      "text": "None available"
+                    },
+                    {
+                      "id": "52f7b4b5-752f-4783-8d7c-a17f3063f773",
+                      "text": "Other",
+                      "isOtherOption": true,
+                      "optionId": "52f7b4b5-752f-4783-8d7c-a17f3063f773"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_N7ggKW",
+                  "label": "Upload your Assets here",
+                  "type": "FILE_UPLOAD",
+                  "value": [
+                    {
+                      "id": "j7JxMx",
+                      "name": "All NLP Tasks.png",
+                      "url": "https://storage.tally.so/private/All-NLP-Tasks.png?id=j7JxMx&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Imo3SnhNeCIsImZvcm1JZCI6Ind2WmVrZCIsImlhdCI6MTc1NzYwNzUxM30.TXE4rgTCi6N597e2wgGGAq5_esxGk9KdSXuqH_AGWZw&signature=6feda54b91ab7dc444e404be9854562d82b10c2cf8e707ea6a4e0ad0b7f14481",
+                      "mimeType": "image/png",
+                      "size": 619734
+                    },
+                    {
+                      "id": "Zz1JVz",
+                      "name": "git-cheat-sheet-education.pdf",
+                      "url": "https://storage.tally.so/private/git-cheat-sheet-education.pdf?id=Zz1JVz&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Ilp6MUpWeiIsImZvcm1JZCI6Ind2WmVrZCIsImlhdCI6MTc1NzYwNzUxM30.5Rxz3EHa9iCRQUcw33OoVB__lT1GvbQ18a6oxqOQYqs&signature=acdb00550d429cf6949e94649fe59c73a662a64fbade922ecc4841e17d6083ca",
+                      "mimeType": "application/pdf",
+                      "size": 100194
+                    }
+                  ]
+                },
+                {
+                  "key": "question_bWdg50",
+                  "label": "Additional Brand Assets Comments",
+                  "type": "TEXTAREA",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "webhookUrl": "https://n8n-aimpact.up.railway.app/webhook/755da60d-631b-4dd0-b930-3d16976550f8",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "versionId": "333db815-9297-4d69-8d57-6e21eec4358e",
+  "activeVersionId": "88db90b0-4f41-4ea2-95ca-655519e7ea75",
+  "versionCounter": 10,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-08-22T10:55:33.037Z",
+      "createdAt": "2025-08-22T10:55:33.037Z",
+      "role": "workflow:owner",
+      "workflowId": "IthZ904ttAC6UfoX",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-01-29T23:42:39.174Z",
+    "createdAt": "2026-01-29T23:42:39.174Z",
+    "versionId": "88db90b0-4f41-4ea2-95ca-655519e7ea75",
+    "workflowId": "IthZ904ttAC6UfoX",
+    "nodes": [
+      {
+        "parameters": {
+          "jsCode": "// N8N Code Module - Tally Form Data Processor\n// This code extracts useful data from Tally webhook payload\n\nconst inputData = $input.all();\n\nfunction processTallyData(item) {\n  const formData = item.json.body?.data;\n  \n  if (!formData || !formData.fields) {\n    return {\n      error: \"No form data found in webhook payload\"\n    };\n  }\n\n  const processedData = {\n    formName: formData.formName,\n    submissionDate: formData.createdAt,\n    responseId: formData.responseId,\n    \n    fields: {}\n  };\n\n  formData.fields.forEach(field => {\n    const fieldLabel = field.label;\n    let fieldValue = field.value;\n\n    if (Array.isArray(fieldValue)) {\n      // For dropdown/multi-select fields, extract the text values\n      if (field.options && fieldValue.length > 0) {\n        fieldValue = fieldValue.map(selectedId => {\n          const option = field.options.find(opt => opt.id === selectedId);\n          return option ? option.text : selectedId;\n        });\n        \n        // If single selection, convert array to string\n        if (fieldValue.length === 1) {\n          fieldValue = fieldValue[0];\n        }\n      }\n    }\n\n    // Handle null/empty values\n    if (fieldValue === null || fieldValue === undefined) {\n      fieldValue = \"\";\n    }\n\n    // Add to processed fields\n    processedData.fields[fieldLabel] = fieldValue;\n  });\n\n  return processedData;\n}\n\nconst processedResults = inputData.map(item => {\n  return {\n    json: processTallyData(item)\n  };\n});\n\n\nreturn processedResults;\n\n"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          208,
+          0
+        ],
+        "id": "be39765a-ce28-4ca2-92d6-fb1255a8bb1d",
+        "name": "Process Response Data"
+      },
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "755da60d-631b-4dd0-b930-3d16976550f8",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          0,
+          0
+        ],
+        "id": "cd1192fd-3d99-4c0f-991f-8f2338ae6dc4",
+        "name": "Brief Form Response Trigger",
+        "webhookId": "755da60d-631b-4dd0-b930-3d16976550f8"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://n8n-aimpact.up.railway.app/webhook/aimpact-master-ai-agent",
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "Brief_Form_Response_Data",
+                "value": "={{ $json }}"
+              },
+              {
+                "name": "Your_Purpose",
+                "value": "=Create ClickUp Tasks, based on the Client's Project Brief Form. "
+              },
+              {
+                "name": "Source_Trigger",
+                "value": "=Project's Brief Submission Form is submitted by Client."
+              },
+              {
+                "name": "Your_Action_Items",
+                "value": "=1. Process Brief Form's requirements.\n\n2. Create New ClickUp Folder, with Client's Name, on the Space \"AIMPACT Clients\".\n3. Create New ClickUp Lists, under the newly created Folder, for each 'Main service category' field (under Brief Form's requirement). \n\n4. Fetch Valid Tags and valid Assignees from the Database. \n\n5. Start creating ClickUp Tasks based on the 'specific Services' field (under Brief Form's requirement), under the proper List (main Service Category)\n  a. Write proper Task Descriptions, Priorities, Start/Due Dates, and Time Estimates.\n  b. Add proper Task Tags to the Tasks (Valid Tags need to be fetched first from Database). \n  c. Add proper Persons as Assignees to the Tasks (Valid Assignees need to be fetched first from Database).\n\n6. Create New ClickUp Doc, with Client's Name (insert \"Doc\" after the Name), under the Client's Folder. Also, create a Page named \"Meetings\" under that Doc.\n\n\n7. Create new Google Drive Folder with the Client's Name. And, under that folder, upload all the Assets Files (whose links are given). \n\n8. Send Personalized Email to the Client, about the Project Setup confirmation and Brief's Form Analysis.\n   - Welcome Message\n   - Project Overview\n\n\nNote: \n- Use Task's Creation inspiration from Google Sheets File. \n- Create sub-tasks or nested tasks, accordingly. (Need to use Parent Task ID for that)\n- No need to must add the Tag or Assignee to all Tasks.\n\n"
+              }
+            ]
+          },
+          "options": {
+            "response": {
+              "response": {
+                "responseFormat": "json"
+              }
+            },
+            "timeout": 7200000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          512,
+          0
+        ],
+        "id": "f5d62078-06d2-4018-b35e-89e6a8bf698d",
+        "name": "Send Webhook to our AIMPACT Agent"
+      },
+      {
+        "parameters": {
+          "operation": "append",
+          "documentId": {
+            "__rl": true,
+            "value": "19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A",
+            "mode": "list",
+            "cachedResultName": "AIMPACT Agent Data",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "Sheet1",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A/edit#gid=0"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Status": "={{ $json.status }}",
+              "Message": "={{ $json.message }}",
+              "Processed_by": "={{ $json.processed_by }}",
+              "Timestamp": "={{ $json.timestamp }}",
+              "Event Type": "={{ $json.event_type }}",
+              "Actions Taken": "={{ $json.actions_taken }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Status",
+                "displayName": "Status",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Message",
+                "displayName": "Message",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Processed_by",
+                "displayName": "Processed_by",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Timestamp",
+                "displayName": "Timestamp",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Event Type",
+                "displayName": "Event Type",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Actions Taken",
+                "displayName": "Actions Taken",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          848,
+          16
+        ],
+        "id": "729413a0-73dc-434d-ab34-d8b206872255",
+        "name": "Append row in sheet",
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "fI0KfLx3FnqhmRdp",
+            "name": "Google Sheets account 2"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://n8n-aimpact.up.railway.app/webhook/aimpact-master-ai-agent",
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "Brief_Form_Response_Data",
+                "value": "={{ $json }}"
+              },
+              {
+                "name": "Your_Purpose",
+                "value": "=Send Email to the Client, based on the Client's Project Brief Form. "
+              },
+              {
+                "name": "Source_Trigger",
+                "value": "=Project's Brief Submission Form is submitted by Client."
+              },
+              {
+                "name": "Your_Action_Items",
+                "value": "=1. Process Brief Form's requirements.\n\n2. Send Personalized Email to the Client, about the Project Setup confirmation and Brief's Form Analysis.\n   - Welcome Message\n   - Project Overview\n\n\n"
+              }
+            ]
+          },
+          "options": {
+            "response": {
+              "response": {
+                "responseFormat": "json"
+              }
+            },
+            "timeout": 10000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          864,
+          272
+        ],
+        "id": "e6179a0b-3b50-4e71-9f43-50f0cbbe251c",
+        "name": "Send Webhook to our AIMPACT Agent2"
+      }
+    ],
+    "connections": {
+      "Brief Form Response Trigger": {
+        "main": [
+          [
+            {
+              "node": "Process Response Data",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Process Response Data": {
+        "main": [
+          [
+            {
+              "node": "Send Webhook to our AIMPACT Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Send Webhook to our AIMPACT Agent": {
+        "main": [
+          [
+            {
+              "node": "Append row in sheet",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-01-29T23:42:39.312Z",
+        "id": 218,
+        "workflowId": "IthZ904ttAC6UfoX",
+        "versionId": "88db90b0-4f41-4ea2-95ca-655519e7ea75",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

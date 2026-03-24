@@ -1,0 +1,1599 @@
+{
+  "updatedAt": "2026-03-23T09:49:08.255Z",
+  "createdAt": "2026-01-27T22:55:47.754Z",
+  "id": "wl2YXFjrdmdcwf2R",
+  "name": "NEW n8n Workflow Manager - Create, Activate, Update Workflows",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "getschema-condition",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "getSchema",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "getSchema"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "create-condition",
+                    "leftValue": "={{$json.action}}",
+                    "rightValue": "create",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "create"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "delete-condition",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "delete",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "delete"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "activate-condition",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "activate",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "activate"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "update-condition",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "update",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "update"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "get-condition",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "get",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "get"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "2caa7eed-331f-4796-80ea-c90f2e4611e0",
+      "name": "Switch Action1",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        -240,
+        224
+      ],
+      "retryOnFail": true,
+      "notesInFlow": false,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "activate",
+        "workflowId": {
+          "__rl": true,
+          "value": "={{ $json.body.workflowId }}",
+          "mode": "id"
+        },
+        "additionalFields": {},
+        "requestOptions": {}
+      },
+      "id": "03844505-19b9-40c2-8129-f2c7fdb5c303",
+      "name": "Activate Workflow1",
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        256,
+        288
+      ],
+      "credentials": {
+        "n8nApi": {
+          "id": "sLGiEyz4WKrid7m0",
+          "name": "n8n account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "setInputs"
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        800,
+        416
+      ],
+      "id": "db2a8e14-deac-4b64-997d-78902c4f2563",
+      "name": "Evaluation"
+    },
+    {
+      "parameters": {
+        "multipleMethods": "={{ false }}",
+        "httpMethod": "POST",
+        "path": "5ba9104d-6b48-4acd-8fae-582f295275c8",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1552,
+        944
+      ],
+      "id": "421bb956-ebad-4ae4-9363-42b0858ec45d",
+      "name": "Webhook",
+      "webhookId": "5ba9104d-6b48-4acd-8fae-582f295275c8",
+      "retryOnFail": true,
+      "notesInFlow": true,
+      "alwaysOutputData": false,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-action",
+              "name": "action",
+              "value": "={{ $json.body.action }}",
+              "type": "string"
+            },
+            {
+              "id": "assign-workflowId",
+              "name": "workflowId",
+              "value": "={{ $json.body.workflowId }}",
+              "type": "string"
+            },
+            {
+              "id": "assign-workflowName",
+              "name": "workflowName",
+              "value": "={{ $json.body.workflowName }}",
+              "type": "string"
+            },
+            {
+              "id": "assign-workflowData",
+              "name": "workflowData",
+              "value": "={{ $json.body.workflowData }}",
+              "type": "object"
+            },
+            {
+              "id": "assign-webhookPath",
+              "name": "webhookPath",
+              "value": "={{ $json.body.webhookPath }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -944,
+        704
+      ],
+      "id": "5faa3a0c-39cc-4529-b995-07b60ecca00d",
+      "name": "Edit Fields",
+      "retryOnFail": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "workflowId": {
+          "__rl": true,
+          "value": "={{ $json.body.workflowId }}",
+          "mode": "id"
+        },
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        240,
+        640
+      ],
+      "id": "e7bdc4b0-98a4-4c2f-9051-ddcca267a08d",
+      "name": "Get a workflow",
+      "credentials": {
+        "n8nApi": {
+          "id": "sLGiEyz4WKrid7m0",
+          "name": "n8n account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "workflowId": {
+          "__rl": true,
+          "value": "={{ $json.body.workflowId }}",
+          "mode": "id"
+        },
+        "workflowObject": "={{ JSON.stringify($json.body.workflowData) }}",
+        "requestOptions": {}
+      },
+      "id": "a3199835-9124-4a01-b709-60ae0cfc5c4e",
+      "name": "Update Workflow",
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        256,
+        448
+      ],
+      "credentials": {
+        "n8nApi": {
+          "id": "sLGiEyz4WKrid7m0",
+          "name": "n8n account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        256,
+        -80
+      ],
+      "id": "74f7ba10-e90a-4f1a-b0e6-1095cee476db",
+      "name": "Create a workflow",
+      "credentials": {
+        "n8nApi": {
+          "id": "sLGiEyz4WKrid7m0",
+          "name": "n8n account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "workflowId": {
+          "__rl": true,
+          "value": "={{ $json.body.workflowId }}",
+          "mode": "id"
+        },
+        "requestOptions": {}
+      },
+      "id": "d754827e-b462-4f8c-aa26-5772c622c3d6",
+      "name": "Delete Workflow",
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        256,
+        112
+      ],
+      "credentials": {
+        "n8nApi": {
+          "id": "sLGiEyz4WKrid7m0",
+          "name": "n8n account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "credential",
+        "operation": "getSchema",
+        "credentialTypeName": "={{ $json.body.credentialType || $json.credentialType }}",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        256,
+        -288
+      ],
+      "id": "ca6957cf-7edd-466d-a427-833a6913b635",
+      "name": "Get credential data schema for type",
+      "credentials": {
+        "n8nApi": {
+          "id": "sLGiEyz4WKrid7m0",
+          "name": "n8n account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        800,
+        272
+      ],
+      "id": "d9e154f0-7fa7-434d-9d2a-daca0d0c7076",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $json.error?.message || $json.message || $json.error || 'An error occurred in the workflow' }}"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        800,
+        960
+      ],
+      "id": "1776b1c0-7b6b-40db-8876-bae16aba58d9",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "workflowId",
+              "value": "wl2YXFjrdmdcwf2R"
+            },
+            {
+              "name": "workflowName",
+              "value": "NEW n8n Workflow Manager - Create, Activate, Update Workflows"
+            },
+            {
+              "name": "error",
+              "value": "={{ $json.error?.message || $json.message || $json.error || 'Unknown error' }}"
+            },
+            {
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}"
+            },
+            {
+              "name": "executionId",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        992,
+        1152
+      ],
+      "id": "error-logger-wl2YXFjrdmdcwf2R",
+      "name": "Log Error to Central Webhook",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: true, message: \"Unknown or missing action: \" + ($json.body?.action || $json.action || \"none\") }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "respond-fallback-001",
+      "name": "Respond Error Fallback",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1296,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Input validation for Workflow Manager\nconst action = $input.first().json.action;\nconst workflowId = $input.first().json.workflowId;\n\nconst actionsRequiringId = ['delete', 'activate', 'update', 'get'];\nconst validActions = ['getSchema', 'create', 'delete', 'activate', 'update', 'get'];\n\nif (!action) {\n  throw new Error('Missing required field: action. Valid actions: ' + validActions.join(', '));\n}\n\nif (!validActions.includes(action)) {\n  throw new Error(`Invalid action \"${action}\". Valid actions: ${validActions.join(', ')}`);\n}\n\nif (actionsRequiringId.includes(action) && !workflowId) {\n  throw new Error(`Action \"${action}\" requires workflowId to be provided`);\n}\n\nreturn $input.all();"
+      },
+      "id": "validate-input-node",
+      "name": "Validate Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -528,
+        320
+      ]
+    }
+  ],
+  "connections": {
+    "Switch Action1": {
+      "main": [
+        [
+          {
+            "node": "Get credential data schema for type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Activate Workflow1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Evaluation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Activate Workflow1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a workflow": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Validate Input",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Workflow": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Workflow": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a workflow": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get credential data schema for type": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop and Error": {
+      "main": [
+        [
+          {
+            "node": "Log Error to Central Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluation": {
+      "main": [
+        [
+          {
+            "node": "Respond Error Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Input": {
+      "main": [
+        [
+          {
+            "node": "Switch Action1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "saveManualExecutions": true,
+    "saveExecutionProgress": false
+  },
+  "staticData": null,
+  "meta": {
+    "templateId": "7706",
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-aimpact.up.railway.app",
+            "user-agent": "curl/7.81.0",
+            "content-length": "72",
+            "accept": "*/*",
+            "content-type": "application/json",
+            "x-forwarded-for": "34.61.251.145",
+            "x-forwarded-host": "n8n-aimpact.up.railway.app",
+            "x-forwarded-proto": "https",
+            "x-railway-edge": "railway/us-west2",
+            "x-railway-request-id": "gv1ZrGc5SIOqDOvj9I3ezw",
+            "x-real-ip": "34.61.251.145",
+            "x-request-start": "1769741492282",
+            "accept-encoding": "gzip"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "test": "Common Net webhook test",
+            "timestamp": "2026-01-30T02:51:32Z"
+          },
+          "webhookUrl": "https://n8n-aimpact.up.railway.app/webhook/5ba9104d-6b48-4acd-8fae-582f295275c8",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "versionId": "0e1dcd0f-0909-4399-81a1-9219b59ceac7",
+  "activeVersionId": "0e1dcd0f-0909-4399-81a1-9219b59ceac7",
+  "versionCounter": 317,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-01-27T22:55:47.754Z",
+      "createdAt": "2026-01-27T22:55:47.754Z",
+      "role": "workflow:owner",
+      "workflowId": "wl2YXFjrdmdcwf2R",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-23T09:49:22.294Z",
+    "createdAt": "2026-03-23T09:49:08.258Z",
+    "versionId": "0e1dcd0f-0909-4399-81a1-9219b59ceac7",
+    "workflowId": "wl2YXFjrdmdcwf2R",
+    "nodes": [
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 1
+                  },
+                  "conditions": [
+                    {
+                      "id": "getschema-condition",
+                      "leftValue": "={{ $json.action }}",
+                      "rightValue": "getSchema",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "getSchema"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 1
+                  },
+                  "conditions": [
+                    {
+                      "id": "create-condition",
+                      "leftValue": "={{$json.action}}",
+                      "rightValue": "create",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "create"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 1
+                  },
+                  "conditions": [
+                    {
+                      "id": "delete-condition",
+                      "leftValue": "={{ $json.action }}",
+                      "rightValue": "delete",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "delete"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 1
+                  },
+                  "conditions": [
+                    {
+                      "id": "activate-condition",
+                      "leftValue": "={{ $json.action }}",
+                      "rightValue": "activate",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "activate"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 1
+                  },
+                  "conditions": [
+                    {
+                      "id": "update-condition",
+                      "leftValue": "={{ $json.action }}",
+                      "rightValue": "update",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "update"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 1
+                  },
+                  "conditions": [
+                    {
+                      "id": "get-condition",
+                      "leftValue": "={{ $json.action }}",
+                      "rightValue": "get",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "get"
+              }
+            ]
+          },
+          "options": {
+            "fallbackOutput": "extra"
+          }
+        },
+        "id": "2caa7eed-331f-4796-80ea-c90f2e4611e0",
+        "name": "Switch Action1",
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3,
+        "position": [
+          -240,
+          224
+        ],
+        "retryOnFail": true,
+        "notesInFlow": false,
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "activate",
+          "workflowId": {
+            "__rl": true,
+            "value": "={{ $json.body.workflowId }}",
+            "mode": "id"
+          },
+          "additionalFields": {},
+          "requestOptions": {}
+        },
+        "id": "03844505-19b9-40c2-8129-f2c7fdb5c303",
+        "name": "Activate Workflow1",
+        "type": "n8n-nodes-base.n8n",
+        "typeVersion": 1,
+        "position": [
+          256,
+          288
+        ],
+        "credentials": {
+          "n8nApi": {
+            "id": "sLGiEyz4WKrid7m0",
+            "name": "n8n account"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "setInputs"
+        },
+        "type": "n8n-nodes-base.evaluation",
+        "typeVersion": 4.8,
+        "position": [
+          800,
+          416
+        ],
+        "id": "db2a8e14-deac-4b64-997d-78902c4f2563",
+        "name": "Evaluation"
+      },
+      {
+        "parameters": {
+          "multipleMethods": "={{ false }}",
+          "httpMethod": "POST",
+          "path": "5ba9104d-6b48-4acd-8fae-582f295275c8",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          -1552,
+          944
+        ],
+        "id": "421bb956-ebad-4ae4-9363-42b0858ec45d",
+        "name": "Webhook",
+        "webhookId": "5ba9104d-6b48-4acd-8fae-582f295275c8",
+        "retryOnFail": true,
+        "notesInFlow": true,
+        "alwaysOutputData": false,
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "assign-action",
+                "name": "action",
+                "value": "={{ $json.body.action }}",
+                "type": "string"
+              },
+              {
+                "id": "assign-workflowId",
+                "name": "workflowId",
+                "value": "={{ $json.body.workflowId }}",
+                "type": "string"
+              },
+              {
+                "id": "assign-workflowName",
+                "name": "workflowName",
+                "value": "={{ $json.body.workflowName }}",
+                "type": "string"
+              },
+              {
+                "id": "assign-workflowData",
+                "name": "workflowData",
+                "value": "={{ $json.body.workflowData }}",
+                "type": "object"
+              },
+              {
+                "id": "assign-webhookPath",
+                "name": "webhookPath",
+                "value": "={{ $json.body.webhookPath }}",
+                "type": "string"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          -944,
+          704
+        ],
+        "id": "5faa3a0c-39cc-4529-b995-07b60ecca00d",
+        "name": "Edit Fields",
+        "retryOnFail": true,
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "get",
+          "workflowId": {
+            "__rl": true,
+            "value": "={{ $json.body.workflowId }}",
+            "mode": "id"
+          },
+          "requestOptions": {}
+        },
+        "type": "n8n-nodes-base.n8n",
+        "typeVersion": 1,
+        "position": [
+          240,
+          640
+        ],
+        "id": "e7bdc4b0-98a4-4c2f-9051-ddcca267a08d",
+        "name": "Get a workflow",
+        "credentials": {
+          "n8nApi": {
+            "id": "sLGiEyz4WKrid7m0",
+            "name": "n8n account"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "update",
+          "workflowId": {
+            "__rl": true,
+            "value": "={{ $json.body.workflowId }}",
+            "mode": "id"
+          },
+          "workflowObject": "={{ JSON.stringify($json.body.workflowData) }}",
+          "requestOptions": {}
+        },
+        "id": "a3199835-9124-4a01-b709-60ae0cfc5c4e",
+        "name": "Update Workflow",
+        "type": "n8n-nodes-base.n8n",
+        "typeVersion": 1,
+        "position": [
+          256,
+          448
+        ],
+        "credentials": {
+          "n8nApi": {
+            "id": "sLGiEyz4WKrid7m0",
+            "name": "n8n account"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "create",
+          "requestOptions": {}
+        },
+        "type": "n8n-nodes-base.n8n",
+        "typeVersion": 1,
+        "position": [
+          256,
+          -80
+        ],
+        "id": "74f7ba10-e90a-4f1a-b0e6-1095cee476db",
+        "name": "Create a workflow",
+        "credentials": {
+          "n8nApi": {
+            "id": "sLGiEyz4WKrid7m0",
+            "name": "n8n account"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "delete",
+          "workflowId": {
+            "__rl": true,
+            "value": "={{ $json.body.workflowId }}",
+            "mode": "id"
+          },
+          "requestOptions": {}
+        },
+        "id": "d754827e-b462-4f8c-aa26-5772c622c3d6",
+        "name": "Delete Workflow",
+        "type": "n8n-nodes-base.n8n",
+        "typeVersion": 1,
+        "position": [
+          256,
+          112
+        ],
+        "credentials": {
+          "n8nApi": {
+            "id": "sLGiEyz4WKrid7m0",
+            "name": "n8n account"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "resource": "credential",
+          "operation": "getSchema",
+          "credentialTypeName": "={{ $json.body.credentialType || $json.credentialType }}",
+          "requestOptions": {}
+        },
+        "type": "n8n-nodes-base.n8n",
+        "typeVersion": 1,
+        "position": [
+          256,
+          -288
+        ],
+        "id": "ca6957cf-7edd-466d-a427-833a6913b635",
+        "name": "Get credential data schema for type",
+        "credentials": {
+          "n8nApi": {
+            "id": "sLGiEyz4WKrid7m0",
+            "name": "n8n account"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ $json }}",
+          "options": {
+            "responseCode": 200
+          }
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          800,
+          272
+        ],
+        "id": "d9e154f0-7fa7-434d-9d2a-daca0d0c7076",
+        "name": "Respond to Webhook"
+      },
+      {
+        "parameters": {
+          "errorMessage": "={{ $json.error?.message || $json.message || $json.error || 'An error occurred in the workflow' }}"
+        },
+        "type": "n8n-nodes-base.stopAndError",
+        "typeVersion": 1,
+        "position": [
+          800,
+          960
+        ],
+        "id": "1776b1c0-7b6b-40db-8876-bae16aba58d9",
+        "name": "Stop and Error"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://n8n-aimpact.up.railway.app/webhook/7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "workflowId",
+                "value": "wl2YXFjrdmdcwf2R"
+              },
+              {
+                "name": "workflowName",
+                "value": "NEW n8n Workflow Manager - Create, Activate, Update Workflows"
+              },
+              {
+                "name": "error",
+                "value": "={{ $json.error?.message || $json.message || $json.error || 'Unknown error' }}"
+              },
+              {
+                "name": "timestamp",
+                "value": "={{ $now.toISO() }}"
+              },
+              {
+                "name": "executionId",
+                "value": "={{ $execution.id }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          992,
+          1152
+        ],
+        "id": "error-logger-wl2YXFjrdmdcwf2R",
+        "name": "Log Error to Central Webhook",
+        "alwaysOutputData": true,
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({ error: true, message: \"Unknown or missing action: \" + ($json.body?.action || $json.action || \"none\") }) }}",
+          "options": {
+            "responseCode": 400
+          }
+        },
+        "id": "respond-fallback-001",
+        "name": "Respond Error Fallback",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          1296,
+          416
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "// Input validation for Workflow Manager\nconst action = $input.first().json.action;\nconst workflowId = $input.first().json.workflowId;\n\nconst actionsRequiringId = ['delete', 'activate', 'update', 'get'];\nconst validActions = ['getSchema', 'create', 'delete', 'activate', 'update', 'get'];\n\nif (!action) {\n  throw new Error('Missing required field: action. Valid actions: ' + validActions.join(', '));\n}\n\nif (!validActions.includes(action)) {\n  throw new Error(`Invalid action \"${action}\". Valid actions: ${validActions.join(', ')}`);\n}\n\nif (actionsRequiringId.includes(action) && !workflowId) {\n  throw new Error(`Action \"${action}\" requires workflowId to be provided`);\n}\n\nreturn $input.all();"
+        },
+        "id": "validate-input-node",
+        "name": "Validate Input",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -528,
+          320
+        ]
+      }
+    ],
+    "connections": {
+      "Switch Action1": {
+        "main": [
+          [
+            {
+              "node": "Get credential data schema for type",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create a workflow",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Delete Workflow",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Activate Workflow1",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Update Workflow",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Get a workflow",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Evaluation",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Activate Workflow1": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a workflow": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields": {
+        "main": [
+          [
+            {
+              "node": "Validate Input",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Update Workflow": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Delete Workflow": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create a workflow": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get credential data schema for type": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Stop and Error": {
+        "main": [
+          [
+            {
+              "node": "Log Error to Central Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Evaluation": {
+        "main": [
+          [
+            {
+              "node": "Respond Error Fallback",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Validate Input": {
+        "main": [
+          [
+            {
+              "node": "Switch Action1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": "Version 0e1dcd0f",
+    "description": "",
+    "autosaved": true,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-23T09:49:22.283Z",
+        "id": 565,
+        "workflowId": "wl2YXFjrdmdcwf2R",
+        "versionId": "0e1dcd0f-0909-4399-81a1-9219b59ceac7",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

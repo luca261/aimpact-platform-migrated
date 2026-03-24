@@ -1,0 +1,437 @@
+{
+  "updatedAt": "2026-03-23T10:07:51.720Z",
+  "createdAt": "2026-01-30T21:37:36.469Z",
+  "id": "FRMvfVNUDvvPFLQG",
+  "name": "\ud83d\udd27 Auto-Remediation System - Self-Healing Workflows",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "remediate",
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "trigger",
+      "name": "Remediation Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        250,
+        300
+      ],
+      "webhookId": "remediate"
+    },
+    {
+      "parameters": {
+        "functionCode": "const e = $input.first().json; return {errorId: e.errorId, workflowId: e.workflowId, errorType: e.errorType, severity: e.severity || 'MEDIUM', retryCount: e.retryCount || 0, maxRetries: 3, backoffDelay: Math.pow(2, e.retryCount || 0) * 1000};",
+        "jsCode": "// Parse Error - bulletproof version\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  try {\n    const body = item.json.body || item.json;\n    \n    const workflowId = String(body.workflowId || body.workflow_id || 'unknown');\n    const workflowName = String(body.workflowName || body.workflow_name || 'unknown');\n    const errorMessage = String(body.errorMessage || body.error_message || body.error || 'No error message');\n    const errorNode = String(body.errorNode || body.error_node || body.node || 'unknown');\n    const executionId = String(body.executionId || body.execution_id || 'unknown');\n    const timestamp = String(body.timestamp || new Date().toISOString());\n    const retryCount = parseInt(body.retryCount || body.retry_count || '0', 10) || 0;\n    \n    const canRetry = (\n      errorMessage.toLowerCase().includes('timeout') ||\n      errorMessage.toLowerCase().includes('rate limit') ||\n      errorMessage.toLowerCase().includes('429') ||\n      errorMessage.toLowerCase().includes('503') ||\n      errorMessage.toLowerCase().includes('econnrefused')\n    );\n    \n    results.push({\n      json: {\n        workflowId,\n        workflowName,\n        errorMessage,\n        errorNode,\n        executionId,\n        timestamp,\n        retryCount,\n        canRetry,\n        severity: canRetry ? 'warning' : 'error'\n      }\n    });\n  } catch (e) {\n    results.push({\n      json: {\n        workflowId: 'parse-error',\n        workflowName: 'Parse Error Failed',\n        errorMessage: String(e.message || 'Unknown parse error'),\n        errorNode: 'Parse Error',\n        executionId: 'unknown',\n        timestamp: new Date().toISOString(),\n        retryCount: 0,\n        canRetry: false,\n        severity: 'error'\n      }\n    });\n  }\n}\n\nreturn results.length > 0 ? results : [{\n  json: {\n    workflowId: 'no-input',\n    workflowName: 'No Input Data',\n    errorMessage: 'No input items received',\n    errorNode: 'Parse Error',\n    executionId: 'unknown',\n    timestamp: new Date().toISOString(),\n    retryCount: 0,\n    canRetry: false,\n    severity: 'warning'\n  }\n}];"
+      },
+      "id": "parse-error",
+      "name": "Parse Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        450,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "const e = $json; const remedies = {TIMEOUT: 'INCREASE_TIMEOUT', RATE_LIMIT: 'ADD_DELAY', AUTH_FAILED: 'REFRESH_AUTH', MEMORY_ERROR: 'REDUCE_BATCH_SIZE', NETWORK_ERROR: 'RETRY_WITH_BACKOFF'}; return {...e, suggestedAction: remedies[e.errorType] || 'RETRY', status: 'REMEDIATING'};",
+        "jsCode": "// Suggest Action - with defensive handling\ntry {\n  const items = $input.all();\n  const results = [];\n  \n  for (const item of items) {\n    const errorMessage = String(item.json.errorMessage || '').toLowerCase();\n    const canRetry = item.json.canRetry || false;\n    \n    let action = 'log_only';\n    let suggestion = 'No automatic action available.';\n    \n    if (errorMessage.includes('timeout') || errorMessage.includes('rate limit') || errorMessage.includes('429')) {\n      action = canRetry ? 'retry_with_delay' : 'log_and_alert';\n      suggestion = canRetry ? 'Retry after delay (rate limit/timeout detected)' : 'Max retries reached for rate limit issue';\n    } else if (errorMessage.includes('credential') || errorMessage.includes('auth') || errorMessage.includes('401') || errorMessage.includes('403')) {\n      action = 'alert_credential_issue';\n      suggestion = 'Credential or authentication error - manual intervention needed';\n    } else if (errorMessage.includes('not found') || errorMessage.includes('404')) {\n      action = 'alert_config_issue';\n      suggestion = 'Resource not found - check configuration';\n    } else if (canRetry) {\n      action = 'retry';\n      suggestion = 'Generic error - retrying';\n    }\n    \n    results.push({\n      json: {\n        ...item.json,\n        suggestedAction: action,\n        suggestion: suggestion\n      }\n    });\n  }\n  \n  return results;\n} catch (e) {\n  return [{\n    json: {\n      suggestedAction: 'log_only',\n      suggestion: 'Suggest action failed: ' + (e.message || String(e)),\n      error: true\n    }\n  }];\n}"
+      },
+      "id": "suggest-action",
+      "name": "Suggest Action",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        650,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "const e = $json; if (e.retryCount < e.maxRetries) { return {...e, action: 'RETRY', status: 'RETRYING', retryCount: e.retryCount + 1}; } else { return {...e, action: 'ESCALATE', status: 'FAILED_AFTER_RETRIES'}; }",
+        "jsCode": "// Check Retries - with defensive handling\ntry {\n  const items = $input.all();\n  const results = [];\n  \n  for (const item of items) {\n    const retryCount = parseInt(item.json.retryCount || '0', 10) || 0;\n    const maxRetries = 3;\n    const canRetry = retryCount < maxRetries;\n    \n    results.push({\n      json: {\n        ...item.json,\n        retryCount: retryCount,\n        maxRetries: maxRetries,\n        canRetry: canRetry,\n        nextRetryCount: retryCount + 1\n      }\n    });\n  }\n  \n  return results;\n} catch (e) {\n  return [{\n    json: {\n      canRetry: false,\n      retryCount: 0,\n      maxRetries: 3,\n      error: 'Check retries failed: ' + (e.message || String(e))\n    }\n  }];\n}"
+      },
+      "id": "check-retries",
+      "name": "Check Retries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        850,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "responseCode": 200,
+        "responseBody": "={{ $json }}"
+      },
+      "id": "response",
+      "name": "Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://n8n-aimpact.up.railway.app/webhook/7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+        "requestMethod": "POST",
+        "contentType": "application/json",
+        "bodyParametersUi": {
+          "parameter": [
+            {
+              "name": "workflowId",
+              "value": "=FRMvfVNUDvvPFLQG"
+            },
+            {
+              "name": "errorId",
+              "value": "={{ $json.errorId }}"
+            },
+            {
+              "name": "errorType",
+              "value": "={{ $json.errorType }}"
+            },
+            {
+              "name": "severity",
+              "value": "={{ $json.severity }}"
+            },
+            {
+              "name": "status",
+              "value": "={{ $json.status }}"
+            },
+            {
+              "name": "timestamp",
+              "value": "={{ new Date().toISOString() }}"
+            }
+          ]
+        }
+      },
+      "id": "error-logger",
+      "name": "Log Error",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1050,
+        450
+      ]
+    }
+  ],
+  "connections": {
+    "Remediation Trigger": {
+      "main": [
+        [
+          {
+            "node": "Parse Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Error": {
+      "main": [
+        [
+          {
+            "node": "Suggest Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suggest Action": {
+      "main": [
+        [
+          {
+            "node": "Check Retries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Retries": {
+      "main": [
+        [
+          {
+            "node": "Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ],
+      "error": [
+        [
+          {
+            "node": "Log Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Error": {
+      "main": [
+        [
+          {
+            "node": "Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "8b5484ec-1b82-453c-81e2-2f6483ac9bf1",
+  "activeVersionId": "8b5484ec-1b82-453c-81e2-2f6483ac9bf1",
+  "versionCounter": 28,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-01-30T21:37:36.469Z",
+      "createdAt": "2026-01-30T21:37:36.469Z",
+      "role": "workflow:owner",
+      "workflowId": "FRMvfVNUDvvPFLQG",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-23T10:07:51.723Z",
+    "createdAt": "2026-03-23T10:07:51.723Z",
+    "versionId": "8b5484ec-1b82-453c-81e2-2f6483ac9bf1",
+    "workflowId": "FRMvfVNUDvvPFLQG",
+    "nodes": [
+      {
+        "parameters": {
+          "path": "remediate",
+          "httpMethod": "POST",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "id": "trigger",
+        "name": "Remediation Trigger",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          250,
+          300
+        ],
+        "webhookId": "remediate"
+      },
+      {
+        "parameters": {
+          "functionCode": "const e = $input.first().json; return {errorId: e.errorId, workflowId: e.workflowId, errorType: e.errorType, severity: e.severity || 'MEDIUM', retryCount: e.retryCount || 0, maxRetries: 3, backoffDelay: Math.pow(2, e.retryCount || 0) * 1000};",
+          "jsCode": "// Parse Error - bulletproof version\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  try {\n    const body = item.json.body || item.json;\n    \n    const workflowId = String(body.workflowId || body.workflow_id || 'unknown');\n    const workflowName = String(body.workflowName || body.workflow_name || 'unknown');\n    const errorMessage = String(body.errorMessage || body.error_message || body.error || 'No error message');\n    const errorNode = String(body.errorNode || body.error_node || body.node || 'unknown');\n    const executionId = String(body.executionId || body.execution_id || 'unknown');\n    const timestamp = String(body.timestamp || new Date().toISOString());\n    const retryCount = parseInt(body.retryCount || body.retry_count || '0', 10) || 0;\n    \n    const canRetry = (\n      errorMessage.toLowerCase().includes('timeout') ||\n      errorMessage.toLowerCase().includes('rate limit') ||\n      errorMessage.toLowerCase().includes('429') ||\n      errorMessage.toLowerCase().includes('503') ||\n      errorMessage.toLowerCase().includes('econnrefused')\n    );\n    \n    results.push({\n      json: {\n        workflowId,\n        workflowName,\n        errorMessage,\n        errorNode,\n        executionId,\n        timestamp,\n        retryCount,\n        canRetry,\n        severity: canRetry ? 'warning' : 'error'\n      }\n    });\n  } catch (e) {\n    results.push({\n      json: {\n        workflowId: 'parse-error',\n        workflowName: 'Parse Error Failed',\n        errorMessage: String(e.message || 'Unknown parse error'),\n        errorNode: 'Parse Error',\n        executionId: 'unknown',\n        timestamp: new Date().toISOString(),\n        retryCount: 0,\n        canRetry: false,\n        severity: 'error'\n      }\n    });\n  }\n}\n\nreturn results.length > 0 ? results : [{\n  json: {\n    workflowId: 'no-input',\n    workflowName: 'No Input Data',\n    errorMessage: 'No input items received',\n    errorNode: 'Parse Error',\n    executionId: 'unknown',\n    timestamp: new Date().toISOString(),\n    retryCount: 0,\n    canRetry: false,\n    severity: 'warning'\n  }\n}];"
+        },
+        "id": "parse-error",
+        "name": "Parse Error",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          450,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "functionCode": "const e = $json; const remedies = {TIMEOUT: 'INCREASE_TIMEOUT', RATE_LIMIT: 'ADD_DELAY', AUTH_FAILED: 'REFRESH_AUTH', MEMORY_ERROR: 'REDUCE_BATCH_SIZE', NETWORK_ERROR: 'RETRY_WITH_BACKOFF'}; return {...e, suggestedAction: remedies[e.errorType] || 'RETRY', status: 'REMEDIATING'};",
+          "jsCode": "// Suggest Action - with defensive handling\ntry {\n  const items = $input.all();\n  const results = [];\n  \n  for (const item of items) {\n    const errorMessage = String(item.json.errorMessage || '').toLowerCase();\n    const canRetry = item.json.canRetry || false;\n    \n    let action = 'log_only';\n    let suggestion = 'No automatic action available.';\n    \n    if (errorMessage.includes('timeout') || errorMessage.includes('rate limit') || errorMessage.includes('429')) {\n      action = canRetry ? 'retry_with_delay' : 'log_and_alert';\n      suggestion = canRetry ? 'Retry after delay (rate limit/timeout detected)' : 'Max retries reached for rate limit issue';\n    } else if (errorMessage.includes('credential') || errorMessage.includes('auth') || errorMessage.includes('401') || errorMessage.includes('403')) {\n      action = 'alert_credential_issue';\n      suggestion = 'Credential or authentication error - manual intervention needed';\n    } else if (errorMessage.includes('not found') || errorMessage.includes('404')) {\n      action = 'alert_config_issue';\n      suggestion = 'Resource not found - check configuration';\n    } else if (canRetry) {\n      action = 'retry';\n      suggestion = 'Generic error - retrying';\n    }\n    \n    results.push({\n      json: {\n        ...item.json,\n        suggestedAction: action,\n        suggestion: suggestion\n      }\n    });\n  }\n  \n  return results;\n} catch (e) {\n  return [{\n    json: {\n      suggestedAction: 'log_only',\n      suggestion: 'Suggest action failed: ' + (e.message || String(e)),\n      error: true\n    }\n  }];\n}"
+        },
+        "id": "suggest-action",
+        "name": "Suggest Action",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          650,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "functionCode": "const e = $json; if (e.retryCount < e.maxRetries) { return {...e, action: 'RETRY', status: 'RETRYING', retryCount: e.retryCount + 1}; } else { return {...e, action: 'ESCALATE', status: 'FAILED_AFTER_RETRIES'}; }",
+          "jsCode": "// Check Retries - with defensive handling\ntry {\n  const items = $input.all();\n  const results = [];\n  \n  for (const item of items) {\n    const retryCount = parseInt(item.json.retryCount || '0', 10) || 0;\n    const maxRetries = 3;\n    const canRetry = retryCount < maxRetries;\n    \n    results.push({\n      json: {\n        ...item.json,\n        retryCount: retryCount,\n        maxRetries: maxRetries,\n        canRetry: canRetry,\n        nextRetryCount: retryCount + 1\n      }\n    });\n  }\n  \n  return results;\n} catch (e) {\n  return [{\n    json: {\n      canRetry: false,\n      retryCount: 0,\n      maxRetries: 3,\n      error: 'Check retries failed: ' + (e.message || String(e))\n    }\n  }];\n}"
+        },
+        "id": "check-retries",
+        "name": "Check Retries",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          850,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "responseCode": 200,
+          "responseBody": "={{ $json }}"
+        },
+        "id": "response",
+        "name": "Response",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1,
+        "position": [
+          1250,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "url": "https://n8n-aimpact.up.railway.app/webhook/7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+          "requestMethod": "POST",
+          "contentType": "application/json",
+          "bodyParametersUi": {
+            "parameter": [
+              {
+                "name": "workflowId",
+                "value": "=FRMvfVNUDvvPFLQG"
+              },
+              {
+                "name": "errorId",
+                "value": "={{ $json.errorId }}"
+              },
+              {
+                "name": "errorType",
+                "value": "={{ $json.errorType }}"
+              },
+              {
+                "name": "severity",
+                "value": "={{ $json.severity }}"
+              },
+              {
+                "name": "status",
+                "value": "={{ $json.status }}"
+              },
+              {
+                "name": "timestamp",
+                "value": "={{ new Date().toISOString() }}"
+              }
+            ]
+          }
+        },
+        "id": "error-logger",
+        "name": "Log Error",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.1,
+        "position": [
+          1050,
+          450
+        ]
+      }
+    ],
+    "connections": {
+      "Remediation Trigger": {
+        "main": [
+          [
+            {
+              "node": "Parse Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse Error": {
+        "main": [
+          [
+            {
+              "node": "Suggest Action",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Suggest Action": {
+        "main": [
+          [
+            {
+              "node": "Check Retries",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Check Retries": {
+        "main": [
+          [
+            {
+              "node": "Response",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ],
+        "error": [
+          [
+            {
+              "node": "Log Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Log Error": {
+        "main": [
+          [
+            {
+              "node": "Response",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-23T10:07:51.878Z",
+        "id": 578,
+        "workflowId": "FRMvfVNUDvvPFLQG",
+        "versionId": "8b5484ec-1b82-453c-81e2-2f6483ac9bf1",
+        "event": "deactivated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-23T10:07:51.967Z",
+        "id": 579,
+        "workflowId": "FRMvfVNUDvvPFLQG",
+        "versionId": "8b5484ec-1b82-453c-81e2-2f6483ac9bf1",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "updatedAt": "2026-01-31T03:51:33.858Z",
+  "createdAt": "2026-01-30T21:30:17.738Z",
+  "id": "08dVq1UV6gipPW6M",
+  "name": "\ud83c\udfbc Orchestration Master - Workflow Coordinator",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "orchestrate",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Orchestration Trigger",
+      "type": "@n8n/n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "const request = $input.first().json; return { requestId: request.requestId || 'orch-' + Date.now(), workflows: request.workflows || [], status: 'PLANNED', startTime: new Date().toISOString() };"
+      },
+      "id": "parse-request",
+      "name": "Parse Request",
+      "type": "@n8n/n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        450,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "return { ...$json, status: 'EXECUTING', executionResults: [] };"
+      },
+      "id": "execute-workflows",
+      "name": "Execute Workflows",
+      "type": "@n8n/n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        650,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "return { ...$json, status: 'COMPLETED', endTime: new Date().toISOString() };"
+      },
+      "id": "finalize",
+      "name": "Finalize",
+      "type": "@n8n/n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        850,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "webhook-trigger": {
+      "main": [
+        [
+          {
+            "node": "parse-request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "parse-request": {
+      "main": [
+        [
+          {
+            "node": "execute-workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "execute-workflows": {
+      "main": [
+        [
+          {
+            "node": "finalize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "4c932c78-b344-486a-9fbd-fc5670d7bc42",
+  "activeVersionId": null,
+  "versionCounter": 3,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-01-30T21:30:17.738Z",
+      "createdAt": "2026-01-30T21:30:17.738Z",
+      "role": "workflow:owner",
+      "workflowId": "08dVq1UV6gipPW6M",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

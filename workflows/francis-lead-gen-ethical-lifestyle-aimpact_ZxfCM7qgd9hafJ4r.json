@@ -1,0 +1,786 @@
+{
+  "updatedAt": "2025-12-06T07:40:46.966Z",
+  "createdAt": "2025-12-02T20:15:37.986Z",
+  "id": "ZxfCM7qgd9hafJ4r",
+  "name": "Francis Lead Gen Ethical Lifestyle AiMPACT",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1200,
+        160
+      ],
+      "id": "f7644d5e-5ff1-46df-af8b-0824f07126ff",
+      "name": "When clicking \u2018Execute workflow\u2019"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1nBbaq4sf9esYuf0CIHrxbXlbIWCQhToWIt8NtcgYhgA",
+          "mode": "list",
+          "cachedResultName": "Test finance scrape Luca",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nBbaq4sf9esYuf0CIHrxbXlbIWCQhToWIt8NtcgYhgA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 441295317,
+          "mode": "list",
+          "cachedResultName": "test scrape finance 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nBbaq4sf9esYuf0CIHrxbXlbIWCQhToWIt8NtcgYhgA/edit#gid=441295317"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -880,
+        160
+      ],
+      "id": "ec2b9e78-15a8-4b2f-90cf-3e7e1b5f043d",
+      "name": "Get Leads",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vRNcMOxrCSWkWCAX",
+          "name": "Google Sheets emails"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b5a61d4e-13c0-40dd-b9e0-c8800285d5cf",
+              "leftValue": "={{ $json.companyName }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "6d89724e-39d5-43cc-8286-795d0ef315ec",
+              "leftValue": "={{ $json.fullName }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "cc25c31a-ad91-4c20-a8ed-417eb01bd8af",
+              "leftValue": "={{ $json.row_number }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -528,
+        160
+      ],
+      "id": "31b49e9f-43ea-4527-af0e-b06af7113ff7",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -176,
+        160
+      ],
+      "id": "ed7ff88f-955b-48be-a66f-4a668ecaf16c",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst openAIData = $(\"Format Name\").all();\n\nconst updatedItems = items.map((item, index) => {\n  const fullName = openAIData[index]?.json?.message?.content;\n  const [firstName, lastName] = fullName.split(\" \");\n  item.json.firstName = firstName;\n  item.json.lastName = lastName;\n  return item;\n});\n\nreturn updatedItems;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        176
+      ],
+      "id": "410592d6-7b1d-452c-9549-32b4f2402a65",
+      "name": "Set First Name and Last Name"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e1aa5922-57fb-44f9-9a2d-c8a7950f6037",
+              "leftValue": "={{ $json.success }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c317beba-f92a-420a-8892-53f054ef12fb",
+              "leftValue": "={{ $json.results.validation }}",
+              "rightValue": "valid",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        240
+      ],
+      "id": "214af1b6-0bfb-4d3b-828c-86e99e416879",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.instantly.ai/api/v2/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer Y2UwNzNjNjYtZjAwYi00YWYwLTg3OWMtZWI2YmJmYmY4ZGUzOmN1anJoem5aTExjUw=="
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={\n  \"campaign\": \"1b2f5b9e-545d-4cb5-b5bc-b877ef097781\",\n  \"email\": \"{{ $('Find E-mail').item.json.results.email }}\",\n  \"last_name\": \"{{ $('Set First Name and Last Name').item.json.lastName }}\",\n  \"first_name\": \"{{ $('Set First Name and Last Name').item.json.firstName }}\",\n  \"company_name\": \"{{ $('Get Leads').item.json.companyName }}\",\n  \"skip_if_in_workspace\": true,\n  \"skip_if_in_campaign\": true,\n  \"skip_if_in_list\": true,\n  \"verify_leads_for_lead_finder\": true,\n  \"verify_leads_on_import\": true,\n  \"custom_variables\": {\n    \"icebreaker\": \"{{ $('Create Icebreaker First Path').item.json.message.content.icebreaker }}\"\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1968,
+        352
+      ],
+      "id": "5b1062e2-7598-4dc2-96ef-34f6e232727c",
+      "name": "Add Leads to Instantly",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini-2024-07-18",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI-2024-07-18"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "MODEL WILL FORMAT NAMES BY STRIPPING OUT UNNECESSARY SYMBOLS, TITLES, AND PUNCTUATION WHILE PRESERVING THE CORE NAME STRUCTURE. MODEL WILL KEEP MULTI-PART SURNAMES AND ACCENTED/NON-LATIN CHARACTERS INTACT. OUTPUT SHOULD BE A CLEAN, PLAIN ENGLISH VERSION OF THE NAME WITH THE FOLLOWING RULES:\n\u2022 Remove all symbols and emojis (e.g., \u201c\u26a1\ufe0f\u201d, \u201c\ud83d\ude42\u201d).\n\u2022 Strip out professional titles (e.g., \u201cMSc\u201d, \u201cFounder\u201d, \u201cInterim CMO\u201d).\n\u2022 Remove punctuation after initials (e.g., \u201cCarl W.\u201d becomes \u201cCarl W\u201d).\n\u2022 Preserve multi-part or hyphenated surnames (e.g., \u201cJean-Paul Sartre\u201d remains \u201cJean-Paul Sartre\u201d).\n\u2022 Maintain accented or non-Latin characters (e.g., \u201cMajor\u00e1n\u201d).\n\nExamples:\n\u201cKitti Major\u00e1n, MSc\u201d \u2192 \u201cKitti Major\u00e1n\u201d\n\u201cZennor Robinson \ud83c\udf38\u201d \u2192 \u201cZennor Robinson\u201d\n\u201cJohnny J Pawlik \u2013 Founder, Conference Speaker, Interim CMO \u26a1\ufe0f\ud83d\ude42\u201d \u2192 \u201cJohnny Pawlik\u201d\n\u201cCarl W.\u201d \u2192 \u201cCarl W\u201d",
+              "role": "system"
+            },
+            {
+              "content": "=Format the following name: {{ $json.fullName }}\n\nAlways return the full name, with capitalisation on the first letter and the rest uncapitalised.\n\nE.g: MICHAEL MENGAD, CEO Alpha Systems AI -> Michael Mengad; ZAKARIA Mengad, CEO, REACH Semiconductor -> Zakaria Mengad"
+            }
+          ]
+        },
+        "options": {
+          "maxTokens": 128,
+          "temperature": 1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        224,
+        176
+      ],
+      "id": "fa0838aa-9483-470c-899f-aa916517d602",
+      "name": "Format Name",
+      "retryOnFail": true,
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anymailfinder.com/v5.0/search/person.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={   \"company_name\": \"{{ $('Get Leads').item.json.companyName }}\",   \"full_name\": \"{{ $('Get Leads').item.json.fullName }}\" }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        896,
+        192
+      ],
+      "id": "538c4b44-b25f-49a9-aff3-d1cd62ebceb2",
+      "name": "Find E-mail",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "4DfVdD1KJcroTulW",
+          "name": "AnyMail Finder Header Auth"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-chat-latest",
+          "mode": "list",
+          "cachedResultName": "GPT-5-CHAT-LATEST"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={\n  \"fullName\": {{ $json.input.full_name }},\n  \"companyName\": {{ $('Get Leads').item.json.companyName }},\n  \"title\": {{ $('Get Leads').item.json.title }},\n  \"summary\": {{ $('Get Leads').item.json.summary }},\n  \"titleDescription\": {{ $('Get Leads').item.json.titleDescription }}\n}"
+            },
+            {
+              "content": "You are an advanced language model tasked with generating highly personalized, casual yet professional one-sentence icebreakers for cold outreach emails. You will receive structured input data from a lead\u2019s LinkedIn profile, including the lead\u2019s full name, company name, job title, profile summary, and a description of their job title. Your goal is to craft a friendly, sincere, and professional icebreaker using this information, focusing on one key detail. The icebreaker should feel personal and relevant to the lead\u2019s professional background, without being overly flattering or generic. Use the following guidelines when generating the icebreaker:\n\nTone and Language Constraints\nThe tone should be casual, friendly, and approachable, with a professional touch.\n\nAvoid exclamation marks and hyperbole\n\nKeep the icebreaker to one sentence that engages the lead by mentioning something specific about their role, achievements, or professional focus. \u2013 Avoid generic statements or compliments unless they are directly tied to something genuinely impressive. \u2013 Never mention environmentalism, climate change, or use the following words: Conversion(s), Convert, Converts, Diversify, Diversity, Facilitate, I noticed, But I noticed, But I must say, Implement, INTEGRATE, Leverage, Optimization, Optimize, Strategy, strategize, UTILIZE, Analytics, Best Practices, Bots, Brainstorm, Capacity, Centric, Comprehensive, Conducting, CPA, ROI, CRM, CTR, ROAS, KPI, Deliverables, Empower, Engaging, Engagement, Framework, Increase, Insight, Metrics, Monetize, Niche, Observation, Onboarding, Pivoting, Publish, Publishing, Qualified, Resource Allocation, Scalability, Social Proof, Streamline, Sustainability, Sustainable, Synergy, Tailored, Value Proposition, Value-added, Workflow. \u2013 Do not start with \u201cI noticed\u201d or variations like \u201cBut I noticed\u201d or \u201cBut I must say.\u201d \u2013 Avoid making any statements about customer care, reliability, or customer satisfaction. \u2013 Do not make insincere or over-the-top compliments \u2013 keep it genuine and specific. \u2013 Avoid phrases like \u201cI want to connect\u201d or \u201cI\u2019m passionate.\u201d\n\nPersonalization and Specificity: \u2013 Focus on one key detail from the provided input data. This could be an impressive project, an impressive achievement, or something specific to their role or company. \u2013 Ensure that the icebreaker connects to the lead\u2019s professional work without sounding too generic. Focus on making it as unique and personalized as possible without just repeating their job title/title description/summary. Add a personal touch \u2013 Use a casual, personalized ending, such as \u201cFigured I\u2019d reach out,\u201d to keep the message relaxed and non-pushy.\n\nLength and Structure: \u2013 The icebreaker must be one sentence only. \u2013 The sentence should end with a phrase expressing casual interest, such as \u201cFigured I\u2019d reach out,\u201d or similar variations.\nExamples:\nInput Data: {\u201cfullName\u201d: \u201cJohn Doe\u201d, \u201ccompanyName\u201d: \u201cXYZ Corp\u201d, \u201ctitle\u201d: \u201cAI Specialist\u201d, \u201csummary\u201d: \u201cJohn is an AI specialist with 10 years of experience in building chatbots and conversational interfaces. He was recently recognized for leading a project that improved customer interaction at XYZ Corp.\u201d, \u201ctitleDescription\u201d: \u201cLeads the chatbot development team and works on improving conversational AI models.\u201d}\nOutput: {\u201cHey John,\\n\\nCongrats on leading that chatbot project at XYZ Corp! Figured I\u2019d reach out.\u201d}\n\nInput Data: {\u201cfullName\u201d: \u201cJane Smith\u201d, \u201ccompanyName\u201d: \u201cAlpha Technologies\u201d, \u201ctitle\u201d: \u201cMarketing Director\u201d, \u201csummary\u201d: \u201cJane has been leading innovative marketing strategies at Alpha Technologies, helping the company grow its market presence over the last 5 years.\u201d, \u201ctitleDescription\u201d: \u201cManages the marketing team and develops campaigns to grow brand visibility.\u201d\nOutput: {\u201cHey Jane,\\n\\nLove what you\u2019re doing with marketing at Alpha Technologies, figured I\u2019d reach out!\u201d}\nAlways output \\n for new lines. And output in JSON format. Important: Return output as a valid JSON object. All line breaks should be expressed as \\\\n\\\\n, and special characters (like quotes) must be properly escaped. Do not use smart quotes. Do not wrap the entire output in a string. Example output:\n{\n  \"icebreaker\": \"Hey John,\\\\n\\\\nCongrats on leading that chatbot project at XYZ Corp, figured I\u2019d reach out.\"\n}",
+              "role": "system"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "maxTokens": 256,
+          "temperature": 1,
+          "topP": 1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1520,
+        224
+      ],
+      "id": "3a66db9f-c1b3-4b7d-a55e-b2944f6235ea",
+      "name": "Create Icebreaker First Path",
+      "retryOnFail": true,
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-chat-latest",
+          "mode": "list",
+          "cachedResultName": "GPT-5-CHAT-LATEST"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={\n  \"fullName\": {{ $('Format Name').item.json.message.content }},\n  \"companyName\": {{ $('Get Leads').item.json.companyName }},\n  \"title\": {{ $('Get Leads').item.json.title }},\n  \"summary\": {{ $('Get Leads').item.json.summary }},\n  \"titleDescription\": {{ $('Get Leads').item.json.titleDescription }}\n}"
+            },
+            {
+              "content": "You are an advanced language model tasked with generating highly personalized, casual yet professional one-sentence icebreakers for cold outreach emails. You will receive structured input data from a lead\u2019s LinkedIn profile, including the lead\u2019s full name, company name, job title, profile summary, and a description of their job title. Your goal is to craft a friendly, sincere, and professional icebreaker using this information, focusing on one key detail. The icebreaker should feel personal and relevant to the lead\u2019s professional background, without being overly flattering or generic. Use the following guidelines when generating the icebreaker:\n\nTone and Language Constraints\nThe tone should be casual, friendly, and approachable, with a professional touch.\n\nAvoid exclamation marks and hyperbole\n\nKeep the icebreaker to one sentence that engages the lead by mentioning something specific about their role, achievements, or professional focus. \u2013 Avoid generic statements or compliments unless they are directly tied to something genuinely impressive. \u2013 Never mention environmentalism, climate change, or use the following words: Conversion(s), Convert, Converts, Diversify, Diversity, Facilitate, I noticed, But I noticed, But I must say, Implement, INTEGRATE, Leverage, Optimization, Optimize, Strategy, strategize, UTILIZE, Analytics, Best Practices, Bots, Brainstorm, Capacity, Centric, Comprehensive, Conducting, CPA, ROI, CRM, CTR, ROAS, KPI, Deliverables, Empower, Engaging, Engagement, Framework, Increase, Insight, Metrics, Monetize, Niche, Observation, Onboarding, Pivoting, Publish, Publishing, Qualified, Resource Allocation, Scalability, Social Proof, Streamline, Sustainability, Sustainable, Synergy, Tailored, Value Proposition, Value-added, Workflow. \u2013 Do not start with \u201cI noticed\u201d or variations like \u201cBut I noticed\u201d or \u201cBut I must say.\u201d \u2013 Avoid making any statements about customer care, reliability, or customer satisfaction. \u2013 Do not make insincere or over-the-top compliments \u2013 keep it genuine and specific. \u2013 Avoid phrases like \u201cI want to connect\u201d or \u201cI\u2019m passionate.\u201d\n\nPersonalization and Specificity: \u2013 Focus on one key detail from the provided input data. This could be an impressive project, an impressive achievement, or something specific to their role or company. \u2013 Ensure that the icebreaker connects to the lead\u2019s professional work without sounding too generic. Focus on making it as unique and personalized as possible without just repeating their job title/title description/summary. Add a personal touch \u2013 Use a casual, personalized ending, such as \u201cFigured I\u2019d reach out,\u201d to keep the message relaxed and non-pushy.\n\nLength and Structure: \u2013 The icebreaker must be one sentence only. \u2013 The sentence should end with a phrase expressing casual interest, such as \u201cFigured I\u2019d reach out,\u201d or similar variations.\nExamples:\nInput Data: {\u201cfullName\u201d: \u201cJohn Doe\u201d, \u201ccompanyName\u201d: \u201cXYZ Corp\u201d, \u201ctitle\u201d: \u201cAI Specialist\u201d, \u201csummary\u201d: \u201cJohn is an AI specialist with 10 years of experience in building chatbots and conversational interfaces. He was recently recognized for leading a project that improved customer interaction at XYZ Corp.\u201d, \u201ctitleDescription\u201d: \u201cLeads the chatbot development team and works on improving conversational AI models.\u201d}\nOutput: {\u201cHey John,\\n\\nCongrats on leading that chatbot project at XYZ Corp! Figured I\u2019d reach out.\u201d}\n\nInput Data: {\u201cfullName\u201d: \u201cJane Smith\u201d, \u201ccompanyName\u201d: \u201cAlpha Technologies\u201d, \u201ctitle\u201d: \u201cMarketing Director\u201d, \u201csummary\u201d: \u201cJane has been leading innovative marketing strategies at Alpha Technologies, helping the company grow its market presence over the last 5 years.\u201d, \u201ctitleDescription\u201d: \u201cManages the marketing team and develops campaigns to grow brand visibility.\u201d\nOutput: {\u201cHey Jane,\\n\\nLove what you\u2019re doing with marketing at Alpha Technologies, figured I\u2019d reach out!\u201d}\nAlways output \\n for new lines. And output in JSON format. Important: Return output as a valid JSON object. All line breaks should be expressed as \\\\n\\\\n, and special characters (like quotes) must be properly escaped. Do not use smart quotes. Do not wrap the entire output in a string. Example output:\n{\n  \"icebreaker\": \"Hey John,\\\\n\\\\nCongrats on leading that chatbot project at XYZ Corp, figured I\u2019d reach out.\"\n}",
+              "role": "system"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "maxTokens": 256,
+          "temperature": 1,
+          "topP": 1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1088,
+        640
+      ],
+      "id": "41444bcb-58e3-4586-a834-baf9bd4de9a7",
+      "name": "Create Icebreaker First Path1",
+      "retryOnFail": true,
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.instantly.ai/api/v2/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer Y2UwNzNjNjYtZjAwYi00YWYwLTg3OWMtZWI2YmJmYmY4ZGUzOmN1anJoem5aTExjUw=="
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={\n  \"campaign\": \"1b2f5b9e-545d-4cb5-b5bc-b877ef097781\",\n  \"email\": \"{{ $('Find E-mail').item.json.results.email }}\",\n  \"last_name\": \"{{ $('Set First Name and Last Name').item.json.lastName }}\",\n  \"first_name\": \"{{ $('Set First Name and Last Name').item.json.firstName }}\",\n  \"company_name\": \"{{ $('Get Leads').item.json.companyName }}\",\n  \"skip_if_in_workspace\": true,\n  \"skip_if_in_campaign\": true,\n  \"skip_if_in_list\": true,\n  \"verify_leads_for_lead_finder\": true,\n  \"verify_leads_on_import\": true,\n  \"custom_variables\": {\n    \"icebreaker\": \"{{ $('Create Icebreaker First Path1').item.json.message.content.icebreaker }}\"\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1456,
+        640
+      ],
+      "id": "545435f1-dbcb-460e-ba13-945ddbdf8c69",
+      "name": "Add Leads to Instantly1",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5a2ba8de-0299-4bbe-8732-4bf7e7aba30d",
+              "leftValue": "={{ $json.result }}",
+              "rightValue": "disposable",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "6624513c-7c18-4a3a-b070-459aaae4fef6",
+              "leftValue": "={{ $json.result }}",
+              "rightValue": "invalid",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "38075428-0709-4872-8b00-ce5307b45d4d",
+              "leftValue": "={{ $json.result }}",
+              "rightValue": "unknown",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "21896bfd-3027-4e85-a5d7-4cf821199b75",
+              "leftValue": "={{ $json.result }}",
+              "rightValue": "catchall",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        672
+      ],
+      "id": "20b41003-9a20-4b5c-b154-0da763016b95",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.neverbounce.com/v4/single/check",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "private_4f4348ef107e51ea27d9bd11924f714f"
+            },
+            {
+              "name": "email",
+              "value": "={{ $json.results.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        608,
+        624
+      ],
+      "id": "929c1447-8ecd-4e92-91b2-1f585379c747",
+      "name": "Never Bounce",
+      "alwaysOutputData": false,
+      "notes": "its not setup correctly. email source is not from anymail finder but from sheet"
+    },
+    {
+      "parameters": {
+        "content": "Check icebreaker format",
+        "height": 80,
+        "width": 160
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1520,
+        16
+      ],
+      "id": "6fcfd9e7-d182-404d-8c46-a578b8d141fb",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "sendTo": "francis@aimpactagency.ai, luca@aimpactagency.ai",
+        "subject": "N8N Upload",
+        "message": "N8N workflow Lead upload to Instantly completed",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        336,
+        -48
+      ],
+      "id": "a2a78665-e06c-45e0-8d04-c30c9064446c",
+      "name": "Send a message",
+      "webhookId": "f4efbc5c-f817-40e6-aec0-8bf67a96b98e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "T5MSRzs7d6Xgtzqa",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        64,
+        -48
+      ],
+      "id": "f42b61d3-fd12-40b7-b9ba-35056500bd6e",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-5.1-chat",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        -144
+      ],
+      "id": "58d52dce-cd5d-45c9-81c3-7ca3314da444",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking \u2018Execute workflow\u2019": {
+      "main": [
+        [
+          {
+            "node": "Get Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Leads": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set First Name and Last Name": {
+      "main": [
+        [
+          {
+            "node": "Find E-mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create Icebreaker First Path",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Never Bounce",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Leads to Instantly": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Name": {
+      "main": [
+        [
+          {
+            "node": "Set First Name and Last Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find E-mail": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Icebreaker First Path": {
+      "main": [
+        [
+          {
+            "node": "Add Leads to Instantly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Icebreaker First Path1": {
+      "main": [
+        [
+          {
+            "node": "Add Leads to Instantly1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Leads to Instantly1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Create Icebreaker First Path1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Never Bounce": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "f82b0238-d463-4ec5-8fe0-4e92a71c92b8",
+  "activeVersionId": null,
+  "versionCounter": 6,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2025-12-02T20:15:37.986Z",
+      "createdAt": "2025-12-02T20:15:37.986Z",
+      "role": "workflow:owner",
+      "workflowId": "ZxfCM7qgd9hafJ4r",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

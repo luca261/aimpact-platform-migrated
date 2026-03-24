@@ -1,0 +1,421 @@
+{
+  "updatedAt": "2026-03-24T07:55:43.646Z",
+  "createdAt": "2026-03-24T07:52:38.284Z",
+  "id": "V8MUKbrjxZG8M9y9",
+  "name": "Vision / Image Analysis",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vision-analysis",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-vision",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        250,
+        300
+      ],
+      "webhookId": "vision-analysis-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build the Ollama vision API request body\nconst body = $input.first().json.body;\nconst imageUrl = body.image_url;\nconst question = body.question || \"Describe this image in detail\";\n\nconst systemPrompt = \"You are an advanced vision analysis AI. When given an image, provide a detailed structured JSON response:\\n\\n{\\n  \\\"description\\\": \\\"A detailed description of the image\\\",\\n  \\\"objects_detected\\\": [\\n    {\\\"object\\\": \\\"name\\\", \\\"confidence\\\": \\\"high|medium|low\\\", \\\"location\\\": \\\"description of where in image\\\"}\\n  ],\\n  \\\"scene\\\": {\\n    \\\"type\\\": \\\"indoor|outdoor|abstract|other\\\",\\n    \\\"setting\\\": \\\"description of the setting\\\",\\n    \\\"lighting\\\": \\\"description of lighting conditions\\\",\\n    \\\"mood\\\": \\\"description of the visual mood\\\"\\n  },\\n  \\\"activities\\\": [\\\"list of activities or actions visible\\\"],\\n  \\\"colors_dominant\\\": [\\\"list of dominant colors\\\"],\\n  \\\"text_visible\\\": \\\"any text visible in the image or null\\\",\\n  \\\"answer\\\": \\\"Direct answer to the user's specific question about the image\\\",\\n  \\\"additional_observations\\\": \\\"Any other notable details\\\"\\n}\\n\\nIMPORTANT: Return ONLY valid JSON. No markdown, no code fences.\";\n\nconst requestBody = {\n  model: \"qwen3-vl:235b\",\n  messages: [\n    {\n      role: \"system\",\n      content: systemPrompt\n    },\n    {\n      role: \"user\",\n      content: [\n        { type: \"text\", text: question },\n        { type: \"image_url\", image_url: { url: imageUrl } }\n      ]\n    }\n  ],\n  temperature: 0.3,\n  max_tokens: 4096\n};\n\nreturn [{ json: { requestBody: requestBody } }];"
+      },
+      "id": "code-build-vision-body",
+      "name": "Build Request Body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ollama.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.requestBody) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "http-ollama-vision",
+      "name": "Call Ollama - Vision",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        750,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fdlXSyDYlXmtnESP",
+          "name": "Ollama Cloud API"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the Ollama vision response\ntry {\n  const ollamaResponse = $input.first().json;\n  const content = ollamaResponse.choices[0].message.content;\n\n  let parsed;\n  try {\n    const cleaned = content.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n    parsed = JSON.parse(cleaned);\n  } catch (e) {\n    parsed = {\n      raw_response: content,\n      parse_error: \"Could not parse as structured JSON\"\n    };\n  }\n\n  return [{\n    json: {\n      success: true,\n      analysis: parsed,\n      model: ollamaResponse.model || \"qwen3-vl:235b\",\n      usage: ollamaResponse.usage || {}\n    }\n  }];\n} catch (error) {\n  return [{\n    json: {\n      success: false,\n      error: error.message,\n      raw: $input.first().json\n    }\n  }];\n}"
+      },
+      "id": "code-parse-vision",
+      "name": "Parse Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "respond-vision",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({success: false, error: \"Vision API call failed\", details: $json}) }}",
+        "options": {
+          "responseCode": 500,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "respond-vision-error",
+      "name": "Error Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1000,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Build Request Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Request Body": {
+      "main": [
+        [
+          {
+            "node": "Call Ollama - Vision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Ollama - Vision": {
+      "main": [
+        [
+          {
+            "node": "Parse Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "212b939e-ff18-4b30-925d-334aff4d3008",
+  "activeVersionId": "212b939e-ff18-4b30-925d-334aff4d3008",
+  "versionCounter": 6,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-03-24T07:52:38.284Z",
+      "createdAt": "2026-03-24T07:52:38.284Z",
+      "role": "workflow:owner",
+      "workflowId": "V8MUKbrjxZG8M9y9",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-24T07:55:43.651Z",
+    "createdAt": "2026-03-24T07:55:43.651Z",
+    "versionId": "212b939e-ff18-4b30-925d-334aff4d3008",
+    "workflowId": "V8MUKbrjxZG8M9y9",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "vision-analysis",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "id": "webhook-vision",
+        "name": "Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          250,
+          300
+        ],
+        "webhookId": "vision-analysis-webhook"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Build the Ollama vision API request body\nconst body = $input.first().json.body;\nconst imageUrl = body.image_url;\nconst question = body.question || \"Describe this image in detail\";\n\nconst systemPrompt = \"You are an advanced vision analysis AI. When given an image, provide a detailed structured JSON response:\\n\\n{\\n  \\\"description\\\": \\\"A detailed description of the image\\\",\\n  \\\"objects_detected\\\": [\\n    {\\\"object\\\": \\\"name\\\", \\\"confidence\\\": \\\"high|medium|low\\\", \\\"location\\\": \\\"description of where in image\\\"}\\n  ],\\n  \\\"scene\\\": {\\n    \\\"type\\\": \\\"indoor|outdoor|abstract|other\\\",\\n    \\\"setting\\\": \\\"description of the setting\\\",\\n    \\\"lighting\\\": \\\"description of lighting conditions\\\",\\n    \\\"mood\\\": \\\"description of the visual mood\\\"\\n  },\\n  \\\"activities\\\": [\\\"list of activities or actions visible\\\"],\\n  \\\"colors_dominant\\\": [\\\"list of dominant colors\\\"],\\n  \\\"text_visible\\\": \\\"any text visible in the image or null\\\",\\n  \\\"answer\\\": \\\"Direct answer to the user's specific question about the image\\\",\\n  \\\"additional_observations\\\": \\\"Any other notable details\\\"\\n}\\n\\nIMPORTANT: Return ONLY valid JSON. No markdown, no code fences.\";\n\nconst requestBody = {\n  model: \"qwen3-vl:235b\",\n  messages: [\n    {\n      role: \"system\",\n      content: systemPrompt\n    },\n    {\n      role: \"user\",\n      content: [\n        { type: \"text\", text: question },\n        { type: \"image_url\", image_url: { url: imageUrl } }\n      ]\n    }\n  ],\n  temperature: 0.3,\n  max_tokens: 4096\n};\n\nreturn [{ json: { requestBody: requestBody } }];"
+        },
+        "id": "code-build-vision-body",
+        "name": "Build Request Body",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          500,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://ollama.com/v1/chat/completions",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify($json.requestBody) }}",
+          "options": {
+            "timeout": 180000
+          }
+        },
+        "id": "http-ollama-vision",
+        "name": "Call Ollama - Vision",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          750,
+          300
+        ],
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "fdlXSyDYlXmtnESP",
+            "name": "Ollama Cloud API"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Parse the Ollama vision response\ntry {\n  const ollamaResponse = $input.first().json;\n  const content = ollamaResponse.choices[0].message.content;\n\n  let parsed;\n  try {\n    const cleaned = content.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n    parsed = JSON.parse(cleaned);\n  } catch (e) {\n    parsed = {\n      raw_response: content,\n      parse_error: \"Could not parse as structured JSON\"\n    };\n  }\n\n  return [{\n    json: {\n      success: true,\n      analysis: parsed,\n      model: ollamaResponse.model || \"qwen3-vl:235b\",\n      usage: ollamaResponse.usage || {}\n    }\n  }];\n} catch (error) {\n  return [{\n    json: {\n      success: false,\n      error: error.message,\n      raw: $input.first().json\n    }\n  }];\n}"
+        },
+        "id": "code-parse-vision",
+        "name": "Parse Response",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1000,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify($json) }}",
+          "options": {
+            "responseHeaders": {
+              "entries": [
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            }
+          }
+        },
+        "id": "respond-vision",
+        "name": "Respond to Webhook",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          1250,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({success: false, error: \"Vision API call failed\", details: $json}) }}",
+          "options": {
+            "responseCode": 500,
+            "responseHeaders": {
+              "entries": [
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            }
+          }
+        },
+        "id": "respond-vision-error",
+        "name": "Error Response",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          1000,
+          520
+        ]
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Build Request Body",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Build Request Body": {
+        "main": [
+          [
+            {
+              "node": "Call Ollama - Vision",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Call Ollama - Vision": {
+        "main": [
+          [
+            {
+              "node": "Parse Response",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Error Response",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse Response": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-24T07:55:43.849Z",
+        "id": 600,
+        "workflowId": "V8MUKbrjxZG8M9y9",
+        "versionId": "212b939e-ff18-4b30-925d-334aff4d3008",
+        "event": "deactivated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-24T07:55:43.935Z",
+        "id": 601,
+        "workflowId": "V8MUKbrjxZG8M9y9",
+        "versionId": "212b939e-ff18-4b30-925d-334aff4d3008",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

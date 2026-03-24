@@ -1,0 +1,116 @@
+{
+  "updatedAt": "2026-03-17T19:59:13.639Z",
+  "createdAt": "2026-03-17T19:59:13.639Z",
+  "id": "1Vku2hSzU5WZdRiN",
+  "name": "\ud83d\udea8 Error Logger - Active Webhook",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+        "responseMode": "onReceived",
+        "options": {
+          "responseData": "firstEntryJson",
+          "responseCode": 200
+        }
+      },
+      "id": "webhook-error-logger",
+      "name": "Error Logger Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "7d1d1ba8-156f-4058-b69a-b604c027ca7d"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst errorData = {\n  timestamp: new Date().toISOString(),\n  workflow: item.workflow || item.body?.workflow || 'Unknown',\n  error: item.error || item.body?.error || 'Unknown error',\n  node: item.node || item.body?.node || 'unknown',\n  errorId: 'ERR-' + Date.now()\n};\nconsole.log('Error logged:', JSON.stringify(errorData));\nreturn [{ json: { success: true, ...errorData } }];"
+      },
+      "id": "parse-error",
+      "name": "Parse & Log Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { success: true, errorId: $json.errorId, message: 'Error logged successfully', timestamp: $json.timestamp } }}",
+        "options": {}
+      },
+      "id": "respond-webhook",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        680,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Error Logger Webhook": {
+      "main": [
+        [
+          {
+            "node": "Parse & Log Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse & Log Error": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "537bbd96-a5dd-49b7-bd93-68e0f59829d0",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-03-17T19:59:13.639Z",
+      "createdAt": "2026-03-17T19:59:13.639Z",
+      "role": "workflow:owner",
+      "workflowId": "1Vku2hSzU5WZdRiN",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

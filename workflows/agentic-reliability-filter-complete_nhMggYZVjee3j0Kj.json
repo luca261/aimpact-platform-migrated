@@ -1,0 +1,590 @@
+{
+  "updatedAt": "2026-01-23T11:54:30.207Z",
+  "createdAt": "2026-01-23T11:51:44.879Z",
+  "id": "nhMggYZVjee3j0Kj",
+  "name": "Agentic Reliability Filter - Complete",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "agentic-reliability-filter",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "4f84e607-07c2-4534-8133-ffdc3075edb0",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        -656,
+        -208
+      ],
+      "webhookId": "agentic-filter-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 2: INITIALIZE VARIABLES\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst inputData = $input.first().json;\n\n// Extract query from different possible locations\nconst query = inputData.query || inputData.body?.query || '';\n\n// Extract file URL\nconst fileUrl = inputData.file_url || inputData.body?.file_url || '';\n\n// Get options with defaults\nconst options = inputData.options || inputData.body?.options || {};\nconst maxRetries = options.max_retries || 3;\nconst consensusThreshold = options.consensus_threshold || 0.90;\n\n// Generate unique IDs\nconst workflowId = $workflow.id;\nconst executionId = $execution.id;\nconst timestamp = new Date().toISOString();\n\n// Initialize workflow state\nconst workflowState = {\n  // Core data\n  query: query,\n  file_url: fileUrl,\n  \n  // Retry management\n  retry_count: 0,\n  max_retries: maxRetries,\n  \n  // Consensus configuration\n  consensus_threshold: consensusThreshold,\n  \n  // Tracking\n  workflow_id: workflowId,\n  execution_id: executionId,\n  timestamp: timestamp,\n  \n  // History\n  previous_attempts: [],\n  \n  // Context for processing\n  context: {\n    original_query: query,\n    feedback: null,\n    user_options: options\n  },\n  \n  // State flags\n  has_file: !!fileUrl && fileUrl.trim() !== '',\n  file_content: null,\n  file_metadata: null\n};\n\nreturn [{ json: workflowState }];"
+      },
+      "id": "6d30685f-14ef-4bf9-9eec-fe26d86dfe37",
+      "name": "Initialize Variables",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "condition-has-file",
+              "leftValue": "={{ $json.has_file }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4803c6f2-0ef8-4826-b867-c561b94d5301",
+      "name": "Check for File URL",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.file_url }}",
+        "options": {
+          "response": {
+            "response": {}
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "69b8a556-198a-422e-a05b-7936ae5c39a7",
+      "name": "Download File",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 5: PREPARE QUERY CONTEXT\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst items = $input.all();\n\n// Get the main workflow state\nlet mainState = items[0].json;\n\n// Check if there's file data from download node\nconst fileItem = items.find(item => \n  item.json.file_downloaded === true || \n  (item.binary && item.binary.data)\n);\n\n// Enrich context with file data if available\nif (fileItem) {\n  if (fileItem.json.file_content) {\n    mainState.file_content = fileItem.json.file_content;\n    mainState.has_file = true;\n  }\n  \n  if (fileItem.json.file_metadata) {\n    mainState.file_metadata = fileItem.json.file_metadata;\n  }\n  \n  if (fileItem.binary && fileItem.binary.data) {\n    mainState.file_binary_available = true;\n  }\n}\n\n// Add retry context if this is a retry attempt\nif (mainState.retry_count > 0 && mainState.previous_attempts.length > 0) {\n  const lastAttempt = mainState.previous_attempts[mainState.previous_attempts.length - 1];\n  \n  const feedbackPoints = [];\n  feedbackPoints.push(`Previous attempt ${lastAttempt.attempt} achieved ${lastAttempt.consensus_percentage}% consensus`);\n  feedbackPoints.push(`Target threshold: ${(mainState.consensus_threshold * 100).toFixed(0)}%`);\n  \n  if (lastAttempt.disagreements && lastAttempt.disagreements.length > 0) {\n    feedbackPoints.push(`\\nAreas of disagreement that need resolution:`);\n    lastAttempt.disagreements.slice(0, 5).forEach((d, idx) => {\n      feedbackPoints.push(`${idx + 1}. ${d.claim} (Agreement: ${(d.agreement_score * 100).toFixed(0)}%)`);\n    });\n  }\n  \n  feedbackPoints.push(`\\nInstructions for this attempt:`);\n  feedbackPoints.push(`- Be more specific and precise in your claims`);\n  feedbackPoints.push(`- Provide stronger evidence for disputed points`);\n  feedbackPoints.push(`- Resolve ambiguities from previous attempt`);\n  \n  mainState.context.feedback = feedbackPoints.join('\\n');\n  mainState.context.is_retry = true;\n}\n\nmainState.processing_started_at = new Date().toISOString();\n\n// Truncate file content if too large\nif (mainState.file_content && mainState.file_content.length > 10000) {\n  mainState.file_content_truncated = true;\n  mainState.file_content_full_length = mainState.file_content.length;\n  mainState.file_content = mainState.file_content.substring(0, 10000) + '\\n\\n[Content truncated...]';\n}\n\nreturn [{ json: mainState }];"
+      },
+      "id": "2218ef1e-6ab6-4e92-97cc-afcb40500857",
+      "name": "Prepare Query Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 6: CONFIGURATION MANAGER\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst state = $json;\n\nconst queryLength = state.query.length;\nconst fileLength = state.file_content ? state.file_content.length : 0;\nconst totalContextLength = queryLength + fileLength;\n\nlet priority = state.context?.user_options?.priority || 'balanced';\n\nif (!state.context?.user_options?.priority) {\n  if (totalContextLength > 10000) {\n    priority = 'quality';\n  } else if (totalContextLength < 500) {\n    priority = 'speed';\n  }\n}\n\nconst LLM_CONFIGS = {\n  balanced: {\n    llm1: { provider: 'openai', model: 'gpt-4-turbo-preview', temp: 0.3, tokens: 2000, top_p: 0.95 },\n    llm2: { provider: 'openai', model: 'gpt-4-turbo-preview', temp: 0.2, tokens: 2500, top_p: 0.90 },\n    llm3: { provider: 'openai', model: 'gpt-4-turbo-preview', temp: 0.1, tokens: 3000, top_p: 0.85 }\n  },\n  quality: {\n    llm1: { provider: 'anthropic', model: 'claude-3-sonnet-20240229', temp: 0.4, tokens: 2500, top_p: 0.95 },\n    llm2: { provider: 'anthropic', model: 'claude-3-sonnet-20240229', temp: 0.2, tokens: 3000, top_p: 0.90 },\n    llm3: { provider: 'anthropic', model: 'claude-3-opus-20240229', temp: 0.1, tokens: 4000, top_p: 0.85 }\n  },\n  cost: {\n    llm1: { provider: 'openai', model: 'gpt-4', temp: 0.3, tokens: 1500, top_p: 0.95 },\n    llm2: { provider: 'openai', model: 'gpt-4', temp: 0.2, tokens: 2000, top_p: 0.90 },\n    llm3: { provider: 'openai', model: 'gpt-4', temp: 0.1, tokens: 2000, top_p: 0.85 }\n  },\n  speed: {\n    llm1: { provider: 'openai', model: 'gpt-3.5-turbo', temp: 0.3, tokens: 1500, top_p: 0.95 },\n    llm2: { provider: 'openai', model: 'gpt-4-turbo-preview', temp: 0.2, tokens: 2000, top_p: 0.90 },\n    llm3: { provider: 'openai', model: 'gpt-4-turbo-preview', temp: 0.1, tokens: 2000, top_p: 0.85 }\n  }\n};\n\nconst selectedConfig = LLM_CONFIGS[priority] || LLM_CONFIGS.balanced;\n\nreturn [{\n  json: {\n    ...state,\n    llm_config: selectedConfig,\n    config_metadata: {\n      priority: priority,\n      total_context_length: totalContextLength\n    }\n  }\n}];"
+      },
+      "id": "7933b506-4c60-4a36-939e-cf3273c53c94",
+      "name": "Configuration Manager",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 7: LLM1 - INITIAL PROCESSING\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst state = $json;\nconst OpenAI = require('openai');\nconst openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });\n\nconst systemPrompt = `You are the INITIAL PROCESSOR in a multi-agent reliability verification system.\n\nYour role is CRITICAL because your analysis will be verified by two other independent AI agents.\n\nRESPONSE FORMAT (strict JSON):\n{\n  \"claims\": [\n    {\n      \"id\": 1,\n      \"claim\": \"Specific factual statement\",\n      \"confidence\": 0.95,\n      \"reasoning\": \"Why you believe this\",\n      \"evidence_type\": \"direct|inferred|general_knowledge\"\n    }\n  ],\n  \"summary\": \"Brief overall answer to the query\",\n  \"caveats\": [\"Any limitations or uncertainties\"],\n  \"confidence_overall\": 0.90\n}`;\n\nlet userPrompt = `Query: ${state.query}\\n\\n`;\n\nif (state.has_file && state.file_content) {\n  userPrompt += `Context from file:\\n${state.file_content}\\n\\n`;\n}\n\nif (state.context.feedback) {\n  userPrompt += `\\n\u26a0\ufe0f RETRY ATTEMPT ${state.retry_count + 1}/${state.max_retries}\\n${state.context.feedback}\\n\\n`;\n}\n\nuserPrompt += `Provide your analysis following the strict JSON format.`;\n\nconst config = state.llm_config.llm1;\n\ntry {\n  const response = await openai.chat.completions.create({\n    model: config.model,\n    temperature: config.temp,\n    max_tokens: config.tokens,\n    top_p: config.top_p,\n    response_format: { type: \"json_object\" },\n    messages: [\n      { role: 'system', content: systemPrompt },\n      { role: 'user', content: userPrompt }\n    ]\n  });\n\n  const llm1Response = response.choices[0].message.content;\n  let parsedResponse;\n  \n  try {\n    parsedResponse = JSON.parse(llm1Response);\n  } catch (e) {\n    const jsonMatch = llm1Response.match(/\\{[\\s\\S]*\\}/);\n    if (jsonMatch) {\n      parsedResponse = JSON.parse(jsonMatch[0]);\n    } else {\n      throw new Error('LLM1 did not return valid JSON');\n    }\n  }\n  \n  return [{\n    json: {\n      ...state,\n      llm1_response: llm1Response,\n      llm1_parsed: parsedResponse,\n      llm1_completed_at: new Date().toISOString(),\n      llm1_tokens: {\n        prompt: response.usage.prompt_tokens,\n        completion: response.usage.completion_tokens,\n        total: response.usage.total_tokens\n      }\n    }\n  }];\n} catch (error) {\n  console.error('LLM1 Error:', error);\n  throw new Error(`LLM1 processing failed: ${error.message}`);\n}"
+      },
+      "id": "c997b335-2025-4437-93a1-886ba682215d",
+      "name": "LLM1 - Initial Processing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 8: LLM2 - VERIFICATION\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst state = $json;\nconst llm1Parsed = state.llm1_parsed;\nconst OpenAI = require('openai');\nconst openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });\n\nconst systemPrompt = `You are the VERIFICATION AGENT in a multi-agent reliability system.\n\nYour role is to CRITICALLY EVALUATE the initial processor's response.\n\nRESPONSE FORMAT (strict JSON):\n{\n  \"verified_claims\": [\n    {\n      \"original_id\": 1,\n      \"claim\": \"Verified or adjusted statement\",\n      \"confidence\": 0.92,\n      \"verification_status\": \"confirmed|adjusted|disputed\",\n      \"verification_notes\": \"Your reasoning\",\n      \"changes_made\": \"What you changed and why\"\n    }\n  ],\n  \"new_claims\": [],\n  \"concerns\": [\"Specific concerns\"],\n  \"summary\": \"Your verification summary\",\n  \"confidence_in_verification\": 0.88\n}`;\n\nconst userPrompt = `Original Query: ${state.query}\\n\\nLLM1's Response:\\n${JSON.stringify(llm1Parsed, null, 2)}\\n\\n${state.context.feedback ? `Previous Feedback:\\n${state.context.feedback}\\n\\n` : ''}Verify and adjust this response.`;\n\nconst config = state.llm_config.llm2;\n\ntry {\n  const response = await openai.chat.completions.create({\n    model: config.model,\n    temperature: config.temp,\n    max_tokens: config.tokens,\n    top_p: config.top_p,\n    response_format: { type: \"json_object\" },\n    messages: [\n      { role: 'system', content: systemPrompt },\n      { role: 'user', content: userPrompt }\n    ]\n  });\n\n  const llm2Response = response.choices[0].message.content;\n  let parsedResponse = JSON.parse(llm2Response);\n  \n  return [{\n    json: {\n      ...state,\n      llm2_response: llm2Response,\n      llm2_parsed: parsedResponse,\n      llm2_completed_at: new Date().toISOString(),\n      llm2_tokens: {\n        prompt: response.usage.prompt_tokens,\n        completion: response.usage.completion_tokens,\n        total: response.usage.total_tokens\n      }\n    }\n  }];\n} catch (error) {\n  console.error('LLM2 Error:', error);\n  throw new Error(`LLM2 processing failed: ${error.message}`);\n}"
+      },
+      "id": "ccb5548e-f9b7-4445-a588-1cb6a7344a31",
+      "name": "LLM2 - Verification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 9: LLM3 - REFINEMENT\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst state = $json;\nconst llm1Parsed = state.llm1_parsed;\nconst llm2Parsed = state.llm2_parsed;\nconst OpenAI = require('openai');\nconst openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });\n\nconst systemPrompt = `You are the REFINEMENT AGENT in a multi-agent reliability system.\n\nYour role is to SYNTHESIZE the inputs from previous agents into a final response.\n\nRESPONSE FORMAT (strict JSON):\n{\n  \"refined_claims\": [\n    {\n      \"id\": 1,\n      \"claim\": \"Final synthesized statement\",\n      \"confidence\": 0.94,\n      \"agent_agreement\": { \"llm1\": true, \"llm2\": true, \"llm3_notes\": \"reasoning\" },\n      \"source\": \"consensus|llm1_primary|llm2_primary|llm3_judgment\"\n    }\n  ],\n  \"disagreements\": [],\n  \"synthesis\": \"Integrated final answer\",\n  \"consensus_areas\": [],\n  \"uncertain_areas\": [],\n  \"confidence_overall\": 0.91\n}`;\n\nconst userPrompt = `Original Query: ${state.query}\\n\\nLLM1 Response:\\n${JSON.stringify(llm1Parsed, null, 2)}\\n\\nLLM2 Response:\\n${JSON.stringify(llm2Parsed, null, 2)}\\n\\nProvide your final synthesis.`;\n\nconst config = state.llm_config.llm3;\n\ntry {\n  const response = await openai.chat.completions.create({\n    model: config.model,\n    temperature: config.temp,\n    max_tokens: config.tokens,\n    top_p: config.top_p,\n    response_format: { type: \"json_object\" },\n    messages: [\n      { role: 'system', content: systemPrompt },\n      { role: 'user', content: userPrompt }\n    ]\n  });\n\n  const llm3Response = response.choices[0].message.content;\n  let parsedResponse = JSON.parse(llm3Response);\n  \n  return [{\n    json: {\n      ...state,\n      llm3_response: llm3Response,\n      llm3_parsed: parsedResponse,\n      llm3_completed_at: new Date().toISOString(),\n      llm3_tokens: {\n        prompt: response.usage.prompt_tokens,\n        completion: response.usage.completion_tokens,\n        total: response.usage.total_tokens\n      },\n      total_tokens_used: state.llm1_tokens.total + state.llm2_tokens.total + response.usage.total_tokens\n    }\n  }];\n} catch (error) {\n  console.error('LLM3 Error:', error);\n  throw new Error(`LLM3 processing failed: ${error.message}`);\n}"
+      },
+      "id": "61826086-7993-4f2d-bb59-7318ba12619e",
+      "name": "LLM3 - Refinement",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1008,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 10: CALCULATE CONSENSUS - SEMANTIC SIMILARITY\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst state = $json;\nconst llm1 = state.llm1_parsed;\nconst llm2 = state.llm2_parsed;\nconst llm3 = state.llm3_parsed;\n\nconst OpenAI = require('openai');\nconst openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });\n\n// Helper: Cosine similarity\nfunction cosineSimilarity(vecA, vecB) {\n  if (vecA.length !== vecB.length) throw new Error('Vectors must have same length');\n  let dotProduct = 0, normA = 0, normB = 0;\n  for (let i = 0; i < vecA.length; i++) {\n    dotProduct += vecA[i] * vecB[i];\n    normA += vecA[i] * vecA[i];\n    normB += vecB[i] * vecB[i];\n  }\n  normA = Math.sqrt(normA);\n  normB = Math.sqrt(normB);\n  if (normA === 0 || normB === 0) return 0;\n  return dotProduct / (normA * normB);\n}\n\n// Helper: Get embeddings\nasync function getEmbeddings(texts) {\n  const response = await openai.embeddings.create({\n    model: 'text-embedding-3-small',\n    input: texts,\n    encoding_format: 'float'\n  });\n  return response.data.map(d => d.embedding);\n}\n\n// Extract all claims\nconst allClaims = [];\n\nif (llm1.claims) {\n  llm1.claims.forEach(claim => {\n    allClaims.push({\n      id: `llm1_${claim.id}`,\n      claim: claim.claim,\n      confidence: claim.confidence || 0.5,\n      source: 'llm1',\n      original_id: claim.id\n    });\n  });\n}\n\nif (llm2.verified_claims) {\n  llm2.verified_claims.forEach(claim => {\n    allClaims.push({\n      id: `llm2_${claim.original_id || claim.id}`,\n      claim: claim.claim,\n      confidence: claim.confidence || 0.5,\n      source: 'llm2',\n      original_id: claim.original_id || claim.id\n    });\n  });\n}\n\nif (llm2.new_claims) {\n  llm2.new_claims.forEach(claim => {\n    allClaims.push({\n      id: `llm2_new_${claim.id}`,\n      claim: claim.claim,\n      confidence: claim.confidence || 0.5,\n      source: 'llm2_new',\n      original_id: claim.id\n    });\n  });\n}\n\nif (llm3.refined_claims) {\n  llm3.refined_claims.forEach(claim => {\n    allClaims.push({\n      id: `llm3_${claim.id}`,\n      claim: claim.claim,\n      confidence: claim.confidence || 0.5,\n      source: 'llm3',\n      original_id: claim.id\n    });\n  });\n}\n\n// Generate embeddings\nconst claimTexts = allClaims.map(c => c.claim);\nconst embeddings = await getEmbeddings(claimTexts);\n\nallClaims.forEach((claim, idx) => {\n  claim.embedding = embeddings[idx];\n});\n\nconst SEMANTIC_SIMILARITY_THRESHOLD = 0.90;\n\n// Calculate similarity and agreement\nconst claimAnalysis = allClaims.map((claim, idx) => {\n  const matches = [];\n  \n  for (let i = 0; i < allClaims.length; i++) {\n    if (i === idx) continue;\n    \n    const otherClaim = allClaims[i];\n    const claimSourceBase = claim.source.split('_')[0];\n    const otherSourceBase = otherClaim.source.split('_')[0];\n    if (claimSourceBase === otherSourceBase) continue;\n    \n    const similarity = cosineSimilarity(claim.embedding, otherClaim.embedding);\n    \n    if (similarity >= SEMANTIC_SIMILARITY_THRESHOLD) {\n      matches.push({\n        claim_id: otherClaim.id,\n        source: otherClaim.source,\n        claim_text: otherClaim.claim,\n        similarity: similarity,\n        confidence: otherClaim.confidence\n      });\n    }\n  }\n  \n  const matchedSources = matches.map(m => m.source.split('_')[0]);\n  const uniqueSources = new Set([claim.source.split('_')[0], ...matchedSources]);\n  const agreementCount = uniqueSources.size;\n  const agreementScore = agreementCount / 3;\n  \n  const allConfidences = [claim.confidence, ...matches.map(m => m.confidence)];\n  const avgConfidence = allConfidences.reduce((a, b) => a + b, 0) / allConfidences.length;\n  const qualityScore = (agreementScore * 0.6) + (avgConfidence * 0.4);\n  \n  return {\n    ...claim,\n    matches: matches,\n    agreement_count: agreementCount,\n    agreement_score: agreementScore,\n    avg_confidence: avgConfidence,\n    quality_score: qualityScore,\n    is_consensus: agreementScore >= 0.67\n  };\n});\n\n// Deduplicate\nfunction deduplicateClaims(claims) {\n  const unique = [];\n  const used = new Set();\n  const sorted = [...claims].sort((a, b) => b.quality_score - a.quality_score);\n  \n  for (const claim of sorted) {\n    if (used.has(claim.id)) continue;\n    used.add(claim.id);\n    claim.matches.forEach(m => used.add(m.claim_id));\n    unique.push(claim);\n  }\n  \n  return unique;\n}\n\nconst consensusClaims = claimAnalysis.filter(c => c.is_consensus);\nconst disagreementClaims = claimAnalysis.filter(c => !c.is_consensus);\n\nconst uniqueConsensus = deduplicateClaims(consensusClaims);\nconst uniqueDisagreements = deduplicateClaims(disagreementClaims);\n\nconst totalClaims = uniqueConsensus.length + uniqueDisagreements.length;\nconst overallConsensus = totalClaims > 0 ? uniqueConsensus.length / totalClaims : 0;\n\nreturn [{\n  json: {\n    ...state,\n    consensus_score: overallConsensus,\n    consensus_percentage: (overallConsensus * 100).toFixed(1),\n    threshold_met: overallConsensus >= state.consensus_threshold,\n    total_claims: totalClaims,\n    consensus_count: uniqueConsensus.length,\n    disagreement_count: uniqueDisagreements.length,\n    consensus_items: uniqueConsensus,\n    disagreement_items: uniqueDisagreements,\n    summaries: {\n      llm1: llm1.summary || '',\n      llm2: llm2.summary || '',\n      llm3: llm3.synthesis || llm3.summary || ''\n    },\n    consensus_calculated_at: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "1b31d3cb-b57a-47a8-b17d-0592e46255da",
+      "name": "Calculate Consensus",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "id": "threshold-check",
+              "leftValue": "={{ $json.threshold_met }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "633f82ec-a5cb-4c29-be3f-150c1e93c89a",
+      "name": "Check Consensus Threshold",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1408,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 11: SPLIT CONSENSUS/DISAGREEMENT\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst data = $json;\n\nconst highConsensus = data.consensus_items.filter(c => c.agreement_score === 1.0);\nconst mediumConsensus = data.consensus_items.filter(c => c.agreement_score >= 0.67 && c.agreement_score < 1.0);\n\nfunction similarity(str1, str2) {\n  const longer = str1.length > str2.length ? str1 : str2;\n  const shorter = str1.length > str2.length ? str2 : str1;\n  if (longer.length === 0) return 1.0;\n  \n  function levenshteinDistance(s1, s2) {\n    const matrix = [];\n    for (let i = 0; i <= s2.length; i++) matrix[i] = [i];\n    for (let j = 0; j <= s1.length; j++) matrix[0][j] = j;\n    \n    for (let i = 1; i <= s2.length; i++) {\n      for (let j = 1; j <= s1.length; j++) {\n        if (s2.charAt(i - 1) === s1.charAt(j - 1)) {\n          matrix[i][j] = matrix[i - 1][j - 1];\n        } else {\n          matrix[i][j] = Math.min(\n            matrix[i - 1][j - 1] + 1,\n            matrix[i][j - 1] + 1,\n            matrix[i - 1][j] + 1\n          );\n        }\n      }\n    }\n    return matrix[s2.length][s1.length];\n  }\n  \n  const distance = levenshteinDistance(longer.toLowerCase(), shorter.toLowerCase());\n  return (longer.length - distance) / longer.length;\n}\n\nfunction deduplicateClaims(claims) {\n  const unique = [];\n  for (const claim of claims) {\n    const isDuplicate = unique.some(u => similarity(u.claim, claim.claim) > 0.90);\n    if (!isDuplicate) unique.push(claim);\n  }\n  return unique;\n}\n\nconst uniqueHighConsensus = deduplicateClaims(highConsensus);\nconst uniqueMediumConsensus = deduplicateClaims(mediumConsensus);\nconst uniqueDisagreements = deduplicateClaims(data.disagreement_items);\n\nreturn [{\n  json: {\n    status: 'success',\n    consensus_achieved: true,\n    consensus_percentage: data.consensus_percentage,\n    retry_count: data.retry_count,\n    high_consensus: uniqueHighConsensus.map(c => ({\n      claim: c.claim,\n      confidence: c.confidence,\n      avg_confidence: c.avg_confidence,\n      agreement: '100% (All 3 LLMs agree)',\n      quality_score: c.quality_score\n    })),\n    medium_consensus: uniqueMediumConsensus.map(c => ({\n      claim: c.claim,\n      confidence: c.confidence,\n      avg_confidence: c.avg_confidence,\n      agreement: `${(c.agreement_score * 100).toFixed(0)}% (${c.agreement_count}/3 LLMs agree)`,\n      quality_score: c.quality_score\n    })),\n    disagreements: uniqueDisagreements.map(c => ({\n      claim: c.claim,\n      confidence: c.confidence,\n      agreement: `${(c.agreement_score * 100).toFixed(0)}% (${c.agreement_count}/3 LLMs agree)`,\n      source: c.source,\n      matched_sources: c.matches ? c.matches.map(m => m.source) : []\n    })),\n    summaries: data.summaries,\n    raw_data: data\n  }\n}];"
+      },
+      "id": "37e24f4c-cfd4-41f7-8e3a-a7396b86759f",
+      "name": "Split Consensus",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 12: FORMAT FINAL OUTPUT\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst data = $json;\n\nconst output = `\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551          AGENTIC RELIABILITY FILTER - RESULTS                   \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n\u2705 **CONSENSUS ACHIEVED**: ${data.consensus_percentage}%\n\ud83d\udcca **Processing Attempts**: ${data.retry_count + 1}\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n## \u2705 HIGH CONSENSUS (100% Agreement - All 3 LLMs)\n\n${data.high_consensus.length > 0 ? data.high_consensus.map((item, idx) => `\n${idx + 1}. **${item.claim}**\n   - Average Confidence: ${(item.avg_confidence * 100).toFixed(0)}%\n   - Agreement: ${item.agreement}\n   - Quality Score: ${item.quality_score.toFixed(2)}\n`).join('\\n') : '_No items in this category_'}\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n## \u26a0\ufe0f MEDIUM CONSENSUS (67-99% Agreement - 2/3 LLMs)\n\n${data.medium_consensus.length > 0 ? data.medium_consensus.map((item, idx) => `\n${idx + 1}. **${item.claim}**\n   - Average Confidence: ${(item.avg_confidence * 100).toFixed(0)}%\n   - Agreement: ${item.agreement}\n   - Quality Score: ${item.quality_score.toFixed(2)}\n`).join('\\n') : '_No items in this category_'}\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n## \u274c DISAGREEMENTS (<67% Agreement)\n\n${data.disagreements.length > 0 ? data.disagreements.map((item, idx) => `\n${idx + 1}. **${item.claim}**\n   - Confidence: ${(item.confidence * 100).toFixed(0)}%\n   - Agreement: ${item.agreement}\n   - Source: ${item.source.toUpperCase()}\n   - Matched by: ${item.matched_sources.length > 0 ? item.matched_sources.map(s => s.toUpperCase()).join(', ') : 'None'}\n`).join('\\n') : '_No disagreements detected \u2705_'}\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n## \ud83d\udcdd AGENT SUMMARIES\n\n**LLM1 (Initial Processor):**\n${data.summaries.llm1}\n\n**LLM2 (Verification Agent):**\n${data.summaries.llm2}\n\n**LLM3 (Refinement Agent):**\n${data.summaries.llm3}\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\u2139\ufe0f **Reliability Status**: ${\n  data.consensus_percentage >= 95 ? '\ud83d\udfe2 EXCELLENT' : \n  data.consensus_percentage >= 90 ? '\ud83d\udfe2 VERY HIGH' : \n  data.consensus_percentage >= 80 ? '\ud83d\udfe1 GOOD' : '\ud83d\udfe1 MODERATE'\n}\n`;\n\nreturn [{\n  json: {\n    formatted_output: output,\n    raw_data: data,\n    status: 'completed'\n  }\n}];"
+      },
+      "id": "9ea24d42-a110-4296-9edf-7cb2677eb87b",
+      "name": "Format Final Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1808,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.formatted_output }}",
+        "options": {}
+      },
+      "id": "57fda4b6-58a1-40c3-8d77-928ab95c2249",
+      "name": "Return Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 13: CHECK RETRY COUNT\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst data = $json;\nconst canRetry = data.retry_count < data.max_retries;\n\nreturn [{\n  json: {\n    ...data,\n    can_retry: canRetry,\n    attempts_remaining: data.max_retries - data.retry_count\n  }\n}];"
+      },
+      "id": "205eecc8-6680-4b5c-b1a1-ec7e02bd9ca2",
+      "name": "Check Retry Count",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "id": "can-retry",
+              "leftValue": "={{ $json.can_retry }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ef75d0cd-fc1a-47d6-a2fd-df2a2e31b2ed",
+      "name": "Can Retry?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1808,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 14: PREPARE FEEDBACK\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst data = $json;\nconst newRetryCount = data.retry_count + 1;\n\nconst disagreementAnalysis = (data.disagreement_items || []).map(d => {\n  let rootCause = 'unknown';\n  let suggestion = '';\n  \n  if (d.confidence < 0.5) {\n    rootCause = 'low_confidence';\n    suggestion = 'Provide more definitive information with stronger evidence';\n  } else if (!d.matches || d.matches.length === 0) {\n    rootCause = 'unique_claim';\n    suggestion = 'Verify if accurate or if other agents missed it';\n  } else if (d.agreement_score < 0.5) {\n    rootCause = 'conflicting_information';\n    suggestion = 'Research more carefully';\n  } else {\n    rootCause = 'partial_agreement';\n    suggestion = 'Be more specific and precise';\n  }\n  \n  return { claim: d.claim, root_cause: rootCause, suggestion: suggestion };\n});\n\nconst feedbackText = `\nFeedback from Attempt ${data.retry_count + 1}:\n- Previous consensus: ${data.consensus_percentage}%\n- Target: ${(data.consensus_threshold * 100).toFixed(0)}%\n- Gap: ${((data.consensus_threshold - data.consensus_score) * 100).toFixed(1)}%\n\nFocus Areas:\n${disagreementAnalysis.slice(0, 3).map((d, i) => `${i+1}. ${d.claim}\\n   Issue: ${d.root_cause}\\n   Action: ${d.suggestion}`).join('\\n')}\n`;\n\nconst loopContext = {\n  query: data.query,\n  file_url: data.file_url,\n  has_file: data.has_file,\n  file_content: data.file_content,\n  retry_count: newRetryCount,\n  max_retries: data.max_retries,\n  consensus_threshold: data.consensus_threshold,\n  workflow_id: data.workflow_id,\n  execution_id: data.execution_id,\n  timestamp: new Date().toISOString(),\n  previous_attempts: [\n    ...(data.previous_attempts || []),\n    {\n      attempt: data.retry_count + 1,\n      consensus_score: data.consensus_score,\n      consensus_percentage: data.consensus_percentage\n    }\n  ],\n  context: {\n    original_query: data.query,\n    feedback: feedbackText,\n    is_retry: true,\n    user_options: data.context?.user_options || {}\n  }\n};\n\nreturn [{ json: loopContext }];"
+      },
+      "id": "70d9fc38-8639-47e2-96bf-e27d4923a34b",
+      "name": "Prepare Feedback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2000,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n// NODE 15: FORMAT PARTIAL RESULTS\n// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nconst data = $json;\n\nconst output = `\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551     AGENTIC RELIABILITY FILTER - PARTIAL RESULTS                \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n\u26a0\ufe0f **CONSENSUS NOT ACHIEVED**: ${data.consensus_percentage}%\n\ud83d\udcca **Maximum Attempts Reached**: ${data.retry_count + 1}/${data.max_retries}\n\ud83c\udfaf **Target Threshold**: ${(data.consensus_threshold * 100).toFixed(0)}%\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n## \u2705 PARTIAL CONSENSUS (${data.consensus_percentage}%)\n\n${(data.consensus_items || []).slice(0, 5).map((item, idx) => `\n${idx + 1}. **${item.claim}**\n   - Confidence: ${(item.confidence * 100).toFixed(0)}%\n   - Agreement: ${(item.agreement_score * 100).toFixed(0)}%\n`).join('\\n')}\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n## \u274c UNRESOLVED DISAGREEMENTS\n\n${(data.disagreement_items || []).slice(0, 5).map((item, idx) => `\n${idx + 1}. **${item.claim}**\n   - Source: ${item.source.toUpperCase()}\n   - Agreement: ${(item.agreement_score * 100).toFixed(0)}%\n`).join('\\n')}\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\u26a0\ufe0f **RECOMMENDATIONS**:\n1. Manual review required\n2. Use partial results with caution\n3. Consider additional context or expert consultation\n\n\u2139\ufe0f **Reliability Status**: \ud83d\udd34 PARTIAL - Manual verification recommended\n`;\n\nreturn [{\n  json: {\n    formatted_output: output,\n    status: 'partial',\n    warning: 'Consensus threshold not met'\n  }\n}];"
+      },
+      "id": "6673bf42-d6ec-4451-bff2-c9df539ed180",
+      "name": "Format Partial",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2000,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.formatted_output }}",
+        "options": {
+          "responseCode": 206
+        }
+      },
+      "id": "0a856093-e2e0-437b-af96-3e7a33b4c641",
+      "name": "Return Partial",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2208,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -640,
+        112
+      ],
+      "id": "5bd223da-7b01-4f77-a86f-cf5f83d55d3d",
+      "name": "When chat message received",
+      "webhookId": "0f2c0076-ad4a-4a09-bad2-b419c6b27582",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        []
+      ]
+    },
+    "Initialize Variables": {
+      "main": [
+        [
+          {
+            "node": "Check for File URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for File URL": {
+      "main": [
+        [
+          {
+            "node": "Download File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Query Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File": {
+      "main": [
+        [
+          {
+            "node": "Prepare Query Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Query Context": {
+      "main": [
+        [
+          {
+            "node": "Configuration Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuration Manager": {
+      "main": [
+        [
+          {
+            "node": "LLM1 - Initial Processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM1 - Initial Processing": {
+      "main": [
+        [
+          {
+            "node": "LLM2 - Verification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM2 - Verification": {
+      "main": [
+        [
+          {
+            "node": "LLM3 - Refinement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM3 - Refinement": {
+      "main": [
+        [
+          {
+            "node": "Calculate Consensus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Consensus": {
+      "main": [
+        [
+          {
+            "node": "Check Consensus Threshold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Consensus Threshold": {
+      "main": [
+        [
+          {
+            "node": "Split Consensus",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Retry Count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Consensus": {
+      "main": [
+        [
+          {
+            "node": "Format Final Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Final Output": {
+      "main": [
+        [
+          {
+            "node": "Return Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Retry Count": {
+      "main": [
+        [
+          {
+            "node": "Can Retry?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Can Retry?": {
+      "main": [
+        [
+          {
+            "node": "Prepare Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Partial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Feedback": {
+      "main": [
+        [
+          {
+            "node": "Configuration Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Partial": {
+      "main": [
+        [
+          {
+            "node": "Return Partial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Initialize Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "4d49ff7b-ea58-438e-a14f-5e1bcf3fc459",
+  "activeVersionId": null,
+  "versionCounter": 2,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-01-23T11:51:44.879Z",
+      "createdAt": "2026-01-23T11:51:44.879Z",
+      "role": "workflow:owner",
+      "workflowId": "nhMggYZVjee3j0Kj",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

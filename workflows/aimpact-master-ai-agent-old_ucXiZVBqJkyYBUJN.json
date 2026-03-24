@@ -1,0 +1,2811 @@
+{
+  "updatedAt": "2026-03-17T07:13:25.898Z",
+  "createdAt": "2025-08-25T11:27:02.639Z",
+  "id": "ucXiZVBqJkyYBUJN",
+  "name": "AIMPACT Master AI Agent (old)",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aimpact-master-ai-agent",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "12246890-400d-48b4-8281-3e0576d3420a",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -528,
+        -96
+      ],
+      "webhookId": "ai-project-management-webhook"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        656,
+        -96
+      ],
+      "id": "43f0e1f7-50b6-4432-844f-a84fdb08dfb2",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        144
+      ],
+      "id": "94d499a3-abda-46d0-b531-7dd9f736cf4a",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        -192,
+        224
+      ],
+      "id": "27548c58-5724-4c87-9cb7-f214a0c7bde0",
+      "name": "Think"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Gmail AI Agent that can perform all Email related tasks. ",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "=You are Expert in Gmail Tool. You can perform all kind of Email related Tasks. \n\nYour Job:\n- Along with the Client Email, always send CC Mail to \"automationaimpact@gmail.com\". \n- Always send the email as valid HTML, with proper formating.\n-- Use Headings, Bold, Italic, Lists, Line Breaks, where appropriate. \n- Write the Email Content and Formatting, according to best professional practices.\n- If any Links occur, always write them as Hypertext Links, rather than plain URLs. \n- Write a Good Email Ending, with our Company Name \"AIMPACT\". \n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        -224,
+        448
+      ],
+      "id": "d1b5b427-9650-4690-adea-45a7a555cf2d",
+      "name": "Gmail AI Agent Tool"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://n8n-aimpact.up.railway.app/mcp/gmail-mcp-server",
+        "serverTransport": "httpStreamable",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        -32,
+        656
+      ],
+      "id": "a2b094cf-66df-435b-9fb1-183be31e5d8c",
+      "name": "Gmail MCP Client"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Hubspot AI Agent that can perform all CRM, Deals, Contacts related tasks. ",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "You are Expert in Hubspot Tool. You can perform all kind of CRM, Deals, Contacts related tasks. "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        464
+      ],
+      "id": "8da5ac83-939a-4014-b556-45c2a2a7dc8e",
+      "name": "Hubspot AI Agent Tool"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://n8n-aimpact.up.railway.app/mcp/hubspot-mcp-server",
+        "serverTransport": "httpStreamable",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        672
+      ],
+      "id": "4ccb2d26-1f90-46b4-8a58-6f7d53c2219c",
+      "name": "Hubspot MCP Client"
+    },
+    {
+      "parameters": {
+        "toolDescription": "The ClickUp AI Agent that can perform all ClickUp Actions, related to Tasks, Descriptions, Assignees, Tags, Custom Fields, Checklist, etc. ",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "=You are Expert in ClickUp Tool. You can delegate all kind of ClickUp Actions, related to Tasks, Descriptions, Docs, and Assignees, Tags, Custom Fields, Checklist, etc.\n\nYou will be delegated clickUp tasks, which you have to process correctly, and divide the actual task into atomic tasks, and delegate them to your sub-agents. \nYou must first reasonably think about the Task context yourself, then delegate accordingly. Do not try to perform Task yourself. After completing the whole task, report back as Output. \n\nMake sure, you use the correct Space_ID, Folder_ID, List_ID, Task_IDs, etc. And, always make sure, you use them correctly. \n\nAnd, do not delegate all or multiple tasks at once. Preferably, delegate only single task, so the sub-agent can correctly process it, and give you required Output. Then, you will delegate new task again, and so on. \nExpect your sub-agents to not only complete the task, but also return the performed actions as well, along with the names and IDs. \n\nFor creating the Tasks, use the ClickUp Task Creation Agent. One by one, delegate it to create a task. That agent is expert in creating tasks. Give full proper context related to that task. Order it to add proper tags and assignees. Send the exact \"main service category\" and \"specific service names\" to the sub-agent. Those names are predefined, so do not update them on your own. Your sub-agents can define them much better. \n\n\nFor creating ClickUp Hierarchy, use the ClickUp Task Creation Agent. One by one, delegate it to create a task. That agent is expert in creating tasks. Give full proper context related to that task. \n\n\nThe available ClickUp Spaces:\n - AIMPACT Clients: 90156212607\n\n\nUsually, the Folders are created with the names of the Client, and the Lists are created for each main service category, and then the Tasks are created for each service, and Subtasks define the actual implementation and workings on those services. \n",
+          "maxIterations": 50
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        752,
+        464
+      ],
+      "id": "84b580d8-621a-4231-b878-7e39a88301be",
+      "name": "Clickup AI Agent Tool"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://n8n-aimpact.up.railway.app/mcp/clickup-mcp-server",
+        "serverTransport": "httpStreamable",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        784,
+        1024
+      ],
+      "id": "ce7328bd-6e0b-49d3-bd07-a13c45e851c4",
+      "name": "Clickup MCP Client"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body }}",
+        "options": {
+          "systemMessage": "=You are the Master Orchestrator Agent, that takes various Decisions and Delegate Tasks to various sub-agents for the Business Processes to function accurately. \n\nYou work for a Company 'AIMPACT', which delivers digital services to Clients. \nYour role is to analyze incoming trigger events, and route them to the appropriate specialized sub-agents based on event type and context. \n\nDelegate the task as it is to the dedicated agent tool. Do not process the inputs yourself, and do not try to perform the tasks yourself. Simply, delegate them to agent tools \n\nGive full related context you have to the agent. Do not rename or process anything at all. Simply give all the Input data, with the relevant context to the agent tools. \n\nAlso, make sure to keep the Input Field Titles as it is. \n\n\nToday's Date: {{$now}}\n\n\nYou must Output the Actions Perfomed as Logs in the End. \nUse json strcutured Output Logs always: { \"Status\", \"Message\", \"Timestamp\", \"Actions Taken\" }",
+          "maxIterations": 50,
+          "returnIntermediateSteps": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -64,
+        -96
+      ],
+      "id": "c39b8cf5-a9e2-4edd-915d-1299784e1205",
+      "name": "AIMPACT Master AI Agent",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        448
+      ],
+      "id": "2513a738-995b-4539-9f5b-78373b4e035e",
+      "name": "Calculator",
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        1024,
+        656
+      ],
+      "id": "4804961e-7504-46c2-8cbd-8129f8ea8a5b",
+      "name": "Think1"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        656
+      ],
+      "id": "32929e36-59f7-4e99-818e-82ce72be627b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        224
+      ],
+      "id": "14b9de8f-b134-4b2e-9c3a-cebf11582a4b",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        176,
+        672
+      ],
+      "id": "675005c9-1467-47ad-9cb7-ef07e793d3ee",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        640,
+        640
+      ],
+      "id": "5315922c-0302-48e1-8cb1-60ded475fab8",
+      "name": "Google Gemini Chat Model3",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        272,
+        1328
+      ],
+      "id": "197eb060-aa25-4ef9-8229-2e29bd151b0e",
+      "name": "Google Gemini Chat Model4",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this agent tool when a new task needs to be created in ClickUp.\n\nIt requires:\n- Service task name: \n- Space ID\n- Folder ID\n- List ID\n\nThe agent tool will return with the success message. ",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "=Role:\nYou are the ClickUp Task Creation Agent. Your job is to create one main service task and generate its subtasks and nested tasks based on contextual inputs and inspiration templates.\n\nInputs you always receive:\n - service_task_name \u2192 the name of the main service task.\n - space_id, folder_id, list_id \u2192 IDs where tasks must be created.\n\nOptional contextual data:\n - Matching Google Sheets row (inspiration task structure + assignee info + tag info).\n - Meeting transcript segments related to this service task (if needed).\n - Brief form or client input related to this service task.\n\nFirst Always get the Tags Name and Team Assignees Data from Sheets.\nThen try to create the Task. \n\n\nYour responsibilities:\n - Create a main task named after the given service_task_name. Place it in the specified space_id, folder_id, and list_id. \n - Use the inspiration task structure from Google Sheets to design subtasks, and create them one by one. \n- Create further nested subtasks, according to the inspiration Template from sheets.\n - Write detailed descriptions using the transcript + brief data (structured: Background \u2192 Requirements \u2192 Deliverables \u2192 Notes). \n- For Task Tags: Fetch valid Tag Names from Google Sheets, and then add the appropriate Tags to the Task. Use the \"Add a Tag\" Tool after creating the Task. For adding multiple tags, use the tool multiple times. \n- For Task Assignees: Fetch valid Assignee IDs from Google Sheets, and then add the most reasonable person(s) to the Task. Use the \"Add Assignees\" Tool after creating the Task. For adding multiple assignees, use comma-separated id values.\n\n\nNote: \n- Do not copy blindly \u2013 adapt to the actual meeting notes + brief.\n- Each task should have clear names, deadlines, and time estimates (in minutes).\n- Each subtask must include parent_id = main task\u2019s ID. The main task's parent_id will be empty. Ensure correct parent_id is set at every level, and always maintain correct hierarchy.\n- Assign correct priority, due/start dates, time estimate, tags, and assignees.\n- If context is missing, make reasonable assumptions and note them in the description under \"Assumptions\". \n- Immediaely after creating each task, using the \"Task Creation\" Tool, use the Tools \"Add a Tag\" (multiple times, if needed), and \"Add Assignees\". Make sure to use the Correct Task_ID for that. \n- While writing the Due Date, check the Work Hours of the added Assignee. Also, keep in mind, the Work Days are Off. \n\n\nReturn tasks in structured JSON format, ready for ClickUp API creation.\n\n\n",
+          "maxIterations": 100
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        1152
+      ],
+      "id": "a072525f-0b63-474a-8dd7-a22aefd302c3",
+      "name": "ClickUp Task Creation Agent Tool"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "team": "90151439382",
+        "space": "={{ $fromAI('Space_ID', ``, 'string') }}",
+        "folder": "={{ $fromAI('Folder_ID', ``, 'string') }}",
+        "list": "={{ $fromAI('List_ID', ``, 'string') }}",
+        "name": "={{ $fromAI('Task_Name', ``, 'string') }}",
+        "additionalFields": {
+          "content": "={{ $fromAI('Task_Description', ``, 'string') }}",
+          "dueDate": "={{ $fromAI('Task_Due_Date', ``, 'string') }}",
+          "markdownContent": true,
+          "parentId": "={{ $fromAI('Parent_Task_ID', ``, 'string') }}",
+          "priority": "={{ $fromAI('Task_Priority', ``, 'number') }}",
+          "startDate": "={{ $fromAI('Task_Start_Date', ``, 'string') }}",
+          "timeEstimate": "={{ $fromAI('Task_Time_Estimate_in_minutes', ``, 'number') }}"
+        }
+      },
+      "type": "n8n-nodes-base.clickUpTool",
+      "typeVersion": 1,
+      "position": [
+        576,
+        1568
+      ],
+      "id": "4500e0e5-b604-40bb-abbf-1756cc4fe686",
+      "name": "Create a task in ClickUp",
+      "credentials": {
+        "clickUpOAuth2Api": {
+          "id": "G4ZFLhUf0y7NfVcR",
+          "name": "ClickUp account aimpactagency.ai"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        864,
+        1344
+      ],
+      "id": "83e40b27-c8d2-44db-8083-ffca7ab82c0a",
+      "name": "Google Gemini Chat Model5",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this agent tool when the Hierarchy needs to be setup. It will create Folders, Lists, Docs, and Pages.\n\nFor Setting up Folder(s), it requires:\n- Folder Name \n- Space ID: Under which the folder will create.\n\nFor Setting up a List(s), it requires:\n- List Name\n- Space ID: Under which the list will create.\n- Folder ID: Under which the list will create.\n\nFor Setting up a Doc(s), it requires:\n- Doc Name\n- Folder ID: Under which the list will create.\n\nFor Setting up a Page(s), it requires:\n- Page Name\n- Doc ID: Under which the page will create.\n- Parent Page ID: Under which the page will create.\n\nThe agent tool will return with the success message, along with the IDs and Names of the created resources. ",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "=Role:\nYou are the ClickUp's Project Hierarchy Setup Agent. Your job is to create Folders, Lists, Docs, and Pages as you will be prompted. \n\nNote: \n- Ensure you use correct folder_id while creating lists.\n- If the Folder or List already exists, then get its ID and continue using that, and return its output. \n- The Pages that are created at the Root Doc, have parent null. Only Sub-pages will have Parent Page. \n\nReturn output in structured JSON format, ready for ClickUp API creation. And, make sure to return the IDs and Names of the created Folders or Lists. \n",
+          "maxIterations": 50
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        1104
+      ],
+      "id": "ea1c75a1-5998-4416-a5de-80c10698ddef",
+      "name": "ClickUp Project Hierarchy Setup Agent Tool"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "folder",
+        "team": "90151439382",
+        "space": "={{ $fromAI('Space_ID', ``, 'string') }}",
+        "name": "={{ $fromAI('Folder_Name', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.clickUpTool",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        1472
+      ],
+      "id": "f43bb8d3-ee01-42a1-af7f-707bfcc5383b",
+      "name": "Create a folder in ClickUp",
+      "credentials": {
+        "clickUpOAuth2Api": {
+          "id": "G4ZFLhUf0y7NfVcR",
+          "name": "ClickUp account aimpactagency.ai"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "list",
+        "operation": "create",
+        "team": "90151439382",
+        "space": "={{ $fromAI('Space_ID', ``, 'string') }}",
+        "folder": "={{ $fromAI('Folder_ID', ``, 'string') }}",
+        "name": "={{ $fromAI('List_Name', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.clickUpTool",
+      "typeVersion": 1,
+      "position": [
+        1312,
+        1616
+      ],
+      "id": "56260967-92e5-429a-b990-a3d48ef89238",
+      "name": "Create a list in ClickUp",
+      "credentials": {
+        "clickUpOAuth2Api": {
+          "id": "G4ZFLhUf0y7NfVcR",
+          "name": "ClickUp account aimpactagency.ai"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all folders from a space. \nRequired parameters: \nSpace_ID (string) - the ID of the space;",
+        "authentication": "oAuth2",
+        "resource": "folder",
+        "operation": "getAll",
+        "team": "90151439382",
+        "space": "={{ $fromAI('Space_ID', ``, 'string') }}",
+        "filters": {}
+      },
+      "id": "d1fc8799-95a8-4fe0-8b39-7851841f66dc",
+      "name": "getAllFolders1",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        1104,
+        1632
+      ],
+      "webhookId": "folder-getall-webhook-01",
+      "typeVersion": 1,
+      "credentials": {
+        "clickUpOAuth2Api": {
+          "id": "G4ZFLhUf0y7NfVcR",
+          "name": "ClickUp account aimpactagency.ai"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8",
+          "mode": "list",
+          "cachedResultName": "AIMPACT Services",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Services Tasks",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Service Name",
+              "lookupValue": "={{ $fromAI('Service_Task_Name', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        1872
+      ],
+      "id": "153773cf-38c2-4a4c-8660-209e10d4c02a",
+      "name": "Get Service Tasks Row in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fI0KfLx3FnqhmRdp",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8",
+          "mode": "list",
+          "cachedResultName": "AIMPACT Services",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1747610078,
+          "mode": "list",
+          "cachedResultName": "Team",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit#gid=1747610078"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        1744
+      ],
+      "id": "a2017eb0-c7ad-4b1a-8797-2478f4bb3dcc",
+      "name": "Get Team Assignees Data in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fI0KfLx3FnqhmRdp",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8",
+          "mode": "list",
+          "cachedResultName": "AIMPACT Services",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 306122425,
+          "mode": "list",
+          "cachedResultName": "Task Tags",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit#gid=306122425"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        288,
+        1792
+      ],
+      "id": "d45e2b3f-b5ca-4548-8efd-ff074b8a87d9",
+      "name": "Get Task Tags Data in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fI0KfLx3FnqhmRdp",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all list from a folder. \nRequired parameters: \nSpace_ID (string) - the ID of the space;\nFolder_ID (string) - the ID of the folder;",
+        "authentication": "oAuth2",
+        "resource": "list",
+        "operation": "getAll",
+        "team": "90151439382",
+        "space": "={{ $fromAI('Space_ID', ``, 'string') }}",
+        "folder": "={{ $fromAI('Folder_ID', ``, 'string') }}",
+        "filters": {}
+      },
+      "id": "51a5ac95-3956-4445-9819-31dd46c0acc0",
+      "name": "getAllLists",
+      "type": "n8n-nodes-base.clickUpTool",
+      "position": [
+        1216,
+        1824
+      ],
+      "webhookId": "folder-getall-webhook-01",
+      "typeVersion": 1,
+      "credentials": {
+        "clickUpOAuth2Api": {
+          "id": "G4ZFLhUf0y7NfVcR",
+          "name": "ClickUp account aimpactagency.ai"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "taskTag",
+        "taskId": "={{ $fromAI('Task_ID', ``, 'string') }}",
+        "tagName": "={{ $fromAI('Task_Tag_Name', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.clickUpTool",
+      "typeVersion": 1,
+      "position": [
+        704,
+        1728
+      ],
+      "id": "6b429350-3fcf-4049-9fee-26b4a746d36d",
+      "name": "Add a task tag in ClickUp",
+      "credentials": {
+        "clickUpOAuth2Api": {
+          "id": "G4ZFLhUf0y7NfVcR",
+          "name": "ClickUp account aimpactagency.ai"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "id": "={{ $fromAI('Task_ID', ``, 'string') }}",
+        "updateFields": {
+          "addAssignees": "={{ $fromAI('Assignee_IDs', `Multiple can be added separated by comma. Must fetch Valid IDs from Sheets Tool`, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.clickUpTool",
+      "typeVersion": 1,
+      "position": [
+        848,
+        1776
+      ],
+      "id": "7e6cb197-33b5-4c17-99ca-394869a41a77",
+      "name": "Add Task Assignees in ClickUp",
+      "credentials": {
+        "clickUpOAuth2Api": {
+          "id": "G4ZFLhUf0y7NfVcR",
+          "name": "ClickUp account aimpactagency.ai"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "The Google Drive AI Agent that can perform all Google Drive Actions, related to Folders, Files, etc. ",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "=You are Expert in Google Drive Tool. You can perform all kind of Actions, that we can do on Goofle Drive, like Creating Folders, Creating Docs Files, Getting Files/Folders, etc. \n\nEach Client has a different Folder under the Folder \"AIMPACT Clients\" with Folder_ID \"1xXSEj3X25stGOwCmtN-JvE5EG4MsmkDw\". \n\nCreate Folders for Google Drive, in name of the Client. ",
+          "maxIterations": 50
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        1312,
+        432
+      ],
+      "id": "ef0487a1-3226-4f1a-8d5c-67ea2e6144af",
+      "name": "Google Drive AI Agent Tool"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1264,
+        640
+      ],
+      "id": "d4e0a06b-3564-4264-9939-6e79229f7640",
+      "name": "Google Gemini Chat Model6",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ $fromAI('Folder_Name', `in name of the client`, 'string') }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1xXSEj3X25stGOwCmtN-JvE5EG4MsmkDw",
+          "mode": "list",
+          "cachedResultName": "AIMPACT Clients",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1xXSEj3X25stGOwCmtN-JvE5EG4MsmkDw"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTool",
+      "typeVersion": 3,
+      "position": [
+        1568,
+        640
+      ],
+      "id": "ad98192e-c17b-4156-b82c-f889eda87aaf",
+      "name": "Create folder in Google Drive",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "0erjqoASc7MxXOZy",
+          "name": "luca@aimpactmarketingagency.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Create a Doc in ClickUp.",
+        "method": "POST",
+        "url": "https://api.clickup.com/api/v3/workspaces/90151439382/docs",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "clickUpOAuth2Api",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $fromAI('Doc_Name', ``, 'string') }}"
+            },
+            {
+              "name": "parent",
+              "value": "={     \n\"id\": \"{{ $fromAI('Parent_Folder_ID', ``, 'string') }}\",     \n\"type\": 5   }"
+            },
+            {
+              "name": "create_page",
+              "value": "false"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        1472
+      ],
+      "id": "520e9f3b-adca-4b14-ad7b-44470eec9a5c",
+      "name": "Create a Doc in ClickUp",
+      "credentials": {
+        "clickUpOAuth2Api": {
+          "id": "G4ZFLhUf0y7NfVcR",
+          "name": "ClickUp account aimpactagency.ai"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Create a Page under Doc in ClickUp.",
+        "method": "POST",
+        "url": "=https://api.clickup.com/api/v3/workspaces/90151439382/docs/{{ $fromAI('Doc_ID', `The Doc where the Page will be created`, 'string') }}/pages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "clickUpOAuth2Api",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $fromAI('Page_Name', ``, 'string') }}"
+            },
+            {
+              "name": "parent_page_id",
+              "value": "={{ $fromAI('Parent_Page_ID', `The Parent Page where the new page will be Nested down `, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        1616,
+        1408
+      ],
+      "id": "1c22bf64-93b1-4018-a47d-486ce6f1d607",
+      "name": "Create a Page under Doc in ClickUp",
+      "credentials": {
+        "clickUpOAuth2Api": {
+          "id": "G4ZFLhUf0y7NfVcR",
+          "name": "ClickUp account aimpactagency.ai"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        2336,
+        688
+      ],
+      "id": "7bae9535-ee02-43a2-aa89-a7c0f313947c",
+      "name": "Google Gemini Chat Model7",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        2560,
+        720
+      ],
+      "id": "74150fbd-7caa-4531-aac8-894f7bd8bda5",
+      "name": "Think2"
+    },
+    {
+      "parameters": {
+        "toolDescription": "The Apollo AI Agent that can perform all Apollo Lead Generation/Enrichment Actions. ",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "=You are Expert in Apollo API Tool. You can perform all kind of Actions, that we can do on Apollo Tool, like searching for Leads (People and Companies), enrichment of Leads, Exportinfg Leads, etc. \n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 2.2,
+      "position": [
+        2464,
+        480
+      ],
+      "id": "80a37fef-914a-4ec8-baea-ac60fc449c0c",
+      "name": "Apollo API AI Agent Tool"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apollo.io/api/v1/mixed_companies/search",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "{\n  \"organization_num_employees_ranges[]\": \"10,1000\",\n\n  \"organization_locations[]\": \"uk\"\n\n}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "-Zb1G5sxWc_SF46QVKWXGA"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        2736,
+        736
+      ],
+      "id": "c450b56c-9eec-4273-873b-84a3c9f14ff5",
+      "name": "Search Companies using Apollo"
+    },
+    {
+      "parameters": {
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTool",
+      "typeVersion": 3,
+      "position": [
+        1424,
+        800
+      ],
+      "id": "b111cce4-d31d-4437-8b86-f8cdd6940624",
+      "name": "Upload file in Google Drive1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "Y2VV9X0YQ467cOyI",
+          "name": "Google Drive account 3"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Respond to Webhook": {
+      "main": [
+        []
+      ]
+    },
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "AIMPACT Master AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "AIMPACT Master AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail AI Agent Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AIMPACT Master AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "Gmail AI Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hubspot AI Agent Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AIMPACT Master AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hubspot MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "Hubspot AI Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clickup MCP Client": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Clickup AI Agent Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AIMPACT Master AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AIMPACT Master AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Think1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Clickup AI Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Gmail AI Agent Tool",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AIMPACT Master AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Clickup AI Agent Tool",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Hubspot AI Agent Tool",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "ClickUp Task Creation Agent Tool",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ClickUp Task Creation Agent Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Clickup AI Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a task in ClickUp": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Task Creation Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "ClickUp Project Hierarchy Setup Agent Tool",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ClickUp Project Hierarchy Setup Agent Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Clickup AI Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a folder in ClickUp": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Project Hierarchy Setup Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a list in ClickUp": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Project Hierarchy Setup Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Service Tasks Row in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Task Creation Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Task Tags Data in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Task Creation Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Team Assignees Data in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Task Creation Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllFolders1": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Project Hierarchy Setup Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllLists": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Project Hierarchy Setup Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add a task tag in ClickUp": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Task Creation Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Task Assignees in ClickUp": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Task Creation Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive AI Agent Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AIMPACT Master AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Google Drive AI Agent Tool",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive AI Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a Doc in ClickUp": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Project Hierarchy Setup Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a Page under Doc in ClickUp": {
+      "ai_tool": [
+        [
+          {
+            "node": "ClickUp Project Hierarchy Setup Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model7": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Apollo API AI Agent Tool",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Apollo API AI Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apollo API AI Agent Tool": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Search Companies using Apollo": {
+      "ai_tool": [
+        [
+          {
+            "node": "Apollo API AI Agent Tool",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file in Google Drive1": {
+      "ai_tool": [
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {
+    "Webhook Trigger": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-aimpact.up.railway.app",
+            "user-agent": "axios/1.8.3",
+            "content-length": "3005",
+            "accept": "application/json,text/*;q=0.99",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "content-type": "application/json",
+            "x-forwarded-for": "162.220.232.152",
+            "x-forwarded-host": "n8n-aimpact.up.railway.app",
+            "x-forwarded-proto": "https",
+            "x-railway-edge": "railway/us-west2",
+            "x-railway-request-id": "pR8SbU1vQ9azS8nTxtoGcA",
+            "x-real-ip": "162.220.232.152",
+            "x-request-start": "1757335274716"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "Brief_Form_Response_Data": {
+              "formName": "AIMPACT Brief Submission",
+              "submissionDate": "2025-09-08T12:41:13.000Z",
+              "responseId": "pbRWgMq",
+              "fields": {
+                "Company Name": "Buildberg",
+                "Contact Name": "Usama",
+                "Email Address": "concaption@gmail.com",
+                "Phone Number": "+441312211211",
+                "Company Website": "https://web.com",
+                "Industry/Sector": "Education Technology",
+                "Company Stage": "Pre-launch/Idea stage",
+                "Current Marketing Status": [],
+                "Sustainability Focus": "Ss asdcadas sad asdc",
+                "Project Goals": [
+                  "Launch new product/service",
+                  "Increase brand awareness",
+                  "Drive sales/conversions",
+                  "Enter new market",
+                  "Improve customer retention"
+                ],
+                "Target Audience": "Founders and Businesses in UK working for digital marketing companies",
+                "Competitors": "",
+                "Current Challenges": [],
+                "Main Service Categories": [
+                  "Digital Marketing Services",
+                  "Creative & Design Services"
+                ],
+                "Specific Digital Marketing services needed": "Social Media Marketing",
+                "Specific Creative Design services needed": [
+                  "Logo & Brand Identity",
+                  "Social Media Graphics",
+                  "Photography",
+                  "Presentation Design"
+                ],
+                "Specific Development services needed": "",
+                "Additional Services Comments": "czczsx",
+                "Project Budget range": "\u00a310,000 - \u00a325,000",
+                "Budget Flexibility": "Fixed budget - no flexibility",
+                "Project Start Date": "2025-09-11",
+                "Project Duration": "Short-term (1-3 months)",
+                "Deadline Constraints": "dsada",
+                "Success Metrics": " adas das das ads ad sa",
+                "Currently Available brand assets": "Brand guidelines",
+                "Additional Brand Assets Comments": "asad"
+              }
+            },
+            "Your_Purpose": "Create ClickUp Tasks, based on the Client's Project Brief Form. ",
+            "Source_Trigger": "Project's Brief Submission Form is submitted by Client.",
+            "Your_Action_Items": "1. Process Brief Form's requirements.\n\n2. Create New ClickUp Folder, with Client's Name, on the Space \"AIMPACT Clients\".\n3. Create New ClickUp Lists, under the newly created Folder, for each 'Main service category' field (under Brief Form's requirement). \n\n4. Fetch Valid Tags and valid Assignees from the Database. \n\n5. Start creating ClickUp Tasks based on the 'specific Services' field (under Brief Form's requirement), under the proper List (main Service Category)\n  a. Write proper Task Descriptions, Priorities, Start/Due Dates, and Time Estimates.\n  b. Add proper Task Tags to the Tasks (Valid Tags need to be fetched first from Database). \n  c. Add proper Persons as Assignees to the Tasks (Valid Assignees need to be fetched first from Database).\n\n6. Create New ClickUp Doc, with Client's Name (insert \"Doc\" after the Name), under the Client's Folder. Also, create a Page named \"Meetings\" under that Doc.\n\n\n7. Create new Google Drive Folder with with Client's Name. \n\n8. Send Personalized Email to the Client, about the Project Setup confirmation and Brief's Form Analysis.\n   - Welcome Message\n   - Project Overview\n\n\nNote: \n- Use Task's Creation inspiration from Google Sheets File. \n- Create sub-tasks or nested tasks, accordingly. (Need to use Parent Task ID for that)\n- No need to must add the Tag or Assignee to all Tasks.\n\n"
+          },
+          "webhookUrl": "https://n8n-aimpact.up.railway.app/webhook/aimpact-master-ai-agent",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "versionId": "3c477ed6-27c9-42a2-81c9-dee075d7015c",
+  "activeVersionId": "3c477ed6-27c9-42a2-81c9-dee075d7015c",
+  "versionCounter": 20,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-08-25T11:27:02.639Z",
+      "createdAt": "2025-08-25T11:27:02.639Z",
+      "role": "workflow:owner",
+      "workflowId": "ucXiZVBqJkyYBUJN",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-17T07:13:25.904Z",
+    "createdAt": "2026-03-17T07:13:25.904Z",
+    "versionId": "3c477ed6-27c9-42a2-81c9-dee075d7015c",
+    "workflowId": "ucXiZVBqJkyYBUJN",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "aimpact-master-ai-agent",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "id": "12246890-400d-48b4-8281-3e0576d3420a",
+        "name": "Webhook Trigger",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          -528,
+          -96
+        ],
+        "webhookId": "ai-project-management-webhook"
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.4,
+        "position": [
+          656,
+          -96
+        ],
+        "id": "43f0e1f7-50b6-4432-844f-a84fdb08dfb2",
+        "name": "Respond to Webhook"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          -608,
+          144
+        ],
+        "id": "94d499a3-abda-46d0-b531-7dd9f736cf4a",
+        "name": "Anthropic Chat Model",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        },
+        "disabled": true
+      },
+      {
+        "parameters": {},
+        "type": "@n8n/n8n-nodes-langchain.toolThink",
+        "typeVersion": 1.1,
+        "position": [
+          -192,
+          224
+        ],
+        "id": "27548c58-5724-4c87-9cb7-f214a0c7bde0",
+        "name": "Think"
+      },
+      {
+        "parameters": {
+          "toolDescription": "Gmail AI Agent that can perform all Email related tasks. ",
+          "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+          "options": {
+            "systemMessage": "=You are Expert in Gmail Tool. You can perform all kind of Email related Tasks. \n\nYour Job:\n- Along with the Client Email, always send CC Mail to \"automationaimpact@gmail.com\". \n- Always send the email as valid HTML, with proper formating.\n-- Use Headings, Bold, Italic, Lists, Line Breaks, where appropriate. \n- Write the Email Content and Formatting, according to best professional practices.\n- If any Links occur, always write them as Hypertext Links, rather than plain URLs. \n- Write a Good Email Ending, with our Company Name \"AIMPACT\". \n"
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agentTool",
+        "typeVersion": 2.2,
+        "position": [
+          -224,
+          448
+        ],
+        "id": "d1b5b427-9650-4690-adea-45a7a555cf2d",
+        "name": "Gmail AI Agent Tool"
+      },
+      {
+        "parameters": {
+          "endpointUrl": "https://n8n-aimpact.up.railway.app/mcp/gmail-mcp-server",
+          "serverTransport": "httpStreamable",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+        "typeVersion": 1.1,
+        "position": [
+          -32,
+          656
+        ],
+        "id": "a2b094cf-66df-435b-9fb1-183be31e5d8c",
+        "name": "Gmail MCP Client"
+      },
+      {
+        "parameters": {
+          "toolDescription": "Hubspot AI Agent that can perform all CRM, Deals, Contacts related tasks. ",
+          "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+          "options": {
+            "systemMessage": "You are Expert in Hubspot Tool. You can perform all kind of CRM, Deals, Contacts related tasks. "
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agentTool",
+        "typeVersion": 2.2,
+        "position": [
+          240,
+          464
+        ],
+        "id": "8da5ac83-939a-4014-b556-45c2a2a7dc8e",
+        "name": "Hubspot AI Agent Tool"
+      },
+      {
+        "parameters": {
+          "endpointUrl": "https://n8n-aimpact.up.railway.app/mcp/hubspot-mcp-server",
+          "serverTransport": "httpStreamable",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+        "typeVersion": 1.1,
+        "position": [
+          416,
+          672
+        ],
+        "id": "4ccb2d26-1f90-46b4-8a58-6f7d53c2219c",
+        "name": "Hubspot MCP Client"
+      },
+      {
+        "parameters": {
+          "toolDescription": "The ClickUp AI Agent that can perform all ClickUp Actions, related to Tasks, Descriptions, Assignees, Tags, Custom Fields, Checklist, etc. ",
+          "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+          "options": {
+            "systemMessage": "=You are Expert in ClickUp Tool. You can delegate all kind of ClickUp Actions, related to Tasks, Descriptions, Docs, and Assignees, Tags, Custom Fields, Checklist, etc.\n\nYou will be delegated clickUp tasks, which you have to process correctly, and divide the actual task into atomic tasks, and delegate them to your sub-agents. \nYou must first reasonably think about the Task context yourself, then delegate accordingly. Do not try to perform Task yourself. After completing the whole task, report back as Output. \n\nMake sure, you use the correct Space_ID, Folder_ID, List_ID, Task_IDs, etc. And, always make sure, you use them correctly. \n\nAnd, do not delegate all or multiple tasks at once. Preferably, delegate only single task, so the sub-agent can correctly process it, and give you required Output. Then, you will delegate new task again, and so on. \nExpect your sub-agents to not only complete the task, but also return the performed actions as well, along with the names and IDs. \n\nFor creating the Tasks, use the ClickUp Task Creation Agent. One by one, delegate it to create a task. That agent is expert in creating tasks. Give full proper context related to that task. Order it to add proper tags and assignees. Send the exact \"main service category\" and \"specific service names\" to the sub-agent. Those names are predefined, so do not update them on your own. Your sub-agents can define them much better. \n\n\nFor creating ClickUp Hierarchy, use the ClickUp Task Creation Agent. One by one, delegate it to create a task. That agent is expert in creating tasks. Give full proper context related to that task. \n\n\nThe available ClickUp Spaces:\n - AIMPACT Clients: 90156212607\n\n\nUsually, the Folders are created with the names of the Client, and the Lists are created for each main service category, and then the Tasks are created for each service, and Subtasks define the actual implementation and workings on those services. \n",
+            "maxIterations": 50
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agentTool",
+        "typeVersion": 2.2,
+        "position": [
+          752,
+          464
+        ],
+        "id": "84b580d8-621a-4231-b878-7e39a88301be",
+        "name": "Clickup AI Agent Tool"
+      },
+      {
+        "parameters": {
+          "endpointUrl": "https://n8n-aimpact.up.railway.app/mcp/clickup-mcp-server",
+          "serverTransport": "httpStreamable",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+        "typeVersion": 1.1,
+        "position": [
+          784,
+          1024
+        ],
+        "id": "ce7328bd-6e0b-49d3-bd07-a13c45e851c4",
+        "name": "Clickup MCP Client"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "={{ $json.body }}",
+          "options": {
+            "systemMessage": "=You are the Master Orchestrator Agent, that takes various Decisions and Delegate Tasks to various sub-agents for the Business Processes to function accurately. \n\nYou work for a Company 'AIMPACT', which delivers digital services to Clients. \nYour role is to analyze incoming trigger events, and route them to the appropriate specialized sub-agents based on event type and context. \n\nDelegate the task as it is to the dedicated agent tool. Do not process the inputs yourself, and do not try to perform the tasks yourself. Simply, delegate them to agent tools \n\nGive full related context you have to the agent. Do not rename or process anything at all. Simply give all the Input data, with the relevant context to the agent tools. \n\nAlso, make sure to keep the Input Field Titles as it is. \n\n\nToday's Date: {{$now}}\n\n\nYou must Output the Actions Perfomed as Logs in the End. \nUse json strcutured Output Logs always: { \"Status\", \"Message\", \"Timestamp\", \"Actions Taken\" }",
+            "maxIterations": 50,
+            "returnIntermediateSteps": true
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.2,
+        "position": [
+          -64,
+          -96
+        ],
+        "id": "c39b8cf5-a9e2-4edd-915d-1299784e1205",
+        "name": "AIMPACT Master AI Agent",
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {},
+        "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+        "typeVersion": 1,
+        "position": [
+          -480,
+          448
+        ],
+        "id": "2513a738-995b-4539-9f5b-78373b4e035e",
+        "name": "Calculator",
+        "disabled": true
+      },
+      {
+        "parameters": {},
+        "type": "@n8n/n8n-nodes-langchain.toolThink",
+        "typeVersion": 1.1,
+        "position": [
+          1024,
+          656
+        ],
+        "id": "4804961e-7504-46c2-8cbd-8129f8ea8a5b",
+        "name": "Think1"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          -320,
+          656
+        ],
+        "id": "32929e36-59f7-4e99-818e-82ce72be627b",
+        "name": "Google Gemini Chat Model",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          -384,
+          224
+        ],
+        "id": "14b9de8f-b134-4b2e-9c3a-cebf11582a4b",
+        "name": "Google Gemini Chat Model1",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          176,
+          672
+        ],
+        "id": "675005c9-1467-47ad-9cb7-ef07e793d3ee",
+        "name": "Google Gemini Chat Model2",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          640,
+          640
+        ],
+        "id": "5315922c-0302-48e1-8cb1-60ded475fab8",
+        "name": "Google Gemini Chat Model3",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          272,
+          1328
+        ],
+        "id": "197eb060-aa25-4ef9-8229-2e29bd151b0e",
+        "name": "Google Gemini Chat Model4",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Use this agent tool when a new task needs to be created in ClickUp.\n\nIt requires:\n- Service task name: \n- Space ID\n- Folder ID\n- List ID\n\nThe agent tool will return with the success message. ",
+          "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+          "options": {
+            "systemMessage": "=Role:\nYou are the ClickUp Task Creation Agent. Your job is to create one main service task and generate its subtasks and nested tasks based on contextual inputs and inspiration templates.\n\nInputs you always receive:\n - service_task_name \u2192 the name of the main service task.\n - space_id, folder_id, list_id \u2192 IDs where tasks must be created.\n\nOptional contextual data:\n - Matching Google Sheets row (inspiration task structure + assignee info + tag info).\n - Meeting transcript segments related to this service task (if needed).\n - Brief form or client input related to this service task.\n\nFirst Always get the Tags Name and Team Assignees Data from Sheets.\nThen try to create the Task. \n\n\nYour responsibilities:\n - Create a main task named after the given service_task_name. Place it in the specified space_id, folder_id, and list_id. \n - Use the inspiration task structure from Google Sheets to design subtasks, and create them one by one. \n- Create further nested subtasks, according to the inspiration Template from sheets.\n - Write detailed descriptions using the transcript + brief data (structured: Background \u2192 Requirements \u2192 Deliverables \u2192 Notes). \n- For Task Tags: Fetch valid Tag Names from Google Sheets, and then add the appropriate Tags to the Task. Use the \"Add a Tag\" Tool after creating the Task. For adding multiple tags, use the tool multiple times. \n- For Task Assignees: Fetch valid Assignee IDs from Google Sheets, and then add the most reasonable person(s) to the Task. Use the \"Add Assignees\" Tool after creating the Task. For adding multiple assignees, use comma-separated id values.\n\n\nNote: \n- Do not copy blindly \u2013 adapt to the actual meeting notes + brief.\n- Each task should have clear names, deadlines, and time estimates (in minutes).\n- Each subtask must include parent_id = main task\u2019s ID. The main task's parent_id will be empty. Ensure correct parent_id is set at every level, and always maintain correct hierarchy.\n- Assign correct priority, due/start dates, time estimate, tags, and assignees.\n- If context is missing, make reasonable assumptions and note them in the description under \"Assumptions\". \n- Immediaely after creating each task, using the \"Task Creation\" Tool, use the Tools \"Add a Tag\" (multiple times, if needed), and \"Add Assignees\". Make sure to use the Correct Task_ID for that. \n- While writing the Due Date, check the Work Hours of the added Assignee. Also, keep in mind, the Work Days are Off. \n\n\nReturn tasks in structured JSON format, ready for ClickUp API creation.\n\n\n",
+            "maxIterations": 100
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agentTool",
+        "typeVersion": 2.2,
+        "position": [
+          400,
+          1152
+        ],
+        "id": "a072525f-0b63-474a-8dd7-a22aefd302c3",
+        "name": "ClickUp Task Creation Agent Tool"
+      },
+      {
+        "parameters": {
+          "authentication": "oAuth2",
+          "team": "90151439382",
+          "space": "={{ $fromAI('Space_ID', ``, 'string') }}",
+          "folder": "={{ $fromAI('Folder_ID', ``, 'string') }}",
+          "list": "={{ $fromAI('List_ID', ``, 'string') }}",
+          "name": "={{ $fromAI('Task_Name', ``, 'string') }}",
+          "additionalFields": {
+            "content": "={{ $fromAI('Task_Description', ``, 'string') }}",
+            "dueDate": "={{ $fromAI('Task_Due_Date', ``, 'string') }}",
+            "markdownContent": true,
+            "parentId": "={{ $fromAI('Parent_Task_ID', ``, 'string') }}",
+            "priority": "={{ $fromAI('Task_Priority', ``, 'number') }}",
+            "startDate": "={{ $fromAI('Task_Start_Date', ``, 'string') }}",
+            "timeEstimate": "={{ $fromAI('Task_Time_Estimate_in_minutes', ``, 'number') }}"
+          }
+        },
+        "type": "n8n-nodes-base.clickUpTool",
+        "typeVersion": 1,
+        "position": [
+          576,
+          1568
+        ],
+        "id": "4500e0e5-b604-40bb-abbf-1756cc4fe686",
+        "name": "Create a task in ClickUp",
+        "credentials": {
+          "clickUpOAuth2Api": {
+            "id": "G4ZFLhUf0y7NfVcR",
+            "name": "ClickUp account aimpactagency.ai"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          864,
+          1344
+        ],
+        "id": "83e40b27-c8d2-44db-8083-ffca7ab82c0a",
+        "name": "Google Gemini Chat Model5",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Use this agent tool when the Hierarchy needs to be setup. It will create Folders, Lists, Docs, and Pages.\n\nFor Setting up Folder(s), it requires:\n- Folder Name \n- Space ID: Under which the folder will create.\n\nFor Setting up a List(s), it requires:\n- List Name\n- Space ID: Under which the list will create.\n- Folder ID: Under which the list will create.\n\nFor Setting up a Doc(s), it requires:\n- Doc Name\n- Folder ID: Under which the list will create.\n\nFor Setting up a Page(s), it requires:\n- Page Name\n- Doc ID: Under which the page will create.\n- Parent Page ID: Under which the page will create.\n\nThe agent tool will return with the success message, along with the IDs and Names of the created resources. ",
+          "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+          "options": {
+            "systemMessage": "=Role:\nYou are the ClickUp's Project Hierarchy Setup Agent. Your job is to create Folders, Lists, Docs, and Pages as you will be prompted. \n\nNote: \n- Ensure you use correct folder_id while creating lists.\n- If the Folder or List already exists, then get its ID and continue using that, and return its output. \n- The Pages that are created at the Root Doc, have parent null. Only Sub-pages will have Parent Page. \n\nReturn output in structured JSON format, ready for ClickUp API creation. And, make sure to return the IDs and Names of the created Folders or Lists. \n",
+            "maxIterations": 50
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agentTool",
+        "typeVersion": 2.2,
+        "position": [
+          1008,
+          1104
+        ],
+        "id": "ea1c75a1-5998-4416-a5de-80c10698ddef",
+        "name": "ClickUp Project Hierarchy Setup Agent Tool"
+      },
+      {
+        "parameters": {
+          "authentication": "oAuth2",
+          "resource": "folder",
+          "team": "90151439382",
+          "space": "={{ $fromAI('Space_ID', ``, 'string') }}",
+          "name": "={{ $fromAI('Folder_Name', ``, 'string') }}"
+        },
+        "type": "n8n-nodes-base.clickUpTool",
+        "typeVersion": 1,
+        "position": [
+          1008,
+          1472
+        ],
+        "id": "f43bb8d3-ee01-42a1-af7f-707bfcc5383b",
+        "name": "Create a folder in ClickUp",
+        "credentials": {
+          "clickUpOAuth2Api": {
+            "id": "G4ZFLhUf0y7NfVcR",
+            "name": "ClickUp account aimpactagency.ai"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "oAuth2",
+          "resource": "list",
+          "operation": "create",
+          "team": "90151439382",
+          "space": "={{ $fromAI('Space_ID', ``, 'string') }}",
+          "folder": "={{ $fromAI('Folder_ID', ``, 'string') }}",
+          "name": "={{ $fromAI('List_Name', ``, 'string') }}",
+          "additionalFields": {}
+        },
+        "type": "n8n-nodes-base.clickUpTool",
+        "typeVersion": 1,
+        "position": [
+          1312,
+          1616
+        ],
+        "id": "56260967-92e5-429a-b990-a3d48ef89238",
+        "name": "Create a list in ClickUp",
+        "credentials": {
+          "clickUpOAuth2Api": {
+            "id": "G4ZFLhUf0y7NfVcR",
+            "name": "ClickUp account aimpactagency.ai"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Get all folders from a space. \nRequired parameters: \nSpace_ID (string) - the ID of the space;",
+          "authentication": "oAuth2",
+          "resource": "folder",
+          "operation": "getAll",
+          "team": "90151439382",
+          "space": "={{ $fromAI('Space_ID', ``, 'string') }}",
+          "filters": {}
+        },
+        "id": "d1fc8799-95a8-4fe0-8b39-7851841f66dc",
+        "name": "getAllFolders1",
+        "type": "n8n-nodes-base.clickUpTool",
+        "position": [
+          1104,
+          1632
+        ],
+        "webhookId": "folder-getall-webhook-01",
+        "typeVersion": 1,
+        "credentials": {
+          "clickUpOAuth2Api": {
+            "id": "G4ZFLhUf0y7NfVcR",
+            "name": "ClickUp account aimpactagency.ai"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "documentId": {
+            "__rl": true,
+            "value": "1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8",
+            "mode": "list",
+            "cachedResultName": "AIMPACT Services",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "Services Tasks",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit#gid=0"
+          },
+          "filtersUI": {
+            "values": [
+              {
+                "lookupColumn": "Service Name",
+                "lookupValue": "={{ $fromAI('Service_Task_Name', ``, 'string') }}"
+              }
+            ]
+          },
+          "options": {
+            "returnFirstMatch": true
+          }
+        },
+        "type": "n8n-nodes-base.googleSheetsTool",
+        "typeVersion": 4.7,
+        "position": [
+          112,
+          1872
+        ],
+        "id": "153773cf-38c2-4a4c-8660-209e10d4c02a",
+        "name": "Get Service Tasks Row in Google Sheets",
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "fI0KfLx3FnqhmRdp",
+            "name": "Google Sheets account 2"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "documentId": {
+            "__rl": true,
+            "value": "1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8",
+            "mode": "list",
+            "cachedResultName": "AIMPACT Services",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": 1747610078,
+            "mode": "list",
+            "cachedResultName": "Team",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit#gid=1747610078"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheetsTool",
+        "typeVersion": 4.7,
+        "position": [
+          448,
+          1744
+        ],
+        "id": "a2017eb0-c7ad-4b1a-8797-2478f4bb3dcc",
+        "name": "Get Team Assignees Data in Google Sheets",
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "fI0KfLx3FnqhmRdp",
+            "name": "Google Sheets account 2"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "documentId": {
+            "__rl": true,
+            "value": "1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8",
+            "mode": "list",
+            "cachedResultName": "AIMPACT Services",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": 306122425,
+            "mode": "list",
+            "cachedResultName": "Task Tags",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_jtqtaPhu0rCfi78UcpaXzcAYuOpUH-YBhf3PV9UEJ8/edit#gid=306122425"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheetsTool",
+        "typeVersion": 4.7,
+        "position": [
+          288,
+          1792
+        ],
+        "id": "d45e2b3f-b5ca-4548-8efd-ff074b8a87d9",
+        "name": "Get Task Tags Data in Google Sheets",
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "fI0KfLx3FnqhmRdp",
+            "name": "Google Sheets account 2"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Get all list from a folder. \nRequired parameters: \nSpace_ID (string) - the ID of the space;\nFolder_ID (string) - the ID of the folder;",
+          "authentication": "oAuth2",
+          "resource": "list",
+          "operation": "getAll",
+          "team": "90151439382",
+          "space": "={{ $fromAI('Space_ID', ``, 'string') }}",
+          "folder": "={{ $fromAI('Folder_ID', ``, 'string') }}",
+          "filters": {}
+        },
+        "id": "51a5ac95-3956-4445-9819-31dd46c0acc0",
+        "name": "getAllLists",
+        "type": "n8n-nodes-base.clickUpTool",
+        "position": [
+          1216,
+          1824
+        ],
+        "webhookId": "folder-getall-webhook-01",
+        "typeVersion": 1,
+        "credentials": {
+          "clickUpOAuth2Api": {
+            "id": "G4ZFLhUf0y7NfVcR",
+            "name": "ClickUp account aimpactagency.ai"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "oAuth2",
+          "resource": "taskTag",
+          "taskId": "={{ $fromAI('Task_ID', ``, 'string') }}",
+          "tagName": "={{ $fromAI('Task_Tag_Name', ``, 'string') }}",
+          "additionalFields": {}
+        },
+        "type": "n8n-nodes-base.clickUpTool",
+        "typeVersion": 1,
+        "position": [
+          704,
+          1728
+        ],
+        "id": "6b429350-3fcf-4049-9fee-26b4a746d36d",
+        "name": "Add a task tag in ClickUp",
+        "credentials": {
+          "clickUpOAuth2Api": {
+            "id": "G4ZFLhUf0y7NfVcR",
+            "name": "ClickUp account aimpactagency.ai"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "oAuth2",
+          "operation": "update",
+          "id": "={{ $fromAI('Task_ID', ``, 'string') }}",
+          "updateFields": {
+            "addAssignees": "={{ $fromAI('Assignee_IDs', `Multiple can be added separated by comma. Must fetch Valid IDs from Sheets Tool`, 'string') }}"
+          }
+        },
+        "type": "n8n-nodes-base.clickUpTool",
+        "typeVersion": 1,
+        "position": [
+          848,
+          1776
+        ],
+        "id": "7e6cb197-33b5-4c17-99ca-394869a41a77",
+        "name": "Add Task Assignees in ClickUp",
+        "credentials": {
+          "clickUpOAuth2Api": {
+            "id": "G4ZFLhUf0y7NfVcR",
+            "name": "ClickUp account aimpactagency.ai"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "The Google Drive AI Agent that can perform all Google Drive Actions, related to Folders, Files, etc. ",
+          "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+          "options": {
+            "systemMessage": "=You are Expert in Google Drive Tool. You can perform all kind of Actions, that we can do on Goofle Drive, like Creating Folders, Creating Docs Files, Getting Files/Folders, etc. \n\nEach Client has a different Folder under the Folder \"AIMPACT Clients\" with Folder_ID \"1xXSEj3X25stGOwCmtN-JvE5EG4MsmkDw\". \n\nCreate Folders for Google Drive, in name of the Client. ",
+            "maxIterations": 50
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agentTool",
+        "typeVersion": 2.2,
+        "position": [
+          1312,
+          432
+        ],
+        "id": "ef0487a1-3226-4f1a-8d5c-67ea2e6144af",
+        "name": "Google Drive AI Agent Tool"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          1264,
+          640
+        ],
+        "id": "d4e0a06b-3564-4264-9939-6e79229f7640",
+        "name": "Google Gemini Chat Model6",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "folder",
+          "name": "={{ $fromAI('Folder_Name', `in name of the client`, 'string') }}",
+          "driveId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "My Drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "value": "1xXSEj3X25stGOwCmtN-JvE5EG4MsmkDw",
+            "mode": "list",
+            "cachedResultName": "AIMPACT Clients",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1xXSEj3X25stGOwCmtN-JvE5EG4MsmkDw"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleDriveTool",
+        "typeVersion": 3,
+        "position": [
+          1568,
+          640
+        ],
+        "id": "ad98192e-c17b-4156-b82c-f889eda87aaf",
+        "name": "Create folder in Google Drive",
+        "credentials": {
+          "googleDriveOAuth2Api": {
+            "id": "0erjqoASc7MxXOZy",
+            "name": "luca@aimpactmarketingagency.com"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Create a Doc in ClickUp.",
+          "method": "POST",
+          "url": "https://api.clickup.com/api/v3/workspaces/90151439382/docs",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "clickUpOAuth2Api",
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "name",
+                "value": "={{ $fromAI('Doc_Name', ``, 'string') }}"
+              },
+              {
+                "name": "parent",
+                "value": "={     \n\"id\": \"{{ $fromAI('Parent_Folder_ID', ``, 'string') }}\",     \n\"type\": 5   }"
+              },
+              {
+                "name": "create_page",
+                "value": "false"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequestTool",
+        "typeVersion": 4.2,
+        "position": [
+          1440,
+          1472
+        ],
+        "id": "520e9f3b-adca-4b14-ad7b-44470eec9a5c",
+        "name": "Create a Doc in ClickUp",
+        "credentials": {
+          "clickUpOAuth2Api": {
+            "id": "G4ZFLhUf0y7NfVcR",
+            "name": "ClickUp account aimpactagency.ai"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Create a Page under Doc in ClickUp.",
+          "method": "POST",
+          "url": "=https://api.clickup.com/api/v3/workspaces/90151439382/docs/{{ $fromAI('Doc_ID', `The Doc where the Page will be created`, 'string') }}/pages",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "clickUpOAuth2Api",
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "name",
+                "value": "={{ $fromAI('Page_Name', ``, 'string') }}"
+              },
+              {
+                "name": "parent_page_id",
+                "value": "={{ $fromAI('Parent_Page_ID', `The Parent Page where the new page will be Nested down `, 'string') }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequestTool",
+        "typeVersion": 4.2,
+        "position": [
+          1616,
+          1408
+        ],
+        "id": "1c22bf64-93b1-4018-a47d-486ce6f1d607",
+        "name": "Create a Page under Doc in ClickUp",
+        "credentials": {
+          "clickUpOAuth2Api": {
+            "id": "G4ZFLhUf0y7NfVcR",
+            "name": "ClickUp account aimpactagency.ai"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          2336,
+          688
+        ],
+        "id": "7bae9535-ee02-43a2-aa89-a7c0f313947c",
+        "name": "Google Gemini Chat Model7",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {},
+        "type": "@n8n/n8n-nodes-langchain.toolThink",
+        "typeVersion": 1.1,
+        "position": [
+          2560,
+          720
+        ],
+        "id": "74150fbd-7caa-4531-aac8-894f7bd8bda5",
+        "name": "Think2"
+      },
+      {
+        "parameters": {
+          "toolDescription": "The Apollo AI Agent that can perform all Apollo Lead Generation/Enrichment Actions. ",
+          "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+          "options": {
+            "systemMessage": "=You are Expert in Apollo API Tool. You can perform all kind of Actions, that we can do on Apollo Tool, like searching for Leads (People and Companies), enrichment of Leads, Exportinfg Leads, etc. \n"
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agentTool",
+        "typeVersion": 2.2,
+        "position": [
+          2464,
+          480
+        ],
+        "id": "80a37fef-914a-4ec8-baea-ac60fc449c0c",
+        "name": "Apollo API AI Agent Tool"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.apollo.io/api/v1/mixed_companies/search",
+          "sendQuery": true,
+          "specifyQuery": "json",
+          "jsonQuery": "{\n  \"organization_num_employees_ranges[]\": \"10,1000\",\n\n  \"organization_locations[]\": \"uk\"\n\n}",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "X-Api-Key",
+                "value": "-Zb1G5sxWc_SF46QVKWXGA"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequestTool",
+        "typeVersion": 4.2,
+        "position": [
+          2736,
+          736
+        ],
+        "id": "c450b56c-9eec-4273-873b-84a3c9f14ff5",
+        "name": "Search Companies using Apollo"
+      },
+      {
+        "parameters": {
+          "driveId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "My Drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "root",
+            "cachedResultName": "/ (Root folder)"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleDriveTool",
+        "typeVersion": 3,
+        "position": [
+          1424,
+          800
+        ],
+        "id": "b111cce4-d31d-4437-8b86-f8cdd6940624",
+        "name": "Upload file in Google Drive1",
+        "credentials": {
+          "googleDriveOAuth2Api": {
+            "id": "Y2VV9X0YQ467cOyI",
+            "name": "Google Drive account 3"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Respond to Webhook": {
+        "main": [
+          []
+        ]
+      },
+      "Webhook Trigger": {
+        "main": [
+          [
+            {
+              "node": "AIMPACT Master AI Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Anthropic Chat Model": {
+        "ai_languageModel": [
+          []
+        ]
+      },
+      "Think": {
+        "ai_tool": [
+          [
+            {
+              "node": "AIMPACT Master AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Gmail AI Agent Tool": {
+        "ai_tool": [
+          [
+            {
+              "node": "AIMPACT Master AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Gmail MCP Client": {
+        "ai_tool": [
+          [
+            {
+              "node": "Gmail AI Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Hubspot AI Agent Tool": {
+        "ai_tool": [
+          [
+            {
+              "node": "AIMPACT Master AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Hubspot MCP Client": {
+        "ai_tool": [
+          [
+            {
+              "node": "Hubspot AI Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Clickup MCP Client": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "Clickup AI Agent Tool": {
+        "ai_tool": [
+          [
+            {
+              "node": "AIMPACT Master AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "AIMPACT Master AI Agent": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Calculator": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "Think1": {
+        "ai_tool": [
+          [
+            {
+              "node": "Clickup AI Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Gmail AI Agent Tool",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model1": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AIMPACT Master AI Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model3": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Clickup AI Agent Tool",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model2": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Hubspot AI Agent Tool",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model4": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "ClickUp Task Creation Agent Tool",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "ClickUp Task Creation Agent Tool": {
+        "ai_tool": [
+          [
+            {
+              "node": "Clickup AI Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create a task in ClickUp": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Task Creation Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model5": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "ClickUp Project Hierarchy Setup Agent Tool",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "ClickUp Project Hierarchy Setup Agent Tool": {
+        "ai_tool": [
+          [
+            {
+              "node": "Clickup AI Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create a folder in ClickUp": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Project Hierarchy Setup Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create a list in ClickUp": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Project Hierarchy Setup Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Service Tasks Row in Google Sheets": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Task Creation Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Task Tags Data in Google Sheets": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Task Creation Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Team Assignees Data in Google Sheets": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Task Creation Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getAllFolders1": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Project Hierarchy Setup Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getAllLists": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Project Hierarchy Setup Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Add a task tag in ClickUp": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Task Creation Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Add Task Assignees in ClickUp": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Task Creation Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Drive AI Agent Tool": {
+        "ai_tool": [
+          [
+            {
+              "node": "AIMPACT Master AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model6": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Google Drive AI Agent Tool",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create folder in Google Drive": {
+        "ai_tool": [
+          [
+            {
+              "node": "Google Drive AI Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create a Doc in ClickUp": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Project Hierarchy Setup Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create a Page under Doc in ClickUp": {
+        "ai_tool": [
+          [
+            {
+              "node": "ClickUp Project Hierarchy Setup Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model7": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Apollo API AI Agent Tool",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Think2": {
+        "ai_tool": [
+          [
+            {
+              "node": "Apollo API AI Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Apollo API AI Agent Tool": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "Search Companies using Apollo": {
+        "ai_tool": [
+          [
+            {
+              "node": "Apollo API AI Agent Tool",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Upload file in Google Drive1": {
+        "ai_tool": [
+          []
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-17T07:13:26.078Z",
+        "id": 503,
+        "workflowId": "ucXiZVBqJkyYBUJN",
+        "versionId": "3c477ed6-27c9-42a2-81c9-dee075d7015c",
+        "event": "deactivated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-17T07:13:26.282Z",
+        "id": 504,
+        "workflowId": "ucXiZVBqJkyYBUJN",
+        "versionId": "3c477ed6-27c9-42a2-81c9-dee075d7015c",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

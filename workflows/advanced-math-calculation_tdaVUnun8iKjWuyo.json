@@ -1,0 +1,421 @@
+{
+  "updatedAt": "2026-03-24T07:55:51.229Z",
+  "createdAt": "2026-03-24T07:52:55.299Z",
+  "id": "tdaVUnun8iKjWuyo",
+  "name": "Advanced Math & Calculation",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "math-solver",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-math",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        250,
+        300
+      ],
+      "webhookId": "math-solver-wh"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build the Math solver request\nconst body = $input.first().json.body;\nconst problem = body.problem || \"No problem provided\";\nconst problemType = body.type || \"general\";\n\nconst systemPrompt = \"You are an advanced mathematical problem solver. Given a math problem, you must:\\n\\n1. Interpret the problem clearly\\n2. Provide a step-by-step solution\\n3. Generate JavaScript code that computes the answer (using Math library functions)\\n\\nReturn your response as structured JSON:\\n\\n{\\n  \\\"problem_interpretation\\\": \\\"Clear restatement of the problem\\\",\\n  \\\"problem_type\\\": \\\"algebra|calculus|statistics|geometry|number_theory|general\\\",\\n  \\\"step_by_step_solution\\\": [\\n    {\\\"step\\\": 1, \\\"description\\\": \\\"...\\\", \\\"expression\\\": \\\"...\\\"},\\n    {\\\"step\\\": 2, \\\"description\\\": \\\"...\\\", \\\"expression\\\": \\\"...\\\"}\\n  ],\\n  \\\"javascript_code\\\": \\\"const result = ...;\\\",\\n  \\\"expected_answer\\\": \\\"The expected numerical or symbolic answer\\\",\\n  \\\"explanation\\\": \\\"Plain English explanation of the solution\\\",\\n  \\\"verification_method\\\": \\\"How to verify this answer\\\"\\n}\\n\\nIMPORTANT RULES FOR JAVASCRIPT CODE:\\n- Use only standard JavaScript Math functions\\n- The code MUST assign the final answer to a variable called 'result'\\n- For statistics, implement formulas manually\\n- Do NOT use external libraries\\n- Keep code simple and safe\\n\\nReturn ONLY valid JSON. No markdown, no code fences.\";\n\nconst requestBody = {\n  model: \"deepseek-v3.2\",\n  messages: [\n    { role: \"system\", content: systemPrompt },\n    { role: \"user\", content: \"Problem type: \" + problemType + \"\\n\\nProblem: \" + problem }\n  ],\n  temperature: 0.2,\n  max_tokens: 4096\n};\n\nreturn [{ json: { requestBody: requestBody } }];"
+      },
+      "id": "code-build-math-body",
+      "name": "Build Request Body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ollama.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.requestBody) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-ollama-math",
+      "name": "Call Ollama - Math Solver",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        750,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fdlXSyDYlXmtnESP",
+          "name": "Ollama Cloud API"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse AI response and execute JavaScript code for verification\ntry {\n  const ollamaResponse = $input.first().json;\n  const content = ollamaResponse.choices[0].message.content;\n\n  let parsed;\n  try {\n    const cleaned = content.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n    parsed = JSON.parse(cleaned);\n  } catch (e) {\n    return [{\n      json: {\n        success: true,\n        ai_solution: { raw_response: content, parse_note: \"AI response was not structured JSON but contains the solution\" },\n        computed_result: null,\n        verification: \"Could not auto-verify\",\n        model: ollamaResponse.model || \"deepseek-v3.2\"\n      }\n    }];\n  }\n\n  let computedResult = null;\n  let executionError = null;\n\n  if (parsed.javascript_code) {\n    try {\n      const fn = new Function(parsed.javascript_code + '; return result;');\n      computedResult = fn();\n    } catch (e) {\n      executionError = e.message;\n    }\n  }\n\n  let verification = \"not_performed\";\n  if (computedResult !== null && parsed.expected_answer) {\n    const expectedNum = parseFloat(parsed.expected_answer);\n    const computedNum = parseFloat(computedResult);\n    if (!isNaN(expectedNum) && !isNaN(computedNum)) {\n      const diff = Math.abs(expectedNum - computedNum);\n      verification = diff < 0.001 ? \"VERIFIED_MATCH\" : \"MISMATCH (AI: \" + expectedNum + \", Computed: \" + computedNum + \")\";\n    } else {\n      verification = \"Could not numerically compare\";\n    }\n  }\n\n  return [{\n    json: {\n      success: true,\n      problem_interpretation: parsed.problem_interpretation,\n      problem_type: parsed.problem_type,\n      step_by_step_solution: parsed.step_by_step_solution,\n      ai_expected_answer: parsed.expected_answer,\n      computed_result: computedResult,\n      execution_error: executionError,\n      verification: verification,\n      explanation: parsed.explanation,\n      verification_method: parsed.verification_method,\n      model: ollamaResponse.model || \"deepseek-v3.2\",\n      usage: ollamaResponse.usage || {}\n    }\n  }];\n} catch (error) {\n  return [{ json: { success: false, error: error.message, raw: $input.first().json } }];\n}"
+      },
+      "id": "code-math-execute",
+      "name": "Parse & Compute",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "respond-math",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({success: false, error: \"Math solver API call failed\", details: $json}) }}",
+        "options": {
+          "responseCode": 500,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "respond-math-error",
+      "name": "Error Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1000,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Build Request Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Request Body": {
+      "main": [
+        [
+          {
+            "node": "Call Ollama - Math Solver",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Ollama - Math Solver": {
+      "main": [
+        [
+          {
+            "node": "Parse & Compute",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse & Compute": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "66139ffe-53f8-4172-b73d-1ef734af3669",
+  "activeVersionId": "66139ffe-53f8-4172-b73d-1ef734af3669",
+  "versionCounter": 6,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-03-24T07:52:55.299Z",
+      "createdAt": "2026-03-24T07:52:55.299Z",
+      "role": "workflow:owner",
+      "workflowId": "tdaVUnun8iKjWuyo",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-24T07:55:51.234Z",
+    "createdAt": "2026-03-24T07:55:51.234Z",
+    "versionId": "66139ffe-53f8-4172-b73d-1ef734af3669",
+    "workflowId": "tdaVUnun8iKjWuyo",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "math-solver",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "id": "webhook-math",
+        "name": "Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          250,
+          300
+        ],
+        "webhookId": "math-solver-wh"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Build the Math solver request\nconst body = $input.first().json.body;\nconst problem = body.problem || \"No problem provided\";\nconst problemType = body.type || \"general\";\n\nconst systemPrompt = \"You are an advanced mathematical problem solver. Given a math problem, you must:\\n\\n1. Interpret the problem clearly\\n2. Provide a step-by-step solution\\n3. Generate JavaScript code that computes the answer (using Math library functions)\\n\\nReturn your response as structured JSON:\\n\\n{\\n  \\\"problem_interpretation\\\": \\\"Clear restatement of the problem\\\",\\n  \\\"problem_type\\\": \\\"algebra|calculus|statistics|geometry|number_theory|general\\\",\\n  \\\"step_by_step_solution\\\": [\\n    {\\\"step\\\": 1, \\\"description\\\": \\\"...\\\", \\\"expression\\\": \\\"...\\\"},\\n    {\\\"step\\\": 2, \\\"description\\\": \\\"...\\\", \\\"expression\\\": \\\"...\\\"}\\n  ],\\n  \\\"javascript_code\\\": \\\"const result = ...;\\\",\\n  \\\"expected_answer\\\": \\\"The expected numerical or symbolic answer\\\",\\n  \\\"explanation\\\": \\\"Plain English explanation of the solution\\\",\\n  \\\"verification_method\\\": \\\"How to verify this answer\\\"\\n}\\n\\nIMPORTANT RULES FOR JAVASCRIPT CODE:\\n- Use only standard JavaScript Math functions\\n- The code MUST assign the final answer to a variable called 'result'\\n- For statistics, implement formulas manually\\n- Do NOT use external libraries\\n- Keep code simple and safe\\n\\nReturn ONLY valid JSON. No markdown, no code fences.\";\n\nconst requestBody = {\n  model: \"deepseek-v3.2\",\n  messages: [\n    { role: \"system\", content: systemPrompt },\n    { role: \"user\", content: \"Problem type: \" + problemType + \"\\n\\nProblem: \" + problem }\n  ],\n  temperature: 0.2,\n  max_tokens: 4096\n};\n\nreturn [{ json: { requestBody: requestBody } }];"
+        },
+        "id": "code-build-math-body",
+        "name": "Build Request Body",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          500,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://ollama.com/v1/chat/completions",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify($json.requestBody) }}",
+          "options": {
+            "timeout": 120000
+          }
+        },
+        "id": "http-ollama-math",
+        "name": "Call Ollama - Math Solver",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          750,
+          300
+        ],
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "fdlXSyDYlXmtnESP",
+            "name": "Ollama Cloud API"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Parse AI response and execute JavaScript code for verification\ntry {\n  const ollamaResponse = $input.first().json;\n  const content = ollamaResponse.choices[0].message.content;\n\n  let parsed;\n  try {\n    const cleaned = content.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n    parsed = JSON.parse(cleaned);\n  } catch (e) {\n    return [{\n      json: {\n        success: true,\n        ai_solution: { raw_response: content, parse_note: \"AI response was not structured JSON but contains the solution\" },\n        computed_result: null,\n        verification: \"Could not auto-verify\",\n        model: ollamaResponse.model || \"deepseek-v3.2\"\n      }\n    }];\n  }\n\n  let computedResult = null;\n  let executionError = null;\n\n  if (parsed.javascript_code) {\n    try {\n      const fn = new Function(parsed.javascript_code + '; return result;');\n      computedResult = fn();\n    } catch (e) {\n      executionError = e.message;\n    }\n  }\n\n  let verification = \"not_performed\";\n  if (computedResult !== null && parsed.expected_answer) {\n    const expectedNum = parseFloat(parsed.expected_answer);\n    const computedNum = parseFloat(computedResult);\n    if (!isNaN(expectedNum) && !isNaN(computedNum)) {\n      const diff = Math.abs(expectedNum - computedNum);\n      verification = diff < 0.001 ? \"VERIFIED_MATCH\" : \"MISMATCH (AI: \" + expectedNum + \", Computed: \" + computedNum + \")\";\n    } else {\n      verification = \"Could not numerically compare\";\n    }\n  }\n\n  return [{\n    json: {\n      success: true,\n      problem_interpretation: parsed.problem_interpretation,\n      problem_type: parsed.problem_type,\n      step_by_step_solution: parsed.step_by_step_solution,\n      ai_expected_answer: parsed.expected_answer,\n      computed_result: computedResult,\n      execution_error: executionError,\n      verification: verification,\n      explanation: parsed.explanation,\n      verification_method: parsed.verification_method,\n      model: ollamaResponse.model || \"deepseek-v3.2\",\n      usage: ollamaResponse.usage || {}\n    }\n  }];\n} catch (error) {\n  return [{ json: { success: false, error: error.message, raw: $input.first().json } }];\n}"
+        },
+        "id": "code-math-execute",
+        "name": "Parse & Compute",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1000,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify($json) }}",
+          "options": {
+            "responseHeaders": {
+              "entries": [
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            }
+          }
+        },
+        "id": "respond-math",
+        "name": "Respond to Webhook",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          1250,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({success: false, error: \"Math solver API call failed\", details: $json}) }}",
+          "options": {
+            "responseCode": 500,
+            "responseHeaders": {
+              "entries": [
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            }
+          }
+        },
+        "id": "respond-math-error",
+        "name": "Error Response",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          1000,
+          520
+        ]
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Build Request Body",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Build Request Body": {
+        "main": [
+          [
+            {
+              "node": "Call Ollama - Math Solver",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Call Ollama - Math Solver": {
+        "main": [
+          [
+            {
+              "node": "Parse & Compute",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Error Response",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse & Compute": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-24T07:55:51.419Z",
+        "id": 604,
+        "workflowId": "tdaVUnun8iKjWuyo",
+        "versionId": "66139ffe-53f8-4172-b73d-1ef734af3669",
+        "event": "deactivated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-24T07:55:51.542Z",
+        "id": 605,
+        "workflowId": "tdaVUnun8iKjWuyo",
+        "versionId": "66139ffe-53f8-4172-b73d-1ef734af3669",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "updatedAt": "2025-12-12T13:17:46.389Z",
+  "createdAt": "2025-12-12T12:55:34.722Z",
+  "id": "XBCeA1LSL2zKsMF0",
+  "name": "SEO Content Publish",
+  "description": null,
+  "active": false,
+  "isArchived": true,
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.Purpose }}",
+                    "rightValue": "draft-tofu-blog-content",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "71f825cb-9d99-4be3-9a61-3a6de1eff35c"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "draft-tofu-blog-content"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        336,
+        -32
+      ],
+      "id": "bf12b869-093d-4391-bd26-ffdbc58d6f4b",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appSefqOivfItpdkN",
+          "mode": "list",
+          "cachedResultName": "SEO Content Generation",
+          "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblJd6jdStghmU7rn",
+          "mode": "list",
+          "cachedResultName": "TOFU/Sub-Silo Topics",
+          "cachedResultUrl": "https://airtable.com/appSefqOivfItpdkN/tblJd6jdStghmU7rn"
+        },
+        "id": "={{ $json.body.RecordID }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        576,
+        16
+      ],
+      "id": "8a82f91a-b818-4fc3-93cf-7ba66547115b",
+      "name": "Get a record",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "BxJCut85Y8UwY6Ue",
+          "name": "Airtable Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "seo-content-publish",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        16,
+        -48
+      ],
+      "id": "7caf2158-cd0e-4f7d-bcc0-24fa3b335ce3",
+      "name": "Webhook",
+      "webhookId": "821e8932-2681-4e7f-867a-9e995c9af6f3"
+    }
+  ],
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Get a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "06d20c9b-a046-43cd-a287-177b08605934",
+  "activeVersionId": null,
+  "versionCounter": 25,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-12-12T12:55:34.722Z",
+      "createdAt": "2025-12-12T12:55:34.722Z",
+      "role": "workflow:owner",
+      "workflowId": "XBCeA1LSL2zKsMF0",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

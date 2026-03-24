@@ -1,0 +1,480 @@
+{
+  "updatedAt": "2025-08-28T17:27:38.890Z",
+  "createdAt": "2025-08-28T17:27:38.890Z",
+  "id": "k3NeRRZJY2T7TEev",
+  "name": "My workflow 2",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "36dfd30b-dfec-4632-9902-fdfeb5c883c9",
+      "name": "Brief",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        -208
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "63e4255e-05b9-4eb9-84fe-5002d67c7fcd",
+      "name": "Analyze Image",
+      "type": "n8n-nodes-langchain.openai",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        -336
+      ],
+      "credentials": {}
+    },
+    {
+      "parameters": {},
+      "id": "27a16927-79f2-47c7-aa70-6dfd1470733b",
+      "name": "UGC-Robo - Logo Animator AI Agent",
+      "type": "n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        768,
+        -608
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "1bf5b064-cfbc-462a-a186-5332b905fc83",
+      "name": "OpenAI Chat Model",
+      "type": "n8n-nodes-langchain.lmchatopenai",
+      "typeVersion": 1,
+      "position": [
+        592,
+        -384
+      ],
+      "credentials": {}
+    },
+    {
+      "parameters": {},
+      "id": "4229b89d-ec48-43e4-8960-e174fe47f582",
+      "name": "Think",
+      "type": "n8n-nodes-langchain.toolthink",
+      "typeVersion": 1,
+      "position": [
+        768,
+        -384
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "fadfe7e5-e9af-486b-94bb-3cb018314766",
+      "name": "Structured Output Parser",
+      "type": "n8n-nodes-langchain.outputparserstructured",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        -384
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "scenes",
+        "options": {}
+      },
+      "id": "b1d89c5e-db79-4407-aece-2eff69efd178",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        960,
+        -608
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.kie.ai/api/v1/gpt4o-image/generate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "headerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \n  \"filesUrl\": [\n    `https://drive.google.com/uc?export=download&id=${ $('Brief').item.json['gdrive link reference image'].match(/https:\\/\\/drive\\.google\\.com\\/file\\/d\\/([A-Za-z0-9_-]+)\\/?/)?.[1] }`\n  ],\n  \"prompt\": `${ $json.image_prompt.replace(/\\\"/g, '\\\\\"').replace(/\\n/g, '\\\\n') }`,\n  \"size\": `${ $json.aspect_ratio_image }`,\n  \"nVariants\": 1\n} }}",
+        "options": {
+          "batching": {}
+        }
+      },
+      "id": "15ed76a8-0a3f-4a4f-a2b5-e61475acaa5f",
+      "name": "Create Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        592,
+        -192
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.kie.ai/api/v1/veo/generate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "headerAuth",
+        "sendBody": true,
+        "contentType": "application/json",
+        "options": {
+          "batching": {}
+        }
+      },
+      "id": "131a1def-48f7-4bbe-a87f-91b61da4987d",
+      "name": "Create Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        -192
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "condition_1",
+              "leftValue": "={{ $json.data.successFlag }}",
+              "rightValue": "1",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "00e41eb3-295f-41d2-bdc1-77fb2cc0951b",
+      "name": "If Image Ready",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        592,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "condition_1",
+              "leftValue": "={{ $json.data.successFlag }}",
+              "rightValue": "1",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f047dc1a-4c55-4894-8b28-c7e9ece71716",
+      "name": "If Video Ready",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 300
+      },
+      "id": "1cc7cb83-0d0b-4b3d-815a-56ba54462ee0",
+      "name": "Wait for Image",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        592,
+        -32
+      ],
+      "webhookId": "d06dbc38-0fef-44a9-888c-bd4f52c7bf18"
+    },
+    {
+      "parameters": {
+        "url": "https://api.kie.ai/api/v1/gpt4o-image/record-info",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "headerAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "taskId",
+              "value": "={{ $('Create Image').item.json.data.taskId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "54740cd9-0c53-4a07-96a0-a5c16ace4122",
+      "name": "Get Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        592,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.kie.ai/api/v1/veo/record-info",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "headerAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "taskId",
+              "value": "={{ $('Create Video').item.json.data.taskId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9a99e10c-4d6e-4723-9801-cc8ae4f1ad33",
+      "name": "Get Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 600
+      },
+      "id": "8edf11a6-a945-46b6-b322-49caf78e73a4",
+      "name": "Wait for Video",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        -32
+      ],
+      "webhookId": "a1b1a1fa-7484-4fc5-9da4-45aa7c5975e7"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.data.response.resultUrls[0] }}",
+        "options": {}
+      },
+      "id": "9bd4c5bd-b8e6-46bd-8df6-d6b4910d20b5",
+      "name": "Download Video Files",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1280,
+        96
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "25f2ab72-093a-44b6-ac21-ae657ec9ce88",
+      "name": "Store Videos",
+      "type": "n8n-nodes-base.box",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        96
+      ],
+      "credentials": {}
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "194423df-93c3-406a-8c95-77abd79fe4ee",
+      "name": "When clicking \u2018Execute workflow\u2019"
+    }
+  ],
+  "connections": {
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Create Image",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Image": {
+      "main": [
+        [
+          {
+            "node": "Wait for Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Video": {
+      "main": [
+        [
+          {
+            "node": "Wait for Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Image Ready": {
+      "main": [
+        [
+          {
+            "node": "Create Video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait for Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Video Ready": {
+      "main": [
+        [
+          {
+            "node": "Download Video Files",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait for Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Image": {
+      "main": [
+        [
+          {
+            "node": "Get Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Image": {
+      "main": [
+        [
+          {
+            "node": "If Image Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Video": {
+      "main": [
+        [
+          {
+            "node": "If Video Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Video": {
+      "main": [
+        [
+          {
+            "node": "Get Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking \u2018Execute workflow\u2019": {
+      "main": [
+        [
+          {
+            "node": "Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "502dfd1e-86f6-4402-b2d5-0b4c69832c8a",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2025-08-28T17:27:38.890Z",
+      "createdAt": "2025-08-28T17:27:38.890Z",
+      "role": "workflow:owner",
+      "workflowId": "k3NeRRZJY2T7TEev",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

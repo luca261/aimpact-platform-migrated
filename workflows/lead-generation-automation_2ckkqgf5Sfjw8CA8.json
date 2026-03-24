@@ -1,0 +1,3677 @@
+{
+  "updatedAt": "2026-03-12T10:57:23.811Z",
+  "createdAt": "2025-10-15T12:51:18.007Z",
+  "id": "2ckkqgf5Sfjw8CA8",
+  "name": "Lead Generation Automation",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-generation-automation",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -3024,
+        -1504
+      ],
+      "id": "abc176c0-6e96-4496-bcad-fe075f0dc7f6",
+      "name": "Webhook",
+      "webhookId": "573272d9-9eed-4e75-ac33-22254b83a59a"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -832,
+        -1264
+      ],
+      "id": "f0df27a9-402a-4b12-854e-c2445c58dfea",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "include": "specifiedFields",
+        "fieldsToInclude": "id",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        -1264
+      ],
+      "id": "7bf2f8f8-e0cc-478b-8b18-81def8ea5fba",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appjjTwbeDiCXKieW",
+          "mode": "list",
+          "cachedResultName": "Lead Generation",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFK9psEhPAhRHzG",
+          "mode": "list",
+          "cachedResultName": "Search Queries",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+        },
+        "id": "={{ $json.body.RecordID }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2048,
+        -1200
+      ],
+      "id": "f554be1e-9484-497f-bf76-7a3be085c604",
+      "name": "Get a Record (Search Query)",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "16173534-a6b9-475f-9efd-92a29799b98b",
+                    "leftValue": "={{ $json.body.Purpose }}",
+                    "rightValue": "generate-search-queries",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "generate-search-queries"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4e10cdac-dec1-46b0-921f-98356cdd549f",
+                    "leftValue": "={{ $json.body.Purpose }}",
+                    "rightValue": "update-search-query-actions-scrape-leads",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "update-search-query-actions-scrape-leads"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a6f6d978-1003-4ed7-972a-df26048cb502",
+                    "leftValue": "={{ $json.body.Purpose }}",
+                    "rightValue": "scrape-leads",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "scrape-leads"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -2624,
+        -1520
+      ],
+      "id": "17d52ba1-9a4a-499b-bd1e-ada80ff0c190",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bd6cad6a-450e-40dd-9adb-00507721f9ea",
+              "name": "socialSiteKeyword",
+              "value": "={{ \n  ($json['Social Channel']==\"LinkedIn\") ? \"site:linkedin.com/in\" \n    : ($json['Social Channel']==\"Twitter\") ? \"site:x.com\" \n      : ($json['Social Channel']==\"Instagram\") ? \"site:instagram.com\"\n        : \"\"\n}}",
+              "type": "string"
+            },
+            {
+              "id": "9b090f0d-e16d-4244-80ff-ec6fd7dae50c",
+              "name": "startIndex",
+              "value": "={{ $json['Pages Scraped']*10 + 1 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1824,
+        -1200
+      ],
+      "id": "d707f558-47df-4eea-803b-9c2b2678e4e5",
+      "name": "Process SocialSite Keyword and StartIndex"
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/customsearch/v1",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key",
+              "value": "AIzaSyCufAVpLdxFYc35MKlM82lV7kvFMoJZ4Eg"
+            },
+            {
+              "name": "cx",
+              "value": "424cc6703ea364568"
+            },
+            {
+              "name": "q",
+              "value": "={{ $('Get a Record (Search Query)').item.json['Search Query'] }} {{ $('Process SocialSite Keyword and StartIndex').item.json.socialSiteKeyword }}"
+            },
+            {
+              "name": "start",
+              "value": "={{ $json.startIndex }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1504,
+        -1200
+      ],
+      "id": "d28ff571-f1ef-49dc-bc33-6cd4f108a749",
+      "name": "Google Custom Search API"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "40737398-d6d9-4f51-b247-a3e50239feb4",
+              "leftValue": "={{ $json.searchInformation.totalResults.toNumber() }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -1280,
+        -1264
+      ],
+      "id": "141379e0-c664-492e-a776-91f8c2769e6e",
+      "name": "If Results Found"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3916ab59-17c3-4a33-83ba-6a8a2757bfeb",
+              "name": "searchQuery",
+              "value": "={{ $json.queries.request[0].searchTerms }}",
+              "type": "string"
+            },
+            {
+              "id": "55c5ea4a-5948-4519-b271-5f78d4355d65",
+              "name": "totalResults",
+              "value": "={{ $json.searchInformation.totalResults }}",
+              "type": "string"
+            },
+            {
+              "id": "378d2121-64bb-45fd-ada4-c5f3256796de",
+              "name": "searchTime",
+              "value": "={{ $json.searchInformation.formattedSearchTime }}",
+              "type": "string"
+            },
+            {
+              "id": "81a0a13e-dd3b-4bf7-bf05-a5e8c1b94427",
+              "name": "items",
+              "value": "={{ $json.items.map(itm => ({\"title\":itm.title, \"link\":itm.link, \"snippet\": itm.pagemap.metatags[0]['og:description'], \"image\": (itm.pagemap.cse_thumbnail) ? itm.pagemap.cse_thumbnail[0].src : \"-\" })) }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1056,
+        -1264
+      ],
+      "id": "75f117ed-f31c-46de-b603-0e04ca184f31",
+      "name": "Process Output Results"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appjjTwbeDiCXKieW",
+          "mode": "list",
+          "cachedResultName": "Lead Generation",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltiTNynSbpEKGNf",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tbltiTNynSbpEKGNf"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Profile Image": "={{ [{\"url\": $json.image}] }}",
+            "Title": "={{ $json.title }}",
+            "Snippet Summary": "={{ $json.snippet }}",
+            "Profile Link": "={{ $json.link }}",
+            "For Query": "=[\"{{ $('Get a Record (Search Query)').item.json.id }}\"]"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Profile Link",
+              "displayName": "Profile Link",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Snippet Summary",
+              "displayName": "Snippet Summary",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Profile Image",
+              "displayName": "Profile Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "For Query",
+              "displayName": "For Query",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Social Channel",
+              "displayName": "Social Channel",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -608,
+        -1264
+      ],
+      "id": "f169852d-2e25-4a75-8714-67804b8a23f7",
+      "name": "Create a Record (Leads)",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "52f4f935-8ee5-4e77-bb87-8ac4021e2cdc",
+              "leftValue": "={{ $('Google Custom Search API').item.json.queries.request[0].startIndex }}",
+              "rightValue": 10,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        48,
+        -1296
+      ],
+      "id": "258c0565-0a19-40d8-833e-35b196248b1e",
+      "name": "Are All Pages Complete?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8580c9f3-7244-4ccf-8416-a120bd5916b5",
+              "name": "startIndex",
+              "value": "={{ $('Google Custom Search API').item.json.queries.request[0].startIndex + 10 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        256,
+        -1104
+      ],
+      "id": "610d8bee-79a7-4606-867f-24347af11f4f",
+      "name": "Process Next StartIndex"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appjjTwbeDiCXKieW",
+          "mode": "list",
+          "cachedResultName": "Lead Generation",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblYlEpGHrylx8t96",
+          "mode": "list",
+          "cachedResultName": "Input Keywords",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblYlEpGHrylx8t96"
+        },
+        "id": "={{ $json.body.RecordID }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2000,
+        -1952
+      ],
+      "id": "2af77d0e-89d2-45cf-9bc4-8697e5c88f20",
+      "name": "Get a Record (Input Keywords)",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst socialChannel = $input.first().json['Social Channel'];\nconst targetIndustries = $input.first().json['Target Industries'];\nconst targetRoles = $input.first().json['Target Roles'];\nconst keywords = $input.first().json['Keyword'].split(',');\n\nlet searchQueryCombinations = [];\n\nfor (const sc of socialChannel) {\n  for (const ti of targetIndustries) {\n    for (const tr of targetRoles) {\n      for (const k of keywords) {\n        \n        searchQueryCombinations.push(\n          {\n            \"socialChannel\":sc, \n           \"targetIndustry\":ti, \n            \"targetRole\":tr, \n            \"keyword\":k.trim()\n          }\n        );\n\n        \n      }\n    }\n  }\n}\n\n\nreturn searchQueryCombinations;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1776,
+        -1952
+      ],
+      "id": "4f5cffce-3f60-4ca5-81ae-bf0b9c1138a0",
+      "name": "Process All Keyword Combinations"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appjjTwbeDiCXKieW",
+          "mode": "list",
+          "cachedResultName": "Lead Generation",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFK9psEhPAhRHzG",
+          "mode": "list",
+          "cachedResultName": "Search Queries",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Target Role": "={{ $json.targetRole }}",
+            "Target Industry": "={{ $json.targetIndustry }}",
+            "Keyword": "={{ $json.keyword }}",
+            "Social Channel": "={{ $json.socialChannel }}",
+            "Leads Gen Name": "=[\"{{ $('Get a Record (Input Keywords)').item.json.id }}\"]"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Search Query",
+              "displayName": "Search Query",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Target Role",
+              "displayName": "Target Role",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "CTO",
+                  "value": "CTO"
+                },
+                {
+                  "name": "Head of Data Science",
+                  "value": "Head of Data Science"
+                },
+                {
+                  "name": "Head of Innovation",
+                  "value": "Head of Innovation"
+                },
+                {
+                  "name": "Head of Product",
+                  "value": "Head of Product"
+                },
+                {
+                  "name": "COO",
+                  "value": "COO"
+                },
+                {
+                  "name": "VP of Engineering",
+                  "value": "VP of Engineering"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Industry",
+              "displayName": "Target Industry",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Logistics & Supply Chain",
+                  "value": "Logistics & Supply Chain"
+                },
+                {
+                  "name": "FinTech",
+                  "value": "FinTech"
+                },
+                {
+                  "name": "SaaS",
+                  "value": "SaaS"
+                },
+                {
+                  "name": "Healthcare Technology",
+                  "value": "Healthcare Technology"
+                },
+                {
+                  "name": "Large-scale E-commerce",
+                  "value": "Large-scale E-commerce"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Keyword",
+              "displayName": "Keyword",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Social Channel",
+              "displayName": "Social Channel",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "LinkedIn",
+                  "value": "LinkedIn"
+                },
+                {
+                  "name": "Twitter",
+                  "value": "Twitter"
+                },
+                {
+                  "name": "Instagram",
+                  "value": "Instagram"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Search Action",
+              "displayName": "Search Action",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Scrape Leads",
+                  "value": "Scrape Leads"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Total Found Search Results",
+              "displayName": "Total Found Search Results",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Leads Scraped",
+              "displayName": "Leads Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pages Scraped",
+              "displayName": "Pages Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Leads Gen Name",
+              "displayName": "Leads Gen Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1552,
+        -1952
+      ],
+      "id": "9e70d996-ced4-4e86-8430-2491d72a68e2",
+      "name": "Create a Record (Search Queries)",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appjjTwbeDiCXKieW",
+          "mode": "list",
+          "cachedResultName": "Lead Generation",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFK9psEhPAhRHzG",
+          "mode": "list",
+          "cachedResultName": "Search Queries",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Get a Record (Search Query)').item.json.id }}",
+            "Pages Scraped": "={{ ($('Google Custom Search API').item.json.queries.request[0].startIndex - 1)/10 +1}}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Search Query",
+              "displayName": "Search Query",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Target Role",
+              "displayName": "Target Role",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "CTO",
+                  "value": "CTO"
+                },
+                {
+                  "name": "Head of Data Science",
+                  "value": "Head of Data Science"
+                },
+                {
+                  "name": "Head of Innovation",
+                  "value": "Head of Innovation"
+                },
+                {
+                  "name": "Head of Product",
+                  "value": "Head of Product"
+                },
+                {
+                  "name": "COO",
+                  "value": "COO"
+                },
+                {
+                  "name": "VP of Engineering",
+                  "value": "VP of Engineering"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Industry",
+              "displayName": "Target Industry",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Logistics & Supply Chain",
+                  "value": "Logistics & Supply Chain"
+                },
+                {
+                  "name": "FinTech",
+                  "value": "FinTech"
+                },
+                {
+                  "name": "SaaS",
+                  "value": "SaaS"
+                },
+                {
+                  "name": "Healthcare Technology",
+                  "value": "Healthcare Technology"
+                },
+                {
+                  "name": "Large-scale E-commerce",
+                  "value": "Large-scale E-commerce"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Keyword",
+              "displayName": "Keyword",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Social Channel",
+              "displayName": "Social Channel",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "LinkedIn",
+                  "value": "LinkedIn"
+                },
+                {
+                  "name": "Twitter",
+                  "value": "Twitter"
+                },
+                {
+                  "name": "Instagram",
+                  "value": "Instagram"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Search Action",
+              "displayName": "Search Action",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Scrape Leads",
+                  "value": "Scrape Leads"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Total Found Search Results",
+              "displayName": "Total Found Search Results",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Leads Scraped",
+              "displayName": "Leads Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pages Scraped",
+              "displayName": "Pages Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Leads Gen Name",
+              "displayName": "Leads Gen Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -160,
+        -1392
+      ],
+      "id": "b2047aec-feac-4198-aebb-5c7e11edc0e3",
+      "name": "Update Record (Search Queries) PagesScraped",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appjjTwbeDiCXKieW",
+          "mode": "list",
+          "cachedResultName": "Lead Generation",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFK9psEhPAhRHzG",
+          "mode": "list",
+          "cachedResultName": "Search Queries",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Total Found Search Results": "={{ $('Process Output Results').item.json.totalResults }}",
+            "id": "={{ $('Get a Record (Search Query)').item.json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Search Query",
+              "displayName": "Search Query",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Target Role",
+              "displayName": "Target Role",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "CTO",
+                  "value": "CTO"
+                },
+                {
+                  "name": "Head of Data Science",
+                  "value": "Head of Data Science"
+                },
+                {
+                  "name": "Head of Innovation",
+                  "value": "Head of Innovation"
+                },
+                {
+                  "name": "Head of Product",
+                  "value": "Head of Product"
+                },
+                {
+                  "name": "COO",
+                  "value": "COO"
+                },
+                {
+                  "name": "VP of Engineering",
+                  "value": "VP of Engineering"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Industry",
+              "displayName": "Target Industry",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Logistics & Supply Chain",
+                  "value": "Logistics & Supply Chain"
+                },
+                {
+                  "name": "FinTech",
+                  "value": "FinTech"
+                },
+                {
+                  "name": "SaaS",
+                  "value": "SaaS"
+                },
+                {
+                  "name": "Healthcare Technology",
+                  "value": "Healthcare Technology"
+                },
+                {
+                  "name": "Large-scale E-commerce",
+                  "value": "Large-scale E-commerce"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Keyword",
+              "displayName": "Keyword",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Social Channel",
+              "displayName": "Social Channel",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "LinkedIn",
+                  "value": "LinkedIn"
+                },
+                {
+                  "name": "Twitter",
+                  "value": "Twitter"
+                },
+                {
+                  "name": "Instagram",
+                  "value": "Instagram"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Search Action",
+              "displayName": "Search Action",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Scrape Leads",
+                  "value": "Scrape Leads"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Total Found Search Results",
+              "displayName": "Total Found Search Results",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Leads Scraped",
+              "displayName": "Leads Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pages Scraped",
+              "displayName": "Pages Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Leads Gen Name",
+              "displayName": "Leads Gen Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        -1360
+      ],
+      "id": "c236a576-8a1c-495f-a0d6-31aa4beba28c",
+      "name": "Update Record (Search Queries) Found Results",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appjjTwbeDiCXKieW",
+          "mode": "list",
+          "cachedResultName": "Lead Generation",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblYlEpGHrylx8t96",
+          "mode": "list",
+          "cachedResultName": "Input Keywords",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblYlEpGHrylx8t96"
+        },
+        "id": "={{ $json.body.RecordID }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2064,
+        -1600
+      ],
+      "id": "d91791e4-9d11-4e17-83a4-9fa42d6eb73d",
+      "name": "Get a Record (Input Keywords)1",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "['Search Queries']",
+        "options": {
+          "destinationFieldName": "searchQuery"
+        }
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -1824,
+        -1584
+      ],
+      "id": "9ce29a4d-295e-4699-a995-7f2861593280",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "base": {
+          "__rl": true,
+          "value": "appjjTwbeDiCXKieW",
+          "mode": "list",
+          "cachedResultName": "Lead Generation",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFK9psEhPAhRHzG",
+          "mode": "list",
+          "cachedResultName": "Search Queries",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+        },
+        "id": "={{ $json.searchQuery }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1584,
+        -1600
+      ],
+      "id": "59b51682-5b99-4db3-b7b5-ee77969a75be",
+      "name": "Get a Record (Search Query)1",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appjjTwbeDiCXKieW",
+          "mode": "list",
+          "cachedResultName": "Lead Generation",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFK9psEhPAhRHzG",
+          "mode": "list",
+          "cachedResultName": "Search Queries",
+          "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Get a Record (Search Query)1').item.json.id }}",
+            "Search Action": "Scrape Leads"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Search Query",
+              "displayName": "Search Query",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Target Role",
+              "displayName": "Target Role",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "CTO",
+                  "value": "CTO"
+                },
+                {
+                  "name": "Head of Data Science",
+                  "value": "Head of Data Science"
+                },
+                {
+                  "name": "Head of Innovation",
+                  "value": "Head of Innovation"
+                },
+                {
+                  "name": "Head of Product",
+                  "value": "Head of Product"
+                },
+                {
+                  "name": "COO",
+                  "value": "COO"
+                },
+                {
+                  "name": "VP of Engineering",
+                  "value": "VP of Engineering"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Industry",
+              "displayName": "Target Industry",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Logistics & Supply Chain",
+                  "value": "Logistics & Supply Chain"
+                },
+                {
+                  "name": "FinTech",
+                  "value": "FinTech"
+                },
+                {
+                  "name": "SaaS",
+                  "value": "SaaS"
+                },
+                {
+                  "name": "Healthcare Technology",
+                  "value": "Healthcare Technology"
+                },
+                {
+                  "name": "Large-scale E-commerce",
+                  "value": "Large-scale E-commerce"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Keyword",
+              "displayName": "Keyword",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Social Channel",
+              "displayName": "Social Channel",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "LinkedIn",
+                  "value": "LinkedIn"
+                },
+                {
+                  "name": "Twitter",
+                  "value": "Twitter"
+                },
+                {
+                  "name": "Instagram",
+                  "value": "Instagram"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Search Action",
+              "displayName": "Search Action",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Scrape Leads",
+                  "value": "Scrape Leads"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Total Found Search Results",
+              "displayName": "Total Found Search Results",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Leads Scraped",
+              "displayName": "Leads Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pages Scraped",
+              "displayName": "Pages Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Leads Gen Name",
+              "displayName": "Leads Gen Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1344,
+        -1584
+      ],
+      "id": "25fafb1d-b93f-4b30-a37d-6a1ab4a0f586",
+      "name": "Update Record (Search Queries) Search Action",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "SfcBPSVJFTOs0M2Q",
+          "name": "Airtable account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Create a Record (Leads)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Update Record (Search Queries) PagesScraped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a Record (Search Query)": {
+      "main": [
+        [
+          {
+            "node": "Process SocialSite Keyword and StartIndex",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Get a Record (Input Keywords)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a Record (Input Keywords)1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a Record (Search Query)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process SocialSite Keyword and StartIndex": {
+      "main": [
+        [
+          {
+            "node": "Google Custom Search API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Custom Search API": {
+      "main": [
+        [
+          {
+            "node": "If Results Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Results Found": {
+      "main": [
+        [
+          {
+            "node": "Process Output Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Output Results": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a Record (Leads)": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Are All Pages Complete?": {
+      "main": [
+        [
+          {
+            "node": "Update Record (Search Queries) Found Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Process Next StartIndex",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Next StartIndex": {
+      "main": [
+        [
+          {
+            "node": "Google Custom Search API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a Record (Input Keywords)": {
+      "main": [
+        [
+          {
+            "node": "Process All Keyword Combinations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process All Keyword Combinations": {
+      "main": [
+        [
+          {
+            "node": "Create a Record (Search Queries)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Record (Search Queries) PagesScraped": {
+      "main": [
+        [
+          {
+            "node": "Are All Pages Complete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a Record (Input Keywords)1": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Get a Record (Search Query)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a Record (Search Query)1": {
+      "main": [
+        [
+          {
+            "node": "Update Record (Search Queries) Search Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-aimpact.up.railway.app",
+            "user-agent": "Mozilla/5.0 (compatible; AirtableScripting; +https://airtable.com/developers/scripting;)",
+            "content-length": "85",
+            "accept": "*/*",
+            "accept-encoding": "gzip,deflate",
+            "content-type": "application/json",
+            "x-airtable-source": "appjjTwbeDiCXKieW/wfl77tY9CkCQ1f59K",
+            "x-forwarded-for": "54.221.2.101",
+            "x-forwarded-host": "n8n-aimpact.up.railway.app",
+            "x-forwarded-proto": "https",
+            "x-railway-edge": "railway/us-east4-eqdc4a",
+            "x-railway-request-id": "vQE9H42zSDimD7rKPvyhXg",
+            "x-real-ip": "54.221.2.101",
+            "x-request-start": "1760706407162"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "RecordID": "rec5Ng2uzmgjzOVv1",
+            "Purpose": "update-search-query-actions-scrape-leads"
+          },
+          "webhookUrl": "https://n8n-aimpact.up.railway.app/webhook/lead-generation-automation",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "versionId": "943f55e1-6721-4519-89ca-feddf9f0ecca",
+  "activeVersionId": "e4c361a0-b18f-435e-a72d-333428603bfe",
+  "versionCounter": 10,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-10-15T12:51:18.007Z",
+      "createdAt": "2025-10-15T12:51:18.007Z",
+      "role": "workflow:owner",
+      "workflowId": "2ckkqgf5Sfjw8CA8",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-01-29T23:43:00.242Z",
+    "createdAt": "2026-01-29T23:43:00.242Z",
+    "versionId": "e4c361a0-b18f-435e-a72d-333428603bfe",
+    "workflowId": "2ckkqgf5Sfjw8CA8",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "lead-generation-automation",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          -3024,
+          -1504
+        ],
+        "id": "abc176c0-6e96-4496-bcad-fe075f0dc7f6",
+        "name": "Webhook",
+        "webhookId": "573272d9-9eed-4e75-ac33-22254b83a59a"
+      },
+      {
+        "parameters": {
+          "fieldToSplitOut": "items",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1,
+        "position": [
+          -800,
+          -1024
+        ],
+        "id": "f0df27a9-402a-4b12-854e-c2445c58dfea",
+        "name": "Split Out"
+      },
+      {
+        "parameters": {
+          "aggregate": "aggregateAllItemData",
+          "include": "specifiedFields",
+          "fieldsToInclude": "id",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.aggregate",
+        "typeVersion": 1,
+        "position": [
+          -352,
+          -1024
+        ],
+        "id": "7bf2f8f8-e0cc-478b-8b18-81def8ea5fba",
+        "name": "Aggregate"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "base": {
+            "__rl": true,
+            "value": "appjjTwbeDiCXKieW",
+            "mode": "list",
+            "cachedResultName": "Lead Generation",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblFK9psEhPAhRHzG",
+            "mode": "list",
+            "cachedResultName": "Search Queries",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+          },
+          "id": "={{ $json.body.RecordID }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -2016,
+          -960
+        ],
+        "id": "f554be1e-9484-497f-bf76-7a3be085c604",
+        "name": "Get a Record (Search Query)",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "16173534-a6b9-475f-9efd-92a29799b98b",
+                      "leftValue": "={{ $json.body.Purpose }}",
+                      "rightValue": "generate-search-queries",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals",
+                        "name": "filter.operator.equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "generate-search-queries"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "4e10cdac-dec1-46b0-921f-98356cdd549f",
+                      "leftValue": "={{ $json.body.Purpose }}",
+                      "rightValue": "update-search-query-actions-scrape-leads",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals",
+                        "name": "filter.operator.equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "update-search-query-actions-scrape-leads"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "a6f6d978-1003-4ed7-972a-df26048cb502",
+                      "leftValue": "={{ $json.body.Purpose }}",
+                      "rightValue": "scrape-leads",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals",
+                        "name": "filter.operator.equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "scrape-leads"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -2624,
+          -1520
+        ],
+        "id": "17d52ba1-9a4a-499b-bd1e-ada80ff0c190",
+        "name": "Switch"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "bd6cad6a-450e-40dd-9adb-00507721f9ea",
+                "name": "socialSiteKeyword",
+                "value": "={{ \n  ($json['Social Channel']==\"LinkedIn\") ? \"site:linkedin.com/in\" \n    : ($json['Social Channel']==\"Twitter\") ? \"site:x.com\" \n      : ($json['Social Channel']==\"Instagram\") ? \"site:instagram.com\"\n        : \"\"\n}}",
+                "type": "string"
+              },
+              {
+                "id": "9b090f0d-e16d-4244-80ff-ec6fd7dae50c",
+                "name": "startIndex",
+                "value": "={{ $json['Pages Scraped']*10 + 1 }}",
+                "type": "number"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          -1792,
+          -960
+        ],
+        "id": "d707f558-47df-4eea-803b-9c2b2678e4e5",
+        "name": "Process SocialSite Keyword and StartIndex"
+      },
+      {
+        "parameters": {
+          "url": "https://www.googleapis.com/customsearch/v1",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "key",
+                "value": "AIzaSyCufAVpLdxFYc35MKlM82lV7kvFMoJZ4Eg"
+              },
+              {
+                "name": "cx",
+                "value": "424cc6703ea364568"
+              },
+              {
+                "name": "q",
+                "value": "={{ $('Get a Record (Search Query)').item.json['Search Query'] }} {{ $('Process SocialSite Keyword and StartIndex').item.json.socialSiteKeyword }}"
+              },
+              {
+                "name": "start",
+                "value": "={{ $json.startIndex }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          -1472,
+          -960
+        ],
+        "id": "d28ff571-f1ef-49dc-bc33-6cd4f108a749",
+        "name": "Google Custom Search API"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "40737398-d6d9-4f51-b247-a3e50239feb4",
+                "leftValue": "={{ $json.searchInformation.totalResults.toNumber() }}",
+                "rightValue": 1,
+                "operator": {
+                  "type": "number",
+                  "operation": "gte"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.filter",
+        "typeVersion": 2.2,
+        "position": [
+          -1248,
+          -1024
+        ],
+        "id": "141379e0-c664-492e-a776-91f8c2769e6e",
+        "name": "If Results Found"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "3916ab59-17c3-4a33-83ba-6a8a2757bfeb",
+                "name": "searchQuery",
+                "value": "={{ $json.queries.request[0].searchTerms }}",
+                "type": "string"
+              },
+              {
+                "id": "55c5ea4a-5948-4519-b271-5f78d4355d65",
+                "name": "totalResults",
+                "value": "={{ $json.searchInformation.totalResults }}",
+                "type": "string"
+              },
+              {
+                "id": "378d2121-64bb-45fd-ada4-c5f3256796de",
+                "name": "searchTime",
+                "value": "={{ $json.searchInformation.formattedSearchTime }}",
+                "type": "string"
+              },
+              {
+                "id": "81a0a13e-dd3b-4bf7-bf05-a5e8c1b94427",
+                "name": "items",
+                "value": "={{ $json.items.map(itm => ({\"title\":itm.title, \"link\":itm.link, \"snippet\": itm.pagemap.metatags[0]['og:description'], \"image\": (itm.pagemap.cse_thumbnail) ? itm.pagemap.cse_thumbnail[0].src : \"-\" })) }}",
+                "type": "array"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          -1024,
+          -1024
+        ],
+        "id": "75f117ed-f31c-46de-b603-0e04ca184f31",
+        "name": "Process Output Results"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "create",
+          "base": {
+            "__rl": true,
+            "value": "appjjTwbeDiCXKieW",
+            "mode": "list",
+            "cachedResultName": "Lead Generation",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tbltiTNynSbpEKGNf",
+            "mode": "list",
+            "cachedResultName": "Leads",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tbltiTNynSbpEKGNf"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Profile Image": "={{ [{\"url\": $json.image}] }}",
+              "Title": "={{ $json.title }}",
+              "Snippet Summary": "={{ $json.snippet }}",
+              "Profile Link": "={{ $json.link }}",
+              "For Query": "=[\"{{ $('Get a Record (Search Query)').item.json.id }}\"]"
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "Title",
+                "displayName": "Title",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Name",
+                "displayName": "Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Profile Link",
+                "displayName": "Profile Link",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Snippet Summary",
+                "displayName": "Snippet Summary",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Profile Image",
+                "displayName": "Profile Image",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "For Query",
+                "displayName": "For Query",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Social Channel",
+                "displayName": "Social Channel",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -576,
+          -1024
+        ],
+        "id": "f169852d-2e25-4a75-8714-67804b8a23f7",
+        "name": "Create a Record (Leads)",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 2
+            },
+            "conditions": [
+              {
+                "id": "52f4f935-8ee5-4e77-bb87-8ac4021e2cdc",
+                "leftValue": "={{ $('Google Custom Search API').item.json.queries.request[0].startIndex }}",
+                "rightValue": 10,
+                "operator": {
+                  "type": "number",
+                  "operation": "gte"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          80,
+          -1056
+        ],
+        "id": "258c0565-0a19-40d8-833e-35b196248b1e",
+        "name": "Are All Pages Complete?"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "8580c9f3-7244-4ccf-8416-a120bd5916b5",
+                "name": "startIndex",
+                "value": "={{ $('Google Custom Search API').item.json.queries.request[0].startIndex + 10 }}",
+                "type": "number"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          288,
+          -864
+        ],
+        "id": "610d8bee-79a7-4606-867f-24347af11f4f",
+        "name": "Process Next StartIndex"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "base": {
+            "__rl": true,
+            "value": "appjjTwbeDiCXKieW",
+            "mode": "list",
+            "cachedResultName": "Lead Generation",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblYlEpGHrylx8t96",
+            "mode": "list",
+            "cachedResultName": "Input Keywords",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblYlEpGHrylx8t96"
+          },
+          "id": "={{ $json.body.RecordID }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -2000,
+          -1952
+        ],
+        "id": "2af77d0e-89d2-45cf-9bc4-8697e5c88f20",
+        "name": "Get a Record (Input Keywords)",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst socialChannel = $input.first().json['Social Channel'];\nconst targetIndustries = $input.first().json['Target Industries'];\nconst targetRoles = $input.first().json['Target Roles'];\nconst keywords = $input.first().json['Keyword'].split(',');\n\nlet searchQueryCombinations = [];\n\nfor (const sc of socialChannel) {\n  for (const ti of targetIndustries) {\n    for (const tr of targetRoles) {\n      for (const k of keywords) {\n        \n        searchQueryCombinations.push(\n          {\n            \"socialChannel\":sc, \n           \"targetIndustry\":ti, \n            \"targetRole\":tr, \n            \"keyword\":k.trim()\n          }\n        );\n\n        \n      }\n    }\n  }\n}\n\n\nreturn searchQueryCombinations;"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -1776,
+          -1952
+        ],
+        "id": "4f5cffce-3f60-4ca5-81ae-bf0b9c1138a0",
+        "name": "Process All Keyword Combinations"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "create",
+          "base": {
+            "__rl": true,
+            "value": "appjjTwbeDiCXKieW",
+            "mode": "list",
+            "cachedResultName": "Lead Generation",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblFK9psEhPAhRHzG",
+            "mode": "list",
+            "cachedResultName": "Search Queries",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Target Role": "={{ $json.targetRole }}",
+              "Target Industry": "={{ $json.targetIndustry }}",
+              "Keyword": "={{ $json.keyword }}",
+              "Social Channel": "={{ $json.socialChannel }}",
+              "Leads Gen Name": "=[\"{{ $('Get a Record (Input Keywords)').item.json.id }}\"]"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Search Query",
+                "displayName": "Search Query",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": true
+              },
+              {
+                "id": "Target Role",
+                "displayName": "Target Role",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "CTO",
+                    "value": "CTO"
+                  },
+                  {
+                    "name": "Head of Data Science",
+                    "value": "Head of Data Science"
+                  },
+                  {
+                    "name": "Head of Innovation",
+                    "value": "Head of Innovation"
+                  },
+                  {
+                    "name": "Head of Product",
+                    "value": "Head of Product"
+                  },
+                  {
+                    "name": "COO",
+                    "value": "COO"
+                  },
+                  {
+                    "name": "VP of Engineering",
+                    "value": "VP of Engineering"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Target Industry",
+                "displayName": "Target Industry",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Logistics & Supply Chain",
+                    "value": "Logistics & Supply Chain"
+                  },
+                  {
+                    "name": "FinTech",
+                    "value": "FinTech"
+                  },
+                  {
+                    "name": "SaaS",
+                    "value": "SaaS"
+                  },
+                  {
+                    "name": "Healthcare Technology",
+                    "value": "Healthcare Technology"
+                  },
+                  {
+                    "name": "Large-scale E-commerce",
+                    "value": "Large-scale E-commerce"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Keyword",
+                "displayName": "Keyword",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Social Channel",
+                "displayName": "Social Channel",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "LinkedIn",
+                    "value": "LinkedIn"
+                  },
+                  {
+                    "name": "Twitter",
+                    "value": "Twitter"
+                  },
+                  {
+                    "name": "Instagram",
+                    "value": "Instagram"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Search Action",
+                "displayName": "Search Action",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Scrape Leads",
+                    "value": "Scrape Leads"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Total Found Search Results",
+                "displayName": "Total Found Search Results",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "number",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Leads Scraped",
+                "displayName": "Leads Scraped",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Pages Scraped",
+                "displayName": "Pages Scraped",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "number",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Leads Gen Name",
+                "displayName": "Leads Gen Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -1552,
+          -1952
+        ],
+        "id": "9e70d996-ced4-4e86-8430-2491d72a68e2",
+        "name": "Create a Record (Search Queries)",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "update",
+          "base": {
+            "__rl": true,
+            "value": "appjjTwbeDiCXKieW",
+            "mode": "list",
+            "cachedResultName": "Lead Generation",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblFK9psEhPAhRHzG",
+            "mode": "list",
+            "cachedResultName": "Search Queries",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "id": "={{ $('Get a Record (Search Query)').item.json.id }}",
+              "Pages Scraped": "={{ ($('Google Custom Search API').item.json.queries.request[0].startIndex - 1)/10 +1}}"
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Search Query",
+                "displayName": "Search Query",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Target Role",
+                "displayName": "Target Role",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "CTO",
+                    "value": "CTO"
+                  },
+                  {
+                    "name": "Head of Data Science",
+                    "value": "Head of Data Science"
+                  },
+                  {
+                    "name": "Head of Innovation",
+                    "value": "Head of Innovation"
+                  },
+                  {
+                    "name": "Head of Product",
+                    "value": "Head of Product"
+                  },
+                  {
+                    "name": "COO",
+                    "value": "COO"
+                  },
+                  {
+                    "name": "VP of Engineering",
+                    "value": "VP of Engineering"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Target Industry",
+                "displayName": "Target Industry",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Logistics & Supply Chain",
+                    "value": "Logistics & Supply Chain"
+                  },
+                  {
+                    "name": "FinTech",
+                    "value": "FinTech"
+                  },
+                  {
+                    "name": "SaaS",
+                    "value": "SaaS"
+                  },
+                  {
+                    "name": "Healthcare Technology",
+                    "value": "Healthcare Technology"
+                  },
+                  {
+                    "name": "Large-scale E-commerce",
+                    "value": "Large-scale E-commerce"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Keyword",
+                "displayName": "Keyword",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Social Channel",
+                "displayName": "Social Channel",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "LinkedIn",
+                    "value": "LinkedIn"
+                  },
+                  {
+                    "name": "Twitter",
+                    "value": "Twitter"
+                  },
+                  {
+                    "name": "Instagram",
+                    "value": "Instagram"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Search Action",
+                "displayName": "Search Action",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Scrape Leads",
+                    "value": "Scrape Leads"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Total Found Search Results",
+                "displayName": "Total Found Search Results",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "number",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Leads Scraped",
+                "displayName": "Leads Scraped",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Pages Scraped",
+                "displayName": "Pages Scraped",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "number",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Leads Gen Name",
+                "displayName": "Leads Gen Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -128,
+          -1152
+        ],
+        "id": "b2047aec-feac-4198-aebb-5c7e11edc0e3",
+        "name": "Update Record (Search Queries) PagesScraped",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "update",
+          "base": {
+            "__rl": true,
+            "value": "appjjTwbeDiCXKieW",
+            "mode": "list",
+            "cachedResultName": "Lead Generation",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblFK9psEhPAhRHzG",
+            "mode": "list",
+            "cachedResultName": "Search Queries",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Total Found Search Results": "={{ $('Process Output Results').item.json.totalResults }}",
+              "id": "={{ $('Get a Record (Search Query)').item.json.id }}"
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Search Query",
+                "displayName": "Search Query",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Target Role",
+                "displayName": "Target Role",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "CTO",
+                    "value": "CTO"
+                  },
+                  {
+                    "name": "Head of Data Science",
+                    "value": "Head of Data Science"
+                  },
+                  {
+                    "name": "Head of Innovation",
+                    "value": "Head of Innovation"
+                  },
+                  {
+                    "name": "Head of Product",
+                    "value": "Head of Product"
+                  },
+                  {
+                    "name": "COO",
+                    "value": "COO"
+                  },
+                  {
+                    "name": "VP of Engineering",
+                    "value": "VP of Engineering"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Target Industry",
+                "displayName": "Target Industry",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Logistics & Supply Chain",
+                    "value": "Logistics & Supply Chain"
+                  },
+                  {
+                    "name": "FinTech",
+                    "value": "FinTech"
+                  },
+                  {
+                    "name": "SaaS",
+                    "value": "SaaS"
+                  },
+                  {
+                    "name": "Healthcare Technology",
+                    "value": "Healthcare Technology"
+                  },
+                  {
+                    "name": "Large-scale E-commerce",
+                    "value": "Large-scale E-commerce"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Keyword",
+                "displayName": "Keyword",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Social Channel",
+                "displayName": "Social Channel",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "LinkedIn",
+                    "value": "LinkedIn"
+                  },
+                  {
+                    "name": "Twitter",
+                    "value": "Twitter"
+                  },
+                  {
+                    "name": "Instagram",
+                    "value": "Instagram"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Search Action",
+                "displayName": "Search Action",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Scrape Leads",
+                    "value": "Scrape Leads"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Total Found Search Results",
+                "displayName": "Total Found Search Results",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "number",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Leads Scraped",
+                "displayName": "Leads Scraped",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Pages Scraped",
+                "displayName": "Pages Scraped",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "number",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Leads Gen Name",
+                "displayName": "Leads Gen Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          432,
+          -1120
+        ],
+        "id": "c236a576-8a1c-495f-a0d6-31aa4beba28c",
+        "name": "Update Record (Search Queries) Found Results",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "base": {
+            "__rl": true,
+            "value": "appjjTwbeDiCXKieW",
+            "mode": "list",
+            "cachedResultName": "Lead Generation",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblYlEpGHrylx8t96",
+            "mode": "list",
+            "cachedResultName": "Input Keywords",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblYlEpGHrylx8t96"
+          },
+          "id": "={{ $json.body.RecordID }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -2064,
+          -1600
+        ],
+        "id": "d91791e4-9d11-4e17-83a4-9fa42d6eb73d",
+        "name": "Get a Record (Input Keywords)1",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "fieldToSplitOut": "['Search Queries']",
+          "options": {
+            "destinationFieldName": "searchQuery"
+          }
+        },
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1,
+        "position": [
+          -1824,
+          -1584
+        ],
+        "id": "9ce29a4d-295e-4699-a995-7f2861593280",
+        "name": "Split Out1"
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "base": {
+            "__rl": true,
+            "value": "appjjTwbeDiCXKieW",
+            "mode": "list",
+            "cachedResultName": "Lead Generation",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblFK9psEhPAhRHzG",
+            "mode": "list",
+            "cachedResultName": "Search Queries",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+          },
+          "id": "={{ $json.searchQuery }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -1584,
+          -1600
+        ],
+        "id": "59b51682-5b99-4db3-b7b5-ee77969a75be",
+        "name": "Get a Record (Search Query)1",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "update",
+          "base": {
+            "__rl": true,
+            "value": "appjjTwbeDiCXKieW",
+            "mode": "list",
+            "cachedResultName": "Lead Generation",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblFK9psEhPAhRHzG",
+            "mode": "list",
+            "cachedResultName": "Search Queries",
+            "cachedResultUrl": "https://airtable.com/appjjTwbeDiCXKieW/tblFK9psEhPAhRHzG"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "id": "={{ $('Get a Record (Search Query)1').item.json.id }}",
+              "Search Action": "Scrape Leads"
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Search Query",
+                "displayName": "Search Query",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": true,
+                "removed": false
+              },
+              {
+                "id": "Target Role",
+                "displayName": "Target Role",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "CTO",
+                    "value": "CTO"
+                  },
+                  {
+                    "name": "Head of Data Science",
+                    "value": "Head of Data Science"
+                  },
+                  {
+                    "name": "Head of Innovation",
+                    "value": "Head of Innovation"
+                  },
+                  {
+                    "name": "Head of Product",
+                    "value": "Head of Product"
+                  },
+                  {
+                    "name": "COO",
+                    "value": "COO"
+                  },
+                  {
+                    "name": "VP of Engineering",
+                    "value": "VP of Engineering"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Target Industry",
+                "displayName": "Target Industry",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Logistics & Supply Chain",
+                    "value": "Logistics & Supply Chain"
+                  },
+                  {
+                    "name": "FinTech",
+                    "value": "FinTech"
+                  },
+                  {
+                    "name": "SaaS",
+                    "value": "SaaS"
+                  },
+                  {
+                    "name": "Healthcare Technology",
+                    "value": "Healthcare Technology"
+                  },
+                  {
+                    "name": "Large-scale E-commerce",
+                    "value": "Large-scale E-commerce"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Keyword",
+                "displayName": "Keyword",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Social Channel",
+                "displayName": "Social Channel",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "LinkedIn",
+                    "value": "LinkedIn"
+                  },
+                  {
+                    "name": "Twitter",
+                    "value": "Twitter"
+                  },
+                  {
+                    "name": "Instagram",
+                    "value": "Instagram"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Search Action",
+                "displayName": "Search Action",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "options",
+                "options": [
+                  {
+                    "name": "Scrape Leads",
+                    "value": "Scrape Leads"
+                  }
+                ],
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Total Found Search Results",
+                "displayName": "Total Found Search Results",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "number",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Leads Scraped",
+                "displayName": "Leads Scraped",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              },
+              {
+                "id": "Pages Scraped",
+                "displayName": "Pages Scraped",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "number",
+                "readOnly": false,
+                "removed": true
+              },
+              {
+                "id": "Leads Gen Name",
+                "displayName": "Leads Gen Name",
+                "required": false,
+                "defaultMatch": false,
+                "canBeUsedToMatch": true,
+                "display": true,
+                "type": "array",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          -1344,
+          -1584
+        ],
+        "id": "25fafb1d-b93f-4b30-a37d-6a1ab4a0f586",
+        "name": "Update Record (Search Queries) Search Action",
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "SfcBPSVJFTOs0M2Q",
+            "name": "Airtable account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Switch",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split Out": {
+        "main": [
+          [
+            {
+              "node": "Create a Record (Leads)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Aggregate": {
+        "main": [
+          [
+            {
+              "node": "Update Record (Search Queries) PagesScraped",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a Record (Search Query)": {
+        "main": [
+          [
+            {
+              "node": "Process SocialSite Keyword and StartIndex",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch": {
+        "main": [
+          [
+            {
+              "node": "Get a Record (Input Keywords)",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Get a Record (Input Keywords)1",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Get a Record (Search Query)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Process SocialSite Keyword and StartIndex": {
+        "main": [
+          [
+            {
+              "node": "Google Custom Search API",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Custom Search API": {
+        "main": [
+          [
+            {
+              "node": "If Results Found",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If Results Found": {
+        "main": [
+          [
+            {
+              "node": "Process Output Results",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Process Output Results": {
+        "main": [
+          [
+            {
+              "node": "Split Out",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create a Record (Leads)": {
+        "main": [
+          [
+            {
+              "node": "Aggregate",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Are All Pages Complete?": {
+        "main": [
+          [
+            {
+              "node": "Update Record (Search Queries) Found Results",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Process Next StartIndex",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Process Next StartIndex": {
+        "main": [
+          [
+            {
+              "node": "Google Custom Search API",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a Record (Input Keywords)": {
+        "main": [
+          [
+            {
+              "node": "Process All Keyword Combinations",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Process All Keyword Combinations": {
+        "main": [
+          [
+            {
+              "node": "Create a Record (Search Queries)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Update Record (Search Queries) PagesScraped": {
+        "main": [
+          [
+            {
+              "node": "Are All Pages Complete?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a Record (Input Keywords)1": {
+        "main": [
+          [
+            {
+              "node": "Split Out1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split Out1": {
+        "main": [
+          [
+            {
+              "node": "Get a Record (Search Query)1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a Record (Search Query)1": {
+        "main": [
+          [
+            {
+              "node": "Update Record (Search Queries) Search Action",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-01-29T23:43:00.339Z",
+        "id": 221,
+        "workflowId": "2ckkqgf5Sfjw8CA8",
+        "versionId": "e4c361a0-b18f-435e-a72d-333428603bfe",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

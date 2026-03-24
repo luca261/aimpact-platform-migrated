@@ -1,0 +1,286 @@
+stages:
+  - lint
+  - test
+  - deploy
+
+variables:
+  N8N_API_URL: ${N8N_API_URL}
+  N8N_API_KEY: ${N8N_API_KEY}
+
+# ---------------------------------------------------------------------------
+# Stage: lint
+# Validates all workflow JSON files for structural integrity.
+# ---------------------------------------------------------------------------
+
+lint-workflows:
+  stage: lint
+  image: python:3.11-slim
+  script:
+    - echo "Linting workflow JSON files..."
+    - |
+      python3 << 'EOF'
+      import json, sys, os, glob
+
+      errors = []
+      workflow_dir = "workflows"
+      json_files = glob.glob(f"{workflow_dir}/*.json")
+
+      # Exclude manifest from workflow validation
+      json_files = [f for f in json_files if not f.endswith("manifest.json")]
+
+      if not json_files:
+          print("ERROR: No workflow JSON files found in workflows/")
+          sys.exit(1)
+
+      print(f"Found {len(json_files)} workflow files to validate.")
+
+      for filepath in sorted(json_files):
+          filename = os.path.basename(filepath)
+          try:
+              with open(filepath, "r") as f:
+                  data = json.load(f)
+
+              # Structural validation
+              if "id" not in data:
+                  errors.append(f"{filename}: missing 'id' field")
+              if "name" not in data:
+                  errors.append(f"{filename}: missing 'name' field")
+              if "nodes" not in data:
+                  errors.append(f"{filename}: missing 'nodes' field")
+              elif not isinstance(data["nodes"], list):
+                  errors.append(f"{filename}: 'nodes' must be a list")
+
+          except json.JSONDecodeError as e:
+              errors.append(f"{filename}: invalid JSON - {e}")
+          except Exception as e:
+              errors.append(f"{filename}: unexpected error - {e}")
+
+      if errors:
+          print(f"\nValidation FAILED with {len(errors)} error(s):")
+          for err in errors:
+              print(f"  - {err}")
+          sys.exit(1)
+      else:
+          print(f"\nAll {len(json_files)} workflow files passed validation.")
+      EOF
+  rules:
+    - changes:
+        - "workflows/**/*.json"
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+
+lint-manifest:
+  stage: lint
+  image: python:3.11-slim
+  script:
+    - echo "Validating workflow manifest..."
+    - |
+      python3 << 'EOF'
+      import json, sys, os, glob
+
+      manifest_path = "workflows/manifest.json"
+      if not os.path.exists(manifest_path):
+          print("ERROR: manifest.json not found")
+          sys.exit(1)
+
+      with open(manifest_path) as f:
+          manifest = json.load(f)
+
+      if not isinstance(manifest, list):
+          print("ERROR: manifest.json must be a list")
+          sys.exit(1)
+
+      # Check that every manifest entry has a corresponding file
+      errors = []
+      for entry in manifest:
+          filepath = f"workflows/{entry['filename']}"
+          if not os.path.exists(filepath):
+              errors.append(f"Missing file for manifest entry: {entry['filename']}")
+
+      # Check that every workflow file is in the manifest
+      json_files = set(os.path.basename(f) for f in glob.glob("workflows/*.json")
+                       if not f.endswith("manifest.json"))
+      manifest_files = set(e["filename"] for e in manifest)
+      orphans = json_files - manifest_files
+      for orphan in orphans:
+          errors.append(f"Workflow file not in manifest: {orphan}")
+
+      if errors:
+          print(f"Manifest validation FAILED with {len(errors)} error(s):")
+          for err in errors:
+              print(f"  - {err}")
+          sys.exit(1)
+      else:
+          print(f"Manifest valid: {len(manifest)} entries, all files present.")
+      EOF
+  rules:
+    - changes:
+        - "workflows/**"
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+
+# ---------------------------------------------------------------------------
+# Stage: test
+# Verifies connectivity to the n8n instance.
+# ---------------------------------------------------------------------------
+
+test-n8n-connection:
+  stage: test
+  image: python:3.11-slim
+  before_script:
+    - pip install requests --quiet
+  script:
+    - echo "Testing n8n API connectivity..."
+    - |
+      python3 << 'EOF'
+      import requests, sys, os
+
+      api_url = os.environ.get("N8N_API_URL", "").rstrip("/")
+      api_key = os.environ.get("N8N_API_KEY", "")
+
+      if not api_url or not api_key:
+          print("ERROR: N8N_API_URL and N8N_API_KEY must be set in CI/CD variables")
+          sys.exit(1)
+
+      try:
+          resp = requests.get(
+              f"{api_url}/api/v1/workflows?limit=1",
+              headers={"X-N8N-API-KEY": api_key},
+              timeout=15
+          )
+          if resp.status_code == 200:
+              data = resp.json()
+              print(f"Connection successful. n8n instance has workflows available.")
+              print(f"API URL: {api_url}")
+          else:
+              print(f"ERROR: n8n API returned status {resp.status_code}")
+              print(f"Response: {resp.text[:500]}")
+              sys.exit(1)
+      except requests.exceptions.RequestException as e:
+          print(f"ERROR: Could not connect to n8n API: {e}")
+          sys.exit(1)
+      EOF
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+# ---------------------------------------------------------------------------
+# Stage: deploy
+# Pushes updated workflow definitions to n8n via the REST API.
+# Runs only on main branch when workflow files change.
+# ---------------------------------------------------------------------------
+
+deploy-workflows:
+  stage: deploy
+  image: python:3.11-slim
+  before_script:
+    - pip install requests --quiet
+  script:
+    - echo "Deploying updated workflows to n8n..."
+    - |
+      python3 << 'EOF'
+      import json, sys, os, glob, requests
+
+      api_url = os.environ.get("N8N_API_URL", "").rstrip("/")
+      api_key = os.environ.get("N8N_API_KEY", "")
+
+      if not api_url or not api_key:
+          print("ERROR: N8N_API_URL and N8N_API_KEY must be set")
+          sys.exit(1)
+
+      headers = {"X-N8N-API-KEY": api_key, "Content-Type": "application/json"}
+      workflow_dir = "workflows"
+      json_files = glob.glob(f"{workflow_dir}/*.json")
+      json_files = [f for f in json_files if not f.endswith("manifest.json")]
+
+      updated = 0
+      created = 0
+      failed = 0
+      skipped = 0
+
+      for filepath in sorted(json_files):
+          filename = os.path.basename(filepath)
+          try:
+              with open(filepath) as f:
+                  wf = json.load(f)
+
+              wf_id = wf.get("id")
+              wf_name = wf.get("name", "unknown")
+
+              if not wf_id:
+                  print(f"  SKIP {filename}: no workflow ID")
+                  skipped += 1
+                  continue
+
+              # Check if workflow exists on n8n
+              check = requests.get(
+                  f"{api_url}/api/v1/workflows/{wf_id}",
+                  headers={"X-N8N-API-KEY": api_key},
+                  timeout=15
+              )
+
+              if check.status_code == 200:
+                  # Update existing workflow
+                  payload = {
+                      "name": wf.get("name"),
+                      "nodes": wf.get("nodes", []),
+                      "connections": wf.get("connections", {}),
+                      "settings": wf.get("settings", {}),
+                      "staticData": wf.get("staticData")
+                  }
+                  resp = requests.put(
+                      f"{api_url}/api/v1/workflows/{wf_id}",
+                      headers=headers,
+                      json=payload,
+                      timeout=30
+                  )
+                  if resp.status_code == 200:
+                      updated += 1
+                      print(f"  UPDATED: {wf_name} ({wf_id})")
+                  else:
+                      failed += 1
+                      print(f"  FAIL UPDATE: {wf_name} ({wf_id}) - {resp.status_code}")
+              elif check.status_code == 404:
+                  # Create new workflow
+                  payload = {
+                      "name": wf.get("name"),
+                      "nodes": wf.get("nodes", []),
+                      "connections": wf.get("connections", {}),
+                      "settings": wf.get("settings", {})
+                  }
+                  resp = requests.post(
+                      f"{api_url}/api/v1/workflows",
+                      headers=headers,
+                      json=payload,
+                      timeout=30
+                  )
+                  if resp.status_code in (200, 201):
+                      created += 1
+                      print(f"  CREATED: {wf_name}")
+                  else:
+                      failed += 1
+                      print(f"  FAIL CREATE: {wf_name} - {resp.status_code}")
+              else:
+                  skipped += 1
+                  print(f"  SKIP: {wf_name} ({wf_id}) - check returned {check.status_code}")
+
+          except Exception as e:
+              failed += 1
+              print(f"  ERROR: {filename} - {e}")
+
+      print(f"\nDeployment summary:")
+      print(f"  Updated: {updated}")
+      print(f"  Created: {created}")
+      print(f"  Failed:  {failed}")
+      print(f"  Skipped: {skipped}")
+
+      if failed > 0:
+          print("\nDeployment completed with errors.")
+          sys.exit(1)
+      else:
+          print("\nDeployment completed successfully.")
+      EOF
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - "workflows/**/*.json"
+  when: manual
+  allow_failure: false

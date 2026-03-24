@@ -1,0 +1,343 @@
+{
+  "updatedAt": "2025-10-17T22:04:35.222Z",
+  "createdAt": "2025-09-24T13:58:35.375Z",
+  "id": "3RPh3lN6SYYbmpbt",
+  "name": "Lead Generator",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6055e3ed-56a9-4de6-9875-a12558b63d27",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "linkedin-leads",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://www.linkedin.com,https://linkedin.com"
+        }
+      },
+      "id": "7bdec0d6-e844-4658-9a9d-aba398c50980",
+      "name": "LinkedIn Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        224,
+        48
+      ],
+      "webhookId": "linkedin-lead-trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Transform LinkedIn webhook data for Clay\nconst items = $input.all();\nconst transformedItems = [];\n\nfor (const item of items) {\n  const data = item.json;\n  \n  // Extract and normalize LinkedIn profile data\n  const transformed = {\n    firstName: data.firstName || data.first_name || '',\n    lastName: data.lastName || data.last_name || '',\n    company: data.company || data.currentCompany || '',\n    title: data.title || data.position || data.headline || '',\n    linkedinUrl: data.linkedinUrl || data.profileUrl || data.url || '',\n    email: data.email || '',\n    location: data.location || '',\n    industry: data.industry || '',\n    table_id: 'YOUR_CLAY_TABLE_ID' // Replace with actual Clay table ID\n  };\n  \n  transformedItems.push({ json: transformed });\n}\n\nreturn transformedItems;"
+      },
+      "id": "ecc8910a-861c-40b4-9e82-96bcc07c2803",
+      "name": "Transform LinkedIn Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://app.clay.com/api/v1/tables/{{$json['table_id']}}/records",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "clayApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$credentials.clayApi.apiKey}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "={{JSON.stringify({\n  \"First Name\": $json.firstName || $json.first_name,\n  \"Last Name\": $json.lastName || $json.last_name,\n  \"Company\": $json.company,\n  \"Title\": $json.title || $json.position,\n  \"LinkedIn URL\": $json.linkedinUrl || $json.linkedin_url,\n  \"Email\": $json.email\n})}}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "2ca250a3-1165-4f6a-804f-7ed2f4e22320",
+      "name": "Clay Data Enrichment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [
+        624,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare enriched data from Clay for Instantly\nconst items = $input.all();\nconst preparedItems = [];\n\nfor (const item of items) {\n  const data = item.json;\n  \n  // Prepare data for Instantly with Clay enrichment results\n  const prepared = {\n    email: data.email || data.enriched_email || data.work_email,\n    firstName: data.firstName || data.first_name || data['First Name'],\n    lastName: data.lastName || data.last_name || data['Last Name'],\n    company: data.company || data.company_name || data['Company'],\n    title: data.title || data.job_title || data['Title'],\n    industry: data.industry,\n    location: data.location,\n    linkedinUrl: data.linkedinUrl || data.linkedin_url || data['LinkedIn URL'],\n    campaign_id: 'YOUR_INSTANTLY_CAMPAIGN_ID', // Replace with actual campaign ID\n    \n    // Additional personalization fields from Clay enrichment\n    company_size: data.company_size,\n    company_industry: data.company_industry,\n    technologies: data.technologies,\n    recent_news: data.recent_news\n  };\n  \n  // Only proceed if we have an email\n  if (prepared.email && prepared.email.includes('@')) {\n    preparedItems.push({ json: prepared });\n  }\n}\n\nreturn preparedItems;"
+      },
+      "id": "cc6b2d3d-7bb7-425a-af22-ffc262b1f507",
+      "name": "Prepare for Instantly",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.instantly.ai/api/v1/lead/add",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "instantlyApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$credentials.instantlyApi.apiKey}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "campaign_id",
+              "value": "={{$json.campaign_id || 'YOUR_CAMPAIGN_ID'}}"
+            },
+            {
+              "name": "email",
+              "value": "={{$json.email || $json.enriched_email}}"
+            },
+            {
+              "name": "first_name",
+              "value": "={{$json.firstName || $json.first_name}}"
+            },
+            {
+              "name": "last_name",
+              "value": "={{$json.lastName || $json.last_name}}"
+            },
+            {
+              "name": "company_name",
+              "value": "={{$json.company}}"
+            },
+            {
+              "name": "personalization",
+              "value": "={{JSON.stringify({\n  title: $json.title,\n  company: $json.company,\n  industry: $json.industry,\n  location: $json.location,\n  linkedin_url: $json.linkedinUrl\n})}}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "5e120483-a4bb-4c82-b491-6c4a3817e529",
+      "name": "Instantly Email Outreach",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [
+        1024,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Error handling and logging\nconst items = $input.all();\nconst errorItems = [];\n\nfor (const item of items) {\n  const error = item.json;\n  \n  const errorLog = {\n    timestamp: new Date().toISOString(),\n    error_message: error.message || 'Unknown error',\n    error_code: error.code || error.status || 'N/A',\n    node_name: error.node || 'Unknown node',\n    input_data: JSON.stringify(error.inputData || {}),\n    workflow_name: 'LinkedIn to Clay to Instantly Automation'\n  };\n  \n  console.error('Workflow Error:', errorLog);\n  errorItems.push({ json: errorLog });\n}\n\nreturn errorItems;"
+      },
+      "id": "5d32a6fe-ada8-4f5f-8c1e-31426fbc13eb",
+      "name": "Error Handler",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        240
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Success logging and metrics\nconst items = $input.all();\nconst successItems = [];\n\nfor (const item of items) {\n  const data = item.json;\n  \n  const successLog = {\n    timestamp: new Date().toISOString(),\n    status: 'success',\n    email_added: data.email || 'N/A',\n    contact_name: `${data.firstName || ''} ${data.lastName || ''}`.trim(),\n    company: data.company || 'N/A',\n    campaign_id: data.campaign_id || 'N/A',\n    workflow_name: 'LinkedIn to Clay to Instantly Automation',\n    processing_time: new Date().toISOString()\n  };\n  \n  console.log('Lead Successfully Processed:', successLog);\n  successItems.push({ json: successLog });\n}\n\nreturn successItems;"
+      },
+      "id": "2a9e43bc-49fc-4f17-9521-df7df4f34a05",
+      "name": "Success Logger",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"success\", \"message\": \"Lead received and processing started\", \"timestamp\": \"{{ new Date().toISOString() }}\" }",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "83f6513a-48eb-4cb7-9460-3da076f51ed5",
+      "name": "Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1456,
+        48
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Transform LinkedIn Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "Transform LinkedIn Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transform LinkedIn Data": {
+      "main": [
+        [
+          {
+            "node": "Clay Data Enrichment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clay Data Enrichment": {
+      "main": [
+        [
+          {
+            "node": "Prepare for Instantly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare for Instantly": {
+      "main": [
+        [
+          {
+            "node": "Instantly Email Outreach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instantly Email Outreach": {
+      "main": [
+        [
+          {
+            "node": "Success Logger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Success Logger": {
+      "main": [
+        [
+          {
+            "node": "Webhook Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "d33411ab-78f4-43cf-aa84-5e1be0596631",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2025-09-24T13:58:35.375Z",
+      "createdAt": "2025-09-24T13:58:35.375Z",
+      "role": "workflow:owner",
+      "workflowId": "3RPh3lN6SYYbmpbt",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [
+    {
+      "updatedAt": "2025-09-24T13:58:03.099Z",
+      "createdAt": "2025-09-24T13:58:03.099Z",
+      "id": "mt9BFyEr93rAGCj5",
+      "name": "Lead Generation"
+    },
+    {
+      "updatedAt": "2025-09-24T13:58:03.124Z",
+      "createdAt": "2025-09-24T13:58:03.124Z",
+      "id": "8VWsummpiKNx4L61",
+      "name": "Sales Automation"
+    }
+  ],
+  "activeVersion": null
+}

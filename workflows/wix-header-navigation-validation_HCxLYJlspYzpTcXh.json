@@ -1,0 +1,190 @@
+{
+  "updatedAt": "2026-03-16T19:00:51.720Z",
+  "createdAt": "2026-03-16T18:58:05.589Z",
+  "id": "HCxLYJlspYzpTcXh",
+  "name": "Wix Header Navigation Validation",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-node",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const pages = [\n  { name: 'Homepage', url: 'https://bellavitaluca.wixstudio.com/news-magazine' },\n  { name: 'Blog', url: 'https://bellavitaluca.wixstudio.com/news-magazine/blog' },\n  { name: 'RWA Tokenisation', url: 'https://bellavitaluca.wixstudio.com/news-magazine/rwa-tokenisation' },\n  { name: 'Regulation Policy', url: 'https://bellavitaluca.wixstudio.com/news-magazine/regulation-policy' },\n  { name: 'Media Pack', url: 'https://bellavitaluca.wixstudio.com/news-magazine/media-pack' }\n];\nreturn pages.map(page => ({ json: page }));"
+      },
+      "id": "pages-list",
+      "name": "Define Pages to Test",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "id": "fetch-page",
+      "name": "Fetch Page HTML",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const pageName = $('Define Pages to Test').item.json.name;\nconst pageUrl = $('Define Pages to Test').item.json.url;\nconst html = $input.item.json.body || '';\nconst statusCode = $input.item.json.statusCode || 0;\n\nconst checks = {\n  pageLoaded: statusCode === 200,\n  hasHeaderElement: html.includes('id=\"site-header\"') || html.includes('wix-header') || html.includes('header'),\n  hasNavMenu: html.includes('id=\"header-nav\"') || html.includes('nav-link') || html.includes('navigation') || html.includes('<nav'),\n  hasLogo: html.includes('header-logo') || html.toLowerCase().includes('tokenising'),\n  hasNavLinks: html.toLowerCase().includes('rwa') || html.toLowerCase().includes('tokenisation') || html.toLowerCase().includes('regulation'),\n  noZeroHeight: !html.includes('height: 0px') && !html.includes('height:0px') && !html.includes('height: 0;'),\n  noDisplayNone: !(html.includes('display: none') && html.includes('header-nav'))\n};\n\nconst passCount = Object.values(checks).filter(v => v === true).length;\nconst totalChecks = Object.keys(checks).length;\nconst score = Math.round((passCount / totalChecks) * 100);\nconst status = score >= 80 ? 'PASS' : score >= 50 ? 'PARTIAL' : 'FAIL';\n\nreturn [{\n  json: {\n    page: pageName,\n    url: pageUrl,\n    statusCode,\n    status,\n    score,\n    passCount,\n    totalChecks,\n    checks,\n    htmlSizeKB: Math.round(html.length / 1024),\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "validate-header",
+      "name": "Validate Header Elements",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = $input.all().map(item => item.json);\n\nconst passed = results.filter(r => r.status === 'PASS').length;\nconst partial = results.filter(r => r.status === 'PARTIAL').length;\nconst failed = results.filter(r => r.status === 'FAIL').length;\nconst overallScore = Math.round(results.reduce((sum, r) => sum + r.score, 0) / results.length);\n\nconst overallStatus = overallScore >= 80 ? 'HEADER FIX VALIDATED' : overallScore >= 50 ? 'PARTIAL FIX' : 'FIX FAILED';\n\nconst report = {\n  summary: {\n    totalPages: results.length,\n    passed,\n    partial,\n    failed,\n    overallScore,\n    overallStatus,\n    testedAt: new Date().toISOString()\n  },\n  pageResults: results.map(r => ({\n    page: r.page,\n    url: r.url,\n    status: r.status,\n    score: r.score,\n    httpStatus: r.statusCode,\n    htmlSizeKB: r.htmlSizeKB,\n    pageLoaded: r.checks.pageLoaded,\n    headerPresent: r.checks.hasHeaderElement,\n    navMenuPresent: r.checks.hasNavMenu,\n    logoPresent: r.checks.hasLogo,\n    navLinksPresent: r.checks.hasNavLinks,\n    noZeroHeight: r.checks.noZeroHeight,\n    noDisplayNone: r.checks.noDisplayNone\n  }))\n};\n\nreturn [{ json: report }];"
+      },
+      "id": "aggregate-results",
+      "name": "Aggregate Validation Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"workflow\": \"Wix Header Navigation Validation\",\n  \"status\": \"{{ $json.summary.overallStatus }}\",\n  \"score\": \"{{ $json.summary.overallScore }}\",\n  \"timestamp\": \"{{ $json.summary.testedAt }}\"\n}",
+        "options": {}
+      },
+      "id": "error-logger",
+      "name": "Error Logger Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        180
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Define Pages to Test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define Pages to Test": {
+      "main": [
+        [
+          {
+            "node": "Fetch Page HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Page HTML": {
+      "main": [
+        [
+          {
+            "node": "Validate Header Elements",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Header Elements": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Validation Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Validation Results": {
+      "main": [
+        [
+          {
+            "node": "Error Logger Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "cf083f5a-9129-4c24-ac63-2d16581b9e43",
+  "activeVersionId": null,
+  "versionCounter": 2,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-03-16T18:58:05.589Z",
+      "createdAt": "2026-03-16T18:58:05.589Z",
+      "role": "workflow:owner",
+      "workflowId": "HCxLYJlspYzpTcXh",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

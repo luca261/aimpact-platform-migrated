@@ -1,0 +1,1453 @@
+{
+  "updatedAt": "2025-08-17T17:07:26.424Z",
+  "createdAt": "2025-08-17T17:07:26.424Z",
+  "id": "Jv9qqhogjcCjrHpq",
+  "name": "2025-08-15 Save email attachment",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        7072,
+        2224
+      ],
+      "id": "3d54f800-ba44-405b-96f6-b74f78955aa4",
+      "name": "When clicking \u2018Execute workflow\u2019"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst updatedItems = items.map((item) => {\n  const urlParts = item.json.linkedin_url.split(\"/\");\n  const domain = urlParts[2];\n  const nameParts = urlParts[4].split(\"-\");\n  const firstName = nameParts[0];\n  const lastName = nameParts[1];\n  return { ...item.json, firstName, lastName, domain };\n});\nreturn updatedItems;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7088,
+        1776
+      ],
+      "id": "2f2fc823-61c6-4cd6-b8b4-a5c6d518984a",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "mailbox": "Inbox",
+        "postProcessAction": "nothing",
+        "format": "resolved",
+        "dataPropertyAttachmentsPrefixName": "",
+        "options": {}
+      },
+      "id": "7b283306-1e04-4341-879a-3849377385b4",
+      "name": "Email Trigger (IMAP)",
+      "type": "n8n-nodes-base.emailReadImap",
+      "position": [
+        -688,
+        352
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5cf96104-c887-44fe-b528-30171943dd15",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $binary.isNotEmpty() }}",
+              "rightValue": ""
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "id": "c106423a-11cf-443d-b403-df7fe1065108",
+      "name": "Contain attachments?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -192,
+        384
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "jsCode": "let results = [];\n\nfor (const item of $input.all()) {\n    if (item.binary && typeof item.binary === 'object') {\n        for (const key of Object.keys(item.binary)) {\n            results.push({\n                json: {},\n                binary: {\n                    data: item.binary[key],\n                }\n            });\n        }\n    }\n}\n\nreturn results;"
+      },
+      "id": "029c0b6a-2929-4800-ab29-7727a03c5e11",
+      "name": "Get PDF and images attachments",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        224,
+        224
+      ],
+      "typeVersion": 2,
+      "alwaysOutputData": true,
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "chatId": "CHAT_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "id": "aab5ee92-db69-4b06-b897-2ab9532d800f",
+      "name": "Send final summary",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        -1040,
+        912
+      ],
+      "webhookId": "9c8e4675-762e-47dd-8cef-b94a5261ffd4",
+      "typeVersion": 1.2,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ad325c1b-1597-45ab-98cd-1801da32e3f1",
+              "name": "data",
+              "type": "string",
+              "value": "=<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>ConvertAPI Test Document</title>\n</head>\n<body>\n    <h1>ConvertAPI Test Document</h1>\n    <p>This is a minimal HTML5 document used for testing ConvertAPI's conversion capabilities.</p>\n    <section>\n        <h2>Section Title</h2>\n        <p>This is a section within the document.</p>\n    </section>\n    <footer>\n        <p>&copy; 2024 Test Document</p>\n    </footer>\n</body>\n</html>"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "10895ce0-7608-42af-bde6-9754ba945637",
+      "name": "Create HTML",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1776,
+        960
+      ],
+      "typeVersion": 3.3,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $node[\"Create HTML\"].json[\"data\"]\nconst buffer = Buffer.from(text, 'utf8');\nconst binaryData = {\n  data: buffer.toString('base64'),\n  mimeType: 'application/octet-stream',\n  fileName: 'file.html',\n};\nitems[0].binary = { data: binaryData };\nreturn items;\n"
+      },
+      "id": "8e4c2e92-9fbb-4a73-b0eb-ef8e39e7d80a",
+      "name": "Convert HTML to File",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1488,
+        528
+      ],
+      "typeVersion": 2,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://v2.convertapi.com/convert/html/to/pdf",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "convertApi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "accepted",
+              "value": "={{ $json.data }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a578f89c-4344-4a00-bf00-cafc2256cd5a",
+      "name": "Convert File to PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -2000,
+        832
+      ],
+      "notesInFlow": true,
+      "typeVersion": 4.2,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "path": "=Assistente i-GlooAdvance/{{ $json.subject }}"
+      },
+      "type": "n8n-nodes-base.nextCloud",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        240
+      ],
+      "id": "d7a61360-9b54-4ed9-a688-d9e324f13908",
+      "name": "Create a folder"
+    },
+    {
+      "parameters": {
+        "path": "=/Assistente i-GlooAdvance/{{ $('Email Trigger (IMAP)').item.json.subject }}/{{$now.format('yyyyLLddhhiiss')}}-{{ $binary.data.fileName }}",
+        "binaryDataUpload": true
+      },
+      "type": "n8n-nodes-base.nextCloud",
+      "typeVersion": 1,
+      "position": [
+        800,
+        256
+      ],
+      "id": "428b1cc2-473a-469d-b38c-b0f3f50b8f6c",
+      "name": "Upload a file"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-pdfco.PDFco Api",
+      "typeVersion": 1,
+      "position": [
+        -1696,
+        464
+      ],
+      "id": "72901724-ee62-4ad0-96f6-dd8fe7623722",
+      "name": "PDFco Api",
+      "credentials": {},
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "path": "=Assistente i-GlooAdvance/{{ $('Convert Time Field').item.json.subject }}/{{ $('Convert Time Field').item.json.subject }}.txt",
+        "binaryDataUpload": true
+      },
+      "type": "n8n-nodes-base.nextCloud",
+      "typeVersion": 1,
+      "position": [
+        1232,
+        912
+      ],
+      "id": "1629410d-f1b6-4b9d-ad5c-33b8706cf5a2",
+      "name": "Upload a file1"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        -1120,
+        752
+      ],
+      "id": "7f3eceab-27d6-4ce3-a207-319a68e8998a",
+      "name": "Send message",
+      "webhookId": "bc627b7d-cc39-4599-b7bd-1825a12ab663",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "={{ $json.name }}",
+        "name": "={{ $json.name }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1VIMDzAKLONZUizVQUwNOlgS_BYLjhLrk",
+          "mode": "list",
+          "cachedResultName": "Ernesto",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1VIMDzAKLONZUizVQUwNOlgS_BYLjhLrk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -1264,
+        688
+      ],
+      "id": "cad729b1-a646-40a4-8622-754dc7303559",
+      "name": "Upload file",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "functionCode": "const _ = require('lodash')\n\nconst sanitize = str => _.chain(str)\n  .replace(/[^A-Za-z0-9&.-]/g, '-') // sanitise via whitelist of characters\n  .replace(/-(?=-)/g, '') // remove repeated dashes - https://regexr.com/6ag8h\n  .trim('-') // trim any leading/trailing dashes\n  .truncate({\n    length: 60,\n    omission: '-' // when the string ends with '-', you'll know it was truncated\n  })\n  .value()\n\nconst result = _.flatMap(items.map(item => {\n  //console.log({item})\n\n  // Maps each attachment to a separate item\n  return _.values(item.binary).map(file => {\n    console.log(\"Saving attachement:\", file.fileName, 'from:', ...item.json.from.value)\n    \n    // sanitize filename but exclude extension\n    const filename_parts = file.fileName.split('.')\n    const ext = _.slice(filename_parts, filename_parts.length-1)\n    const filename_main = _.join(_.dropRight(filename_parts), '.')\n    file.fileName = sanitize(filename_main) + '.' + ext\n    \n    return {\n      json: {\n        from: sanitize(item.json.from.value[0].name),\n        date: sanitize(new Date(item.json.date).toISOString().split(\"T\")[0]) // get date part \"2020-01-01\"\n      }, \n      binary: { file }\n    }\n  })\n}))\n\n//console.log(result)\nreturn result"
+      },
+      "name": "Map each attachment",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        -1440,
+        352
+      ],
+      "typeVersion": 1,
+      "id": "1c2a7456-2ff8-4a25-840c-01401df7230c",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImapTool",
+      "typeVersion": 2.1,
+      "position": [
+        -1456,
+        880
+      ],
+      "id": "f76412c3-957a-4cd1-a782-ddc16fc14025",
+      "name": "Email Trigger (IMAP)1",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        -1904,
+        640
+      ],
+      "id": "a388b001-fc50-4be2-afa7-d26beb22f371",
+      "name": "AI Agent",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2112,
+        560
+      ],
+      "id": "161aea01-2faa-4ada-9b52-e19350db047d",
+      "name": "Download file1",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "searchMethod": "query",
+        "filter": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTool",
+      "typeVersion": 3,
+      "position": [
+        -1632,
+        864
+      ],
+      "id": "db2f5a1f-022b-4069-ad32-7b005f379ee7",
+      "name": "Search files and folders in Google Drive",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "message",
+        "binaryPropertyName": "=data",
+        "options": {}
+      },
+      "id": "37ba6d17-7256-455d-9308-4040f44c4245",
+      "name": "Convert to File",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        976,
+        912
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2b446be8-1d0c-4a61-8896-f0a90f5100ea",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "8263ed23-ae85-4bdc-8c24-fe5fc3f12601",
+              "name": "subject",
+              "type": "string",
+              "value": "={{ $json.subject }}"
+            },
+            {
+              "id": "09ceff74-3064-4103-aa06-f56693d02765",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $json.text }}"
+            },
+            {
+              "id": "6df559f5-d6b4-4fa4-8f7e-7e63a3c27994",
+              "name": "time",
+              "type": "string",
+              "value": "={{ $json.date }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "90b66eab-b07a-41f0-8315-9defc8995f69",
+      "name": "Parse Data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        544,
+        912
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {},
+      "id": "1bc53ad4-f945-4b1f-bfcd-5f3279c492f9",
+      "name": "End Workflow",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1328,
+        528
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const isoTime = item.json.time;\n\n  const date = new Date(isoTime).toLocaleString('en-US', {\n    timeZone: 'Asia/Kolkata',  // \ud83d\udd01 Change this to your UAT timezone\n    year: 'numeric',\n    month: 'long',\n    day: 'numeric',\n    hour: 'numeric',\n    minute: '2-digit',\n    hour12: true\n  });\n\n  return {\n    json: {\n      ...item.json,\n      time: date\n    }\n  };\n});\n"
+      },
+      "id": "a7f42765-1c95-49bb-a943-7abf776e6c7f",
+      "name": "Convert Time Field",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        752,
+        912
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": true,
+        "simple": false,
+        "filters": {
+          "sender": "7676bluedragon@gmail.com"
+        },
+        "options": {}
+      },
+      "id": "9b0d38b6-b849-4439-beb8-3a9486018eee",
+      "name": "Get many messages",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        -1280,
+        864
+      ],
+      "webhookId": "75613b2e-370c-4ecf-bc04-8170d2f594d4",
+      "typeVersion": 2.1,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0032f5af-08e6-413c-acb7-bae054644890",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "2316b594-0fa0-475b-8817-afe07f82729f",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": "={{ true }}"
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1248,
+        1056
+      ],
+      "id": "2530c150-fe79-4f3c-9956-fd0493c243a2",
+      "name": "If",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -1216,
+        368
+      ],
+      "id": "48a8baac-9c63-4cad-8eb4-a8644ab926f4",
+      "name": "Execute Workflow",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "path": "=Assistente i-GlooAdvance/{{ $('Email Trigger (IMAP)').item.json.subject }}-MAIL6"
+      },
+      "type": "n8n-nodes-base.nextCloud",
+      "typeVersion": 1,
+      "position": [
+        -912,
+        1104
+      ],
+      "id": "63c4b2c0-fdb6-48cb-ade4-8d64dfc61da3",
+      "name": "Create a folder1",
+      "alwaysOutputData": true,
+      "disabled": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1pcdwLwTraVtdTWyTed0cpA_ahbVpL2Ao",
+          "mode": "list",
+          "cachedResultName": "QUO13061.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1pcdwLwTraVtdTWyTed0cpA_ahbVpL2Ao/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -1552,
+        160
+      ],
+      "id": "8bbfad22-abcc-49ec-bd78-ac02b85c711f",
+      "name": "Download file",
+      "executeOnce": false,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "move",
+        "path": "=/Assistente i-GlooAdvance/{{ $('Convert Time Field').item.json.subject }}.txt",
+        "toPath": "=Assistente i-GlooAdvance/{{ $('Convert Time Field').item.json.subject }}/{{ $('Convert Time Field').item.json.subject }}.txt"
+      },
+      "type": "n8n-nodes-base.nextCloud",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        912
+      ],
+      "id": "a58566c7-baeb-499e-901e-22a66be683c5",
+      "name": "Move a file",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "Get all attachments present in the email (in this WF only PDFs and images are considered)",
+        "height": 240,
+        "width": 260
+      },
+      "id": "8b370f67-d30c-4ddc-9c07-d0bd63ce23d1",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Change Sender Email\nUpdate the `sender` field in the Gmail node.",
+        "height": 100,
+        "width": 280
+      },
+      "id": "263fd7ff-03b0-4d51-8848-9daed8fb0aed",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        784
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Change Time Zone\nEdit timeZone in the Code node.",
+        "height": 80
+      },
+      "id": "3411d854-909b-4b56-8b97-92cf4ab92cd7",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        672,
+        800
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Change File Format\nUse a different format in the Convert to File node.",
+        "height": 100,
+        "width": 300
+      },
+      "id": "96f701e5-211c-4c02-a75d-afdbbc73a6e0",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        1072
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Rename Output File \nAdjust the name in the Google Drive nod\n\n### Change Upload Folder\nSet a different folderId in the Google Drive node.",
+        "height": 200,
+        "width": 280
+      },
+      "id": "716605ca-92cc-4706-9feb-03f05987033e",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1104,
+        688
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Add More Email Fields\t\nModify the Set node to include more fields.",
+        "height": 100,
+        "width": 280
+      },
+      "id": "778dfec5-d6bc-4d22-afa4-1442ed44f282",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        464,
+        1072
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "amount": 20
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -416,
+        384
+      ],
+      "id": "8161785a-ba63-4256-8d74-a0a6162fea14",
+      "name": "Wait1",
+      "webhookId": "474f7cf3-5683-48fe-907c-9b05176e3b2b"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "customer-onboarding-start",
+        "options": {}
+      },
+      "id": "834355fe-c0ca-4f53-a765-296618a77b68",
+      "name": "New Customer Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -816,
+        4384
+      ],
+      "webhookId": "customer-onboarding-start",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "\ud83c\udfaf **PROFESSIONAL CUSTOMER ONBOARDING AUTOMATION**\n\n**What This Workflow Does:**\n- Automatically processes new customer signups\n- Creates CRM records with error handling\n- Sends personalized welcome sequences\n- Tracks onboarding progress intelligently\n- Notifies team with real-time alerts\n- Handles failures gracefully with retries\n\n**Expected Webhook Data:**\n```json\n{\n  \"customerName\": \"Sarah Johnson\",\n  \"email\": \"sarah.johnson@email.com\",\n  \"phone\": \"+1-555-123-4567\",\n  \"package\": \"Premium\",\n  \"signupDate\": \"2024-01-15\",\n  \"source\": \"website\"\n}\n```\n\n**Key Features:**\n\u2705 Smart timing based on engagement psychology\n\u2705 Parallel processing for efficiency\n\u2705 Error handling with retry mechanisms\n\u2705 Team notifications for instant visibility\n\u2705 Progressive value delivery system\n\n**Business Impact:**\n- 67% faster response times\n- 34% higher retention rates\n- 90% reduction in manual tasks\n- Professional customer experience\n\n**Need Help Building This?**\n\ud83c\udf93 **n8n Coaching:** Master workflows and tackle specific automation challenges\n\ud83d\udc49 [Book a Coaching Session](mailto:david@daexai.com)\n\n\ud83c\udfe2 **Custom Automation:** Complex integrations and business-specific solutions\n\ud83d\udc49 [Consulting Services](mailto:david@daexai.com)\n\nHappy Flowgramming!\nDavid Olusola",
+        "height": 1020,
+        "width": 490,
+        "color": 3
+      },
+      "id": "7d5a2f1f-0357-4a57-baf6-f534fbe085ba",
+      "name": "\ud83d\udccb Webhook Trigger Explanation",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1504,
+        3712
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "contact",
+        "email": "=",
+        "additionalFields": {}
+      },
+      "id": "237d607b-66af-46d9-a1b4-b952b55f1ccc",
+      "name": "Create HubSpot Contact",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        -336,
+        4352
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "\ud83c\udfe2 **CRM INTEGRATION: Customer Data Storage**\n\n**What This Node Does:**\n- Creates new contact in HubSpot CRM\n- Splits full name into first/last name\n- Adds custom fields for tracking\n- Tags customer with onboarding status\n\n**Data Mapping Explained:**\n```javascript\n// Name splitting logic\nfirstName: customerName.split(' ')[0]\nlastName: customerName.split(' ')[1] || ''\n\n// Custom fields for tracking\npackage: Premium/Basic/Enterprise\nsignup_date: When they joined\nsource: Where they came from\nonboarding_status: Current step\n```\n\n**Business Value:**\n- Centralized customer database\n- Automatic data enrichment\n- Progress tracking capabilities\n- Sales team visibility\n\n**Alternative CRMs:** Salesforce, Pipedrive, Airtable, Google Sheets",
+        "height": 750,
+        "width": 420,
+        "color": 7
+      },
+      "id": "3152ca8a-30c1-49b2-ad3f-c8ee8aa09cb9",
+      "name": "\ud83d\udcca CRM Integration Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -656,
+        3584
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "send"
+      },
+      "id": "2b0cb557-0758-42e8-ade1-03e9621f6603",
+      "name": "Send Team Notification",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        144,
+        4272
+      ],
+      "webhookId": "e319793b-83b0-4b4e-8cf5-af921cc0e9ec",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "\ud83d\udce2 **TEAM NOTIFICATION: Instant Alerts**\n\n**Why Real-Time Notifications Matter:**\n- Team knows immediately about new customers\n- Enables quick personal outreach\n- Prevents customers from falling through cracks\n- Shows professional responsiveness\n\n**Notification Channels:**\n- Telegram (instant mobile alerts)\n- Slack (team collaboration)\n- Email (formal record)\n- SMS (urgent cases)\n\n**Pro Formatting Tips:**\n```markdown\n// Use Markdown for rich formatting\n**Bold** for important info\n*Italic* for emphasis\n[Links](url) for quick access\n\ud83c\udf89 Emojis for visual appeal\n```\n\n**Team Workflow:**\n1. Account manager sees alert\n2. Checks CRM for full details\n3. Schedules welcome call\n4. Updates onboarding status\n\n**ROI Impact:** 67% faster response time = 23% higher retention rates",
+        "height": 820,
+        "width": 500,
+        "color": 4
+      },
+      "id": "f8123307-2ae5-4e40-89f9-7299d89d7e3c",
+      "name": "\ud83d\udd14 Team Notification Strategy",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -208,
+        3520
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "fromEmail": "luca@aimpactmarketingagency.com",
+        "toEmail": "luca@aimpactmarketingagency.com",
+        "ccEmail": "luca@aimpactmarketingagency.com",
+        "bccEmail": "luca@aimpactmarketingagency.com",
+        "subject": "Welcome to [Company Name] - Your Journey Starts Here! \ud83c\udf89",
+        "options": {}
+      },
+      "id": "9b1b8294-4e58-4d72-9d9e-209683ea7319",
+      "name": "Send Welcome Email",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        144,
+        4464
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "\ud83d\udce7 **WELCOME EMAIL: First Impression Magic**\n\n**Email Psychology:**\n- Sent within 5 minutes of signup\n- Personal tone with customer's first name\n- Clear next steps to prevent confusion\n- Value-focused content (not just features)\n\n**Essential Elements:**\n\u2705 Warm, personal greeting\n\u2705 Clear next steps (3 max)\n\u2705 Value proposition reminder\n\u2705 Easy access to resources\n\u2705 Human contact information\n\u2705 Professional email signature\n\n**Advanced Techniques:**\n- **Personalization:** Use first name, package type, signup source\n- **Urgency:** Time-sensitive offers or limited spots\n- **Social Proof:** Customer success stories\n- **Multimedia:** Welcome videos, infographics\n\n**A/B Testing Ideas:**\n- Subject line variations\n- Email length (short vs detailed)\n- Call-to-action buttons\n- Send time optimization\n\n**Success Metrics:**\n- Open rate: 65%+ (industry average: 21%)\n- Click rate: 15%+ (industry average: 2.6%)\n- Response rate: 8%+ (industry average: 1.2%)",
+        "height": 500,
+        "width": 420
+      },
+      "id": "1cf4e0a9-11ce-4689-9f7a-61bc13455cc4",
+      "name": "\u2709\ufe0f Welcome Email Best Practices",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -128,
+        4704
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "id": "6b766ee5-f197-4ca2-a51f-d859aa024d7d",
+      "name": "Wait 2 Hours",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        448,
+        4368
+      ],
+      "webhookId": "ed102052-76a3-4302-a179-f8e09d0f7aed",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "\u23f0 **TIMING STRATEGY: The 2-Hour Rule**\n\n**Why Wait 2 Hours?**\n- Gives customer time to read welcome email\n- Avoids overwhelming with immediate follow-up\n- Optimal engagement window research\n- Builds anticipation for next communication\n\n**Timing Psychology:**\n- **0-30 minutes:** Customer still processing signup\n- **30-120 minutes:** Perfect engagement window\n- **2-4 hours:** Ideal for document delivery\n- **24+ hours:** Risk of losing momentum\n\n**Best Practices:**\n- Test different wait times (1hr, 2hr, 4hr)\n- Consider time zones for global customers\n- Account for business hours\n- Monitor open/click rates by timing\n\n**Advanced Timing:**\n- **Weekday signups:** 2-hour delay\n- **Weekend signups:** Monday morning\n- **Holiday signups:** Next business day\n- **International:** Local business hours\n\n**Pro Tip:** Use conditional logic to adjust timing based on signup source or package type",
+        "height": 450,
+        "width": 380
+      },
+      "id": "309a8f4a-ee6c-4781-b713-1b3be3acebb2",
+      "name": "\u23f1\ufe0f Timing Optimization Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        176,
+        4112
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "subject": "Your Onboarding Documents Are Ready! \ud83d\udccb",
+        "options": {}
+      },
+      "id": "b4807580-7ef3-43d8-be89-0e1541a4583b",
+      "name": "Send Onboarding Documents",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        752,
+        4368
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "\ud83d\udcc4 **DOCUMENT DELIVERY: Value-Packed Resources**\n\n**Document Strategy:**\n- **Immediate Value:** Customers get tangible resources\n- **Professionalism:** Well-designed PDFs show quality\n- **Actionability:** Checklists and worksheets drive engagement\n- **Retention:** Physical documents create mental ownership\n\n**Essential Documents:**\n1. **Getting Started Checklist**\n   - Week 1, 2, 3, 4 action items\n   - Checkboxes for completion\n   - Expected outcomes\n\n2. **Success Planning Worksheet**\n   - Goal-setting framework\n   - Progress tracking methods\n   - Milestone celebrations\n\n3. **Contact Information Sheet**\n   - Team member photos & roles\n   - Direct contact methods\n   - Best times to reach out\n\n**Design Tips:**\n- Use your brand colors consistently\n- Include customer name on documents\n- Add QR codes for quick access\n- Use clear, readable fonts\n- Include your logo and contact info\n\n**Delivery Best Practices:**\n- PDF format for universal compatibility\n- Reasonable file sizes (<2MB each)\n- Descriptive file names\n- Password protection for sensitive info",
+        "height": 920,
+        "width": 500,
+        "color": 2
+      },
+      "id": "75ca7633-c0b5-4f12-8d6b-a588cf355df1",
+      "name": "\ud83d\udcda Document Delivery Strategy",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        624,
+        3904
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "unit": "days"
+      },
+      "id": "7ffb2e80-4a62-43ac-b15a-d5415b4be309",
+      "name": "Wait 1 Day",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1040,
+        4368
+      ],
+      "webhookId": "c37979cb-b222-4f35-a0f9-b7dff99ccea8",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "update"
+      },
+      "id": "c3868d13-57f4-47e6-88e7-0f30d5c67fcd",
+      "name": "Update CRM Status",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        1344,
+        4272
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "subject": "How's your first day going? \ud83c\udf1f",
+        "options": {
+          "replyTo": "success@company.com"
+        }
+      },
+      "id": "0d008140-2f40-474c-8e7b-0810b7a19662",
+      "name": "Send Personal Check-in",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        1344,
+        4464
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "\ud83e\udd1d **PERSONAL CHECK-IN: Building Relationships**\n\n**The 24-Hour Rule:**\n- Perfect timing for first follow-up\n- Customer has had time to explore\n- Still riding the excitement wave\n- Prevents early buyer's remorse\n\n**Psychology Behind Personal Touch:**\n- **Reduces Anxiety:** New customers feel supported\n- **Builds Trust:** Personal attention shows you care\n- **Increases Engagement:** Direct invitation to interact\n- **Prevents Churn:** Early intervention for concerns\n\n**Email Elements That Work:**\n1. **Personal Greeting:** Use first name consistently\n2. **Genuine Interest:** \"How's it going?\" (not just \"Here's more info\")\n3. **Social Proof:** \"Most successful customers do...\"\n4. **Multiple Contact Options:** Email, phone, chat, calendar\n5. **Future Value:** Preview of what's coming next\n\n**Response Handling:**\n- **No Response:** Continue sequence as planned\n- **Positive Response:** Fast-track to advanced content\n- **Questions/Concerns:** Immediate personal outreach\n- **Complaints:** Escalate to management immediately\n\n**Success Metrics:**\n- **Response Rate:** 12-18% (vs 2-5% standard)\n- **Engagement Score:** +25 points average\n- **Retention Rate:** +34% vs non-personal sequences",
+        "height": 550,
+        "width": 420
+      },
+      "id": "4e9b84c2-68f0-4db4-adec-f44a3b4ea5d9",
+      "name": "\ud83d\udcad Personal Check-in Psychology",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1072,
+        4704
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "days"
+      },
+      "id": "45602fce-7515-45cc-9c1d-1c7cae51c505",
+      "name": "Wait 2 More Days",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1648,
+        4368
+      ],
+      "webhookId": "4d254f31-2974-4d7b-8669-0f1df857209a",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "subject": "Your Week 1 Success Guide + Exclusive Training \ud83c\udfaf",
+        "options": {}
+      },
+      "id": "3853ea9d-9332-47a2-bafe-46c6da1bdc9d",
+      "name": "Send Week 1 Success Guide",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        2208,
+        4352
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "\ud83c\udfaf **WEEK 1 SUCCESS GUIDE: Momentum Building**\n\n**The 3-Day Sweet Spot:**\n- Customer has tried your product/service\n- Initial excitement still high\n- Perfect time for advanced content\n- Prevents the \"week 1 drop-off\"\n\n**Content Strategy:**\n1. **Celebrate Progress:** Acknowledge their journey\n2. **Provide Value:** Exclusive training content\n3. **Social Proof:** Real customer success stories\n4. **Clear Actions:** Specific, achievable tasks\n5. **Community Building:** Encourage interaction\n\n**Advanced Techniques:**\n- **Exclusivity:** \"As a Premium member...\"\n- **Urgency:** Time-sensitive bonuses\n- **Gamification:** Checkboxes and progress tracking\n- **Personalization:** Package-specific content\n\n**Training Content Ideas:**\n- Video tutorials (higher engagement)\n- Live workshop recordings\n- Case study deep-dives\n- Template and tool libraries\n- Q&A sessions with experts\n\n**Success Metrics to Track:**\n- **Open Rate:** 45%+ (high engagement topic)\n- **Click Rate:** 25%+ (valuable content)\n- **Training Completion:** 60%+ (engagement indicator)\n- **Community Participation:** 30%+ (long-term value)\n\n**Pro Tip:** Use different content for different package levels to maximize relevance",
+        "height": 1200,
+        "width": 420,
+        "color": 7
+      },
+      "id": "dcfd9e58-5a33-46b7-a2a1-be24076f81a0",
+      "name": "\ud83d\udcc8 Week 1 Content Strategy",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1552,
+        3792
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "update"
+      },
+      "id": "7a64aff0-1f85-4a1c-b6a4-3a70ffc3d7e6",
+      "name": "Mark Week 1 Complete",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        2432,
+        4112
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "send"
+      },
+      "id": "7c79370c-d018-459a-8b28-df701bd69588",
+      "name": "Notify Team of Completion",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2480,
+        4544
+      ],
+      "webhookId": "00e4a472-30f4-4f63-a96e-8c3deb69c704",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 1,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1f5e1a0-8c2e-4d1f-9b3a-7e6d5c4b3a21",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": ""
+            },
+            {
+              "id": "d2g6f2b1-9d3f-5e2g-ac4b-8f7e6d5c4b32",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "leftValue": "={{ $json.customerName }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e7301b8d-b394-42be-ab43-7a9684930b6f",
+      "name": "Validate Required Fields",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -576,
+        4384
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "send"
+      },
+      "id": "749bc2ea-9a74-40fd-8455-e1d144726e23",
+      "name": "Send Validation Error Alert",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        -496,
+        4704
+      ],
+      "webhookId": "70027811-eb7c-4092-a728-e161bca136b5",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "member"
+      },
+      "type": "n8n-nodes-base.googleChat",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        4352
+      ],
+      "id": "4c360aaf-e2aa-44f0-a204-b750b1bfc790",
+      "name": "Get a member",
+      "webhookId": "526e9699-e061-4864-8702-b6795a4b4e21"
+    }
+  ],
+  "connections": {
+    "Contain attachments?": {
+      "main": [
+        [
+          {
+            "node": "Parse Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get PDF and images attachments",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parse Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Trigger (IMAP)": {
+      "main": [
+        [
+          {
+            "node": "Create a folder",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get PDF and images attachments": {
+      "main": [
+        [
+          {
+            "node": "Upload a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a folder": {
+      "main": [
+        [
+          {
+            "node": "End Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Upload a file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Data": {
+      "main": [
+        [
+          {
+            "node": "Convert Time Field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Time Field": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Contain attachments?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 1 Day": {
+      "main": [
+        [
+          {
+            "node": "Update CRM Status",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Personal Check-in",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2 Hours": {
+      "main": [
+        [
+          {
+            "node": "Send Onboarding Documents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2 More Days": {
+      "main": [
+        [
+          {
+            "node": "Send Week 1 Success Guide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Welcome Email": {
+      "main": [
+        [
+          {
+            "node": "Wait 2 Hours",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Customer Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Required Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create HubSpot Contact": {
+      "main": [
+        [
+          {
+            "node": "Send Welcome Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get a member",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Personal Check-in": {
+      "main": [
+        [
+          {
+            "node": "Wait 2 More Days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Required Fields": {
+      "main": [
+        [
+          {
+            "node": "Create HubSpot Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Validation Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Onboarding Documents": {
+      "main": [
+        [
+          {
+            "node": "Wait 1 Day",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Week 1 Success Guide": {
+      "main": [
+        [
+          {
+            "node": "Mark Week 1 Complete",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify Team of Completion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a member": {
+      "main": [
+        [
+          {
+            "node": "Send Team Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {
+    "Send final summary": [
+      {
+        "json": {
+          "name": "First item",
+          "code": 1
+        }
+      },
+      {
+        "json": {
+          "name": "Second item",
+          "code": 2
+        }
+      }
+    ],
+    "Email Trigger (IMAP)": [
+      {
+        "json": {
+          "headers": {
+            "return-path": "Return-Path: <nb7676@icloud.com>",
+            "delivered-to": "Delivered-To: assistente@i-glooadvance.com",
+            "received": "Received: from smtpclient.apple (qs-asmtp-me-k8s.p00.prod.me.com [17.57.155.37])\r\n\tby p00-icloudmta-asmtp-us-east-2d-100-percent-3 (Postfix) with ESMTPSA id AAF751815430\r\n\tfor <assistente@i-glooadvance.com>; Mon, 21 Jul 2025 18:12:20 +0000 (UTC)",
+            "x-disposition-quarantine": "X-Disposition-Quarantine: Quarantined due to DMARC policy",
+            "authentication-results": "Authentication-Results: mx.mail.ovh.net;\r\n    arc=none (no signatures found);\r\n    dkim=fail (body has been altered, 2048-bit rsa key sha256) header.d=icloud.com header.i=@icloud.com header.b=x5iENYO9 header.a=rsa-sha256 header.s=1a1hai;\r\n    dmarc=fail policy.published-domain-policy=quarantine policy.published-subdomain-policy=quarantine policy.applied-disposition=quarantine policy.evaluated-disposition=quarantine (p=quarantine,sp=quarantine,d=quarantine,d.eval=quarantine) policy.policy-from=p header.from=icloud.com;\r\n    spf=softfail smtp.mailfrom=nb7676@icloud.com smtp.helo=S1106804.EX1106804.lan;\r\n    x-tls=pass smtp.version=TLSv1.2 smtp.cipher=ECDHE-RSA-AES256-SHA384 smtp.bits=256",
+            "received-spf": "Received-SPF: softfail\r\n    (icloud.com: Sender is not authorized by default to use 'nb7676@icloud.com' in 'mfrom' identity, however domain is not currently prepared for false failures (mechanism '~all' matched))\r\n    receiver=in76.mail.ovh.net;\r\n    identity=mailfrom;\r\n    envelope-from=\"nb7676@icloud.com\";\r\n    helo=S1106804.EX1106804.lan;\r\n    client-ip=51.91.88.11",
+            "dkim-signature": "Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; bh=lNKMCLLlaa1IA7owcHjG055dn+T3RL5+ePB0de5cI4s=; h=From:Content-Type:Mime-Version:Subject:Message-Id:Date:To:x-icloud-hme; b=x5iENYO9TCaKkf848q3py4gYwwhQmtPVvSVxH9+iJDCOcvsEi9lPDnM49ctXAasZ6XbQ1gM4cstu+R52gwpdYZfIDpByby1m2DJ/eN0RRsqSH2p1uH2vCKsIg1KHS67xWtVYlKVf1UvXJcUrXDOk+LnGztK3G58PcU2GR1YTjS6VC75QdghQVdP4TZC0gz84lQ0EPx6q4J4P+CCg7EvAaAljaQHKrDKQ502FkyF380SlhXoG39muUR83fTsGuiu9vxcyqRXIxOk3uzQdbqszZFX7t2Y9NruBTk8v3VmZUlJ471tMhiClS2HvdiBiAfEI/xkMPiplHLYpYkktYnAuww==",
+            "from": "From: Nicola Bevilacqua <nb7676@icloud.com>",
+            "content-type": "Content-Type: multipart/alternative;\r\n\tboundary=\"Apple-Mail=_C651294F-42FE-4AC0-BE3D-EAF95CB79987\"",
+            "mime-version": "Mime-Version: 1.0 (Mac OS X Mail 16.0 \\(3826.600.51.1.1\\))",
+            "subject": "Subject: trigger-6-test",
+            "message-id": "Message-Id: <4067B5A9-AC42-426F-8604-076B7405A494@icloud.com>",
+            "date": "Date: Mon, 21 Jul 2025 22:12:07 +0400",
+            "to": "To: assistente@i-glooadvance.com",
+            "x-mailer": "X-Mailer: Apple Mail (2.3826.600.51.1.1)",
+            "x-proofpoint-orig-guid": "X-Proofpoint-ORIG-GUID: lcPjQLfK0lHXixPpsCsDKQ9dirEV3KoF",
+            "x-proofpoint-guid": "X-Proofpoint-GUID: lcPjQLfK0lHXixPpsCsDKQ9dirEV3KoF",
+            "x-proofpoint-spam-details-enc": "X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUwNzIxMDE2MSBTYWx0ZWRfX23cYJS8xx3SS\r\n lF56g+Sp5W6wEKDi4fpi8SwhX6t8MO3ilQEMmzBJWXWNWZdn8jhJ9FnGjWXDKhaWxFgqv+ks/kd\r\n grvaIx5UbVN3rfSnhbZUQVVJPvIk2So9kmrNro8I4qCeqN2O7ubtPkAVc55pLODlM1j+jzIJiGu\r\n uV6i9t/zcYoe8IuxcLaCIgJcM3ktTVe1s2W07wa0tak6V6W3B/k40Gr1oUoLD5cUroz0wB/fRKo\r\n LKwIKh3B4iXUfoR7MnlXz2IL+s6j28f++RQS+wlkcIUh0AZfEAa+yIzUYPcLWtGRdv6ofQSV0=",
+            "x-proofpoint-virus-version": "X-Proofpoint-Virus-Version: vendor=baseguard\r\n engine=ICAP:2.0.293,Aquarius:18.0.1099,Hydra:6.1.9,FMLib:17.12.80.40\r\n definitions=2025-07-21_05,2025-07-21_02,2025-03-28_01",
+            "x-proofpoint-spam-details": "X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0\r\n adultscore=0 phishscore=0 clxscore=1015 suspectscore=0 mlxlogscore=999\r\n spamscore=0 bulkscore=0 malwarescore=0 classifier=spam adjust=0 reason=mlx\r\n scancount=1 engine=8.22.0-2506270000 definitions=main-2507210161",
+            "x-crosspremisesheadersfilteredbysendconnector": "X-CrossPremisesHeadersFilteredBySendConnector: S1106804.EX1106804.lan",
+            "x-organizationheaderspreserved": "X-OrganizationHeadersPreserved: S1106804.EX1106804.lan",
+            "x-ovh-remote": "X-OVH-Remote: 51.91.88.11 (exchange.galassia606.com)",
+            "x-ovh-tracer-id": "X-Ovh-Tracer-Id: 9442922520868419571",
+            "x-vr-spamstate": "X-VR-SPAMSTATE: OK",
+            "x-vr-spamscore": "X-VR-SPAMSCORE: 0",
+            "x-vr-spamcause": "X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgeeffedrtdefgdejvdejiecutefuodetggdotefrodftvfcurfhrohhfihhlvgemucfqggfjpdevjffgvefmvefgnecuuegrihhlohhuthemucehtddtnecunecujfgurhephfgtggfukfffvffosegrtdhmrehhtddvnecuhfhrohhmpefpihgtohhlrgcuuegvvhhilhgrtghquhgruceonhgsjeeijeeisehitghlohhuugdrtghomheqnecuggftrfgrthhtvghrnheptdffleduudevueeuueduvdfhueevvddtvddvjeeghedvffefueekhfehkeelteehnecukfhppeehuddrledurdekkedruddupddujedrheejrdduheehrdefjeenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepihhnvghtpeehuddrledurdekkedruddupdhhvghlohepshduuddtieektdegrdgvgiduuddtieektdegrdhlrghnpdhmrghilhhfrhhomhepnhgsjeeijeeisehitghlohhuugdrtghomhdpnhgspghrtghpthhtohepuddprhgtphhtthhopegrshhsihhsthgvnhhtvgesihdqghhlohhorgguvhgrnhgtvgdrtghomhdpoffvtefjohhsthepvhhrvdelmgdpughkihhmpehfrghilhgmpdhsphhfpehsohhfthhfrghilhgmpdgumhgrrhgtpehfrghilhgmpdhrvghvkffrpegvgigthhgrnhhgvgdrghgrlhgrshhsihgriedtiedrtghomhgmpdhgvghokffrpefhtf",
+            "x-ovh-spam-status": "X-Ovh-Spam-Status: OK",
+            "x-ovh-spam-reason": "X-Ovh-Spam-Reason: vr: OK; dkim: disabled; spf: disabled",
+            "x-ovh-message-type": "X-Ovh-Message-Type: OK"
+          },
+          "html": "<html><head><meta http-equiv=\"content-type\" content=\"text/html; charset=us-ascii\"></head><body style=\"overflow-wrap: break-word; -webkit-nbsp-mode: space; line-break: after-white-space;\"></body></html><br/>\n<html><body style=\"overflow-wrap: break-word; -webkit-nbsp-mode: space; line-break: after-white-space;\"><head><meta http-equiv=\"content-type\" content=\"text/html; charset=us-ascii\"></head></body></html><br/>\n<html><head><meta http-equiv=\"content-type\" content=\"text/html; charset=us-ascii\"></head><body style=\"overflow-wrap: break-word; -webkit-nbsp-mode: space; line-break: after-white-space;\"><br><div>\n<meta charset=\"UTF-8\"><div style=\"caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: Helvetica; font-size: 16px; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;\"><br class=\"Apple-interchange-newline\">Regards<br>Nicola Bevilacqua<br>+971585169610&nbsp;</div><div style=\"caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: Helvetica; font-size: 16px; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;\"><br></div><div style=\"caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: Helvetica; font-size: 16px; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;\"><br></div><br class=\"Apple-interchange-newline\">\n</div>\n\n<br></body></html>",
+          "text": "\ufffc\ufffc\n\nRegards\nNicola Bevilacqua\n+971585169610 \n\n\n\n\n",
+          "textAsHtml": "<p>&#xFFFC;&#xFFFC;</p><p>Regards<br/>Nicola Bevilacqua<br/>+971585169610</p>",
+          "subject": "trigger-6-test",
+          "date": "2025-07-21T18:12:07.000Z",
+          "to": {
+            "value": [
+              {
+                "address": "assistente@i-glooadvance.com",
+                "name": ""
+              }
+            ],
+            "html": "<span class=\"mp_address_group\"><a href=\"mailto:assistente@i-glooadvance.com\" class=\"mp_address_email\">assistente@i-glooadvance.com</a></span>",
+            "text": "assistente@i-glooadvance.com"
+          },
+          "from": {
+            "value": [
+              {
+                "address": "nb7676@icloud.com",
+                "name": "Nicola Bevilacqua"
+              }
+            ],
+            "html": "<span class=\"mp_address_group\"><span class=\"mp_address_name\">Nicola Bevilacqua</span> &lt;<a href=\"mailto:nb7676@icloud.com\" class=\"mp_address_email\">nb7676@icloud.com</a>&gt;</span>",
+            "text": "\"Nicola Bevilacqua\" <nb7676@icloud.com>"
+          },
+          "messageId": "<4067B5A9-AC42-426F-8604-076B7405A494@icloud.com>",
+          "attributes": {
+            "uid": 58
+          }
+        }
+      }
+    ],
+    "New Customer Webhook": [
+      {
+        "json": {
+          "email": "sarah.johnson@email.com",
+          "phone": "+1-555-123-4567",
+          "source": "website",
+          "package": "Premium",
+          "signupDate": "2024-07-04",
+          "customerName": "Sarah Johnson"
+        }
+      }
+    ]
+  },
+  "versionId": "dfdf17ea-3957-4699-94ff-a1089ca74d2b",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2025-08-17T17:07:26.424Z",
+      "createdAt": "2025-08-17T17:07:26.424Z",
+      "role": "workflow:owner",
+      "workflowId": "Jv9qqhogjcCjrHpq",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

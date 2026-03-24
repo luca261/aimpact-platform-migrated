@@ -1,0 +1,421 @@
+{
+  "updatedAt": "2026-03-24T07:55:47.275Z",
+  "createdAt": "2026-03-24T07:52:49.844Z",
+  "id": "edqeHk1mrivmdXKg",
+  "name": "Confidence-Scored Q&A",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "qa-confidence",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-qa",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        250,
+        300
+      ],
+      "webhookId": "qa-confidence-wh"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build the Q&A request\nconst body = $input.first().json.body;\nconst question = body.question || \"No question provided\";\nconst context = body.context || \"\";\n\nlet userMessage = question;\nif (context) {\n  userMessage = \"Context: \" + context + \"\\n\\nQuestion: \" + question;\n}\n\nconst systemPrompt = \"You are a precise question-answering system that always provides confidence-scored responses. For every question, you MUST return a structured JSON response:\\n\\n{\\n  \\\"answer\\\": \\\"Your direct, clear answer to the question\\\",\\n  \\\"confidence_score\\\": 0-100,\\n  \\\"confidence_reasoning\\\": \\\"Explanation of why you assigned this confidence level\\\",\\n  \\\"sources_basis\\\": [\\\"List of knowledge sources or reasoning basis for your answer\\\"],\\n  \\\"caveats\\\": [\\\"List of limitations, assumptions, or caveats about this answer\\\"],\\n  \\\"category\\\": \\\"factual|opinion|calculation|reasoning|creative|unknown\\\",\\n  \\\"follow_up_suggestions\\\": [\\\"Optional: suggested follow-up questions for clarity\\\"]\\n}\\n\\nConfidence scoring guidelines:\\n- 90-100: Well-established facts, mathematical certainties\\n- 70-89: Strong evidence but some uncertainty\\n- 50-69: Moderate confidence, limited evidence\\n- 30-49: Low confidence, significant uncertainty\\n- 0-29: Very uncertain, mostly speculation\\n\\nIf context is provided, use it as the primary source for answering.\\nIMPORTANT: Return ONLY valid JSON. No markdown, no code fences.\";\n\nconst requestBody = {\n  model: \"deepseek-v3.2\",\n  messages: [\n    { role: \"system\", content: systemPrompt },\n    { role: \"user\", content: userMessage }\n  ],\n  temperature: 0.3,\n  max_tokens: 4096\n};\n\nreturn [{ json: { requestBody: requestBody, originalQuestion: question, hasContext: !!context } }];"
+      },
+      "id": "code-build-qa-body",
+      "name": "Build Request Body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ollama.com/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.requestBody) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "http-ollama-qa",
+      "name": "Call Ollama - Q&A",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        750,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fdlXSyDYlXmtnESP",
+          "name": "Ollama Cloud API"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse and add warning flag if confidence < 50\ntry {\n  const ollamaResponse = $input.first().json;\n  const content = ollamaResponse.choices[0].message.content;\n\n  let parsed;\n  try {\n    const cleaned = content.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n    parsed = JSON.parse(cleaned);\n  } catch (e) {\n    parsed = { raw_response: content, parse_error: \"Could not parse as structured JSON\", confidence_score: 0 };\n  }\n\n  const confidence = parsed.confidence_score || 0;\n  if (confidence < 50) {\n    parsed.warning = \"LOW CONFIDENCE: This answer has a confidence score below 50. The response may be unreliable or speculative. Please verify independently.\";\n    parsed.warning_level = confidence < 30 ? \"critical\" : \"moderate\";\n  }\n\n  return [{ json: { success: true, result: parsed, model: ollamaResponse.model || \"deepseek-v3.2\", usage: ollamaResponse.usage || {} } }];\n} catch (error) {\n  return [{ json: { success: false, error: error.message, raw: $input.first().json } }];\n}"
+      },
+      "id": "code-parse-qa",
+      "name": "Parse & Score Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "respond-qa",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({success: false, error: \"Q&A API call failed\", details: $json}) }}",
+        "options": {
+          "responseCode": 500,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "respond-qa-error",
+      "name": "Error Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1000,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Build Request Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Request Body": {
+      "main": [
+        [
+          {
+            "node": "Call Ollama - Q&A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Ollama - Q&A": {
+      "main": [
+        [
+          {
+            "node": "Parse & Score Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse & Score Response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": null,
+  "versionId": "a8fa7117-6585-479c-9e24-4977a0472489",
+  "activeVersionId": "a8fa7117-6585-479c-9e24-4977a0472489",
+  "versionCounter": 6,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-03-24T07:52:49.844Z",
+      "createdAt": "2026-03-24T07:52:49.844Z",
+      "role": "workflow:owner",
+      "workflowId": "edqeHk1mrivmdXKg",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-24T07:55:47.278Z",
+    "createdAt": "2026-03-24T07:55:47.278Z",
+    "versionId": "a8fa7117-6585-479c-9e24-4977a0472489",
+    "workflowId": "edqeHk1mrivmdXKg",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "qa-confidence",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "id": "webhook-qa",
+        "name": "Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          250,
+          300
+        ],
+        "webhookId": "qa-confidence-wh"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Build the Q&A request\nconst body = $input.first().json.body;\nconst question = body.question || \"No question provided\";\nconst context = body.context || \"\";\n\nlet userMessage = question;\nif (context) {\n  userMessage = \"Context: \" + context + \"\\n\\nQuestion: \" + question;\n}\n\nconst systemPrompt = \"You are a precise question-answering system that always provides confidence-scored responses. For every question, you MUST return a structured JSON response:\\n\\n{\\n  \\\"answer\\\": \\\"Your direct, clear answer to the question\\\",\\n  \\\"confidence_score\\\": 0-100,\\n  \\\"confidence_reasoning\\\": \\\"Explanation of why you assigned this confidence level\\\",\\n  \\\"sources_basis\\\": [\\\"List of knowledge sources or reasoning basis for your answer\\\"],\\n  \\\"caveats\\\": [\\\"List of limitations, assumptions, or caveats about this answer\\\"],\\n  \\\"category\\\": \\\"factual|opinion|calculation|reasoning|creative|unknown\\\",\\n  \\\"follow_up_suggestions\\\": [\\\"Optional: suggested follow-up questions for clarity\\\"]\\n}\\n\\nConfidence scoring guidelines:\\n- 90-100: Well-established facts, mathematical certainties\\n- 70-89: Strong evidence but some uncertainty\\n- 50-69: Moderate confidence, limited evidence\\n- 30-49: Low confidence, significant uncertainty\\n- 0-29: Very uncertain, mostly speculation\\n\\nIf context is provided, use it as the primary source for answering.\\nIMPORTANT: Return ONLY valid JSON. No markdown, no code fences.\";\n\nconst requestBody = {\n  model: \"deepseek-v3.2\",\n  messages: [\n    { role: \"system\", content: systemPrompt },\n    { role: \"user\", content: userMessage }\n  ],\n  temperature: 0.3,\n  max_tokens: 4096\n};\n\nreturn [{ json: { requestBody: requestBody, originalQuestion: question, hasContext: !!context } }];"
+        },
+        "id": "code-build-qa-body",
+        "name": "Build Request Body",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          500,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://ollama.com/v1/chat/completions",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify($json.requestBody) }}",
+          "options": {
+            "timeout": 120000
+          }
+        },
+        "id": "http-ollama-qa",
+        "name": "Call Ollama - Q&A",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          750,
+          300
+        ],
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "fdlXSyDYlXmtnESP",
+            "name": "Ollama Cloud API"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Parse and add warning flag if confidence < 50\ntry {\n  const ollamaResponse = $input.first().json;\n  const content = ollamaResponse.choices[0].message.content;\n\n  let parsed;\n  try {\n    const cleaned = content.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n    parsed = JSON.parse(cleaned);\n  } catch (e) {\n    parsed = { raw_response: content, parse_error: \"Could not parse as structured JSON\", confidence_score: 0 };\n  }\n\n  const confidence = parsed.confidence_score || 0;\n  if (confidence < 50) {\n    parsed.warning = \"LOW CONFIDENCE: This answer has a confidence score below 50. The response may be unreliable or speculative. Please verify independently.\";\n    parsed.warning_level = confidence < 30 ? \"critical\" : \"moderate\";\n  }\n\n  return [{ json: { success: true, result: parsed, model: ollamaResponse.model || \"deepseek-v3.2\", usage: ollamaResponse.usage || {} } }];\n} catch (error) {\n  return [{ json: { success: false, error: error.message, raw: $input.first().json } }];\n}"
+        },
+        "id": "code-parse-qa",
+        "name": "Parse & Score Response",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1000,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify($json) }}",
+          "options": {
+            "responseHeaders": {
+              "entries": [
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            }
+          }
+        },
+        "id": "respond-qa",
+        "name": "Respond to Webhook",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          1250,
+          300
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({success: false, error: \"Q&A API call failed\", details: $json}) }}",
+          "options": {
+            "responseCode": 500,
+            "responseHeaders": {
+              "entries": [
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            }
+          }
+        },
+        "id": "respond-qa-error",
+        "name": "Error Response",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [
+          1000,
+          520
+        ]
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Build Request Body",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Build Request Body": {
+        "main": [
+          [
+            {
+              "node": "Call Ollama - Q&A",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Call Ollama - Q&A": {
+        "main": [
+          [
+            {
+              "node": "Parse & Score Response",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Error Response",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse & Score Response": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-24T07:55:47.447Z",
+        "id": 602,
+        "workflowId": "edqeHk1mrivmdXKg",
+        "versionId": "a8fa7117-6585-479c-9e24-4977a0472489",
+        "event": "deactivated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-24T07:55:47.535Z",
+        "id": 603,
+        "workflowId": "edqeHk1mrivmdXKg",
+        "versionId": "a8fa7117-6585-479c-9e24-4977a0472489",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

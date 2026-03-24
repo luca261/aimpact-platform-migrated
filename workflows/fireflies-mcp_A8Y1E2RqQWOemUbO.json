@@ -1,0 +1,1769 @@
+{
+  "updatedAt": "2026-03-23T09:46:45.555Z",
+  "createdAt": "2025-08-21T14:44:02.561Z",
+  "id": "A8Y1E2RqQWOemUbO",
+  "name": "Fireflies MCP",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "fireflies-meeting-intelligence"
+      },
+      "id": "0d1cf768-2638-4a26-973a-0f114910c8f9",
+      "name": "Fireflies MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        96,
+        -464
+      ],
+      "webhookId": "fireflies-mcp-server-webhook",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "toolDescription": "Retrieve a specific meeting transcript with full details. AI-configurable parameters: transcriptId (string) - The Fireflies transcript ID to retrieve; apiKey (string) - Fireflies API key (Bearer token).",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {}
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Name', ``, 'string') }}",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e310aff4-26c3-46ff-92fd-b5b5c72bac74",
+      "name": "getMeetingTranscript",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -288,
+        -80
+      ],
+      "webhookId": "get-meeting-transcript-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "sBdprf5MJ7tvF41I",
+          "name": "Header Auth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Get multiple meeting transcripts with filtering options. AI-configurable parameters: userId (string) - User ID to filter transcripts (optional); limit (number) - Number of transcripts to retrieve (default: 10); skip (number) - Number of transcripts to skip (default: 0); startDate (string) - Start date for filtering (YYYY-MM-DD, optional); endDate (string) - End date for filtering (YYYY-MM-DD, optional); apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "1bfd3d20-593c-4296-ac54-8a9669e2cf5f",
+      "name": "getMultipleTranscripts",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -80,
+        -80
+      ],
+      "webhookId": "get-multiple-transcripts-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Get comprehensive user information including integrations and usage stats. AI-configurable parameters: userId (string) - The user ID to retrieve information for; apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "93ec2202-86da-4052-aa43-be6f0e05c70d",
+      "name": "getUserInformation",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        496,
+        -64
+      ],
+      "webhookId": "get-user-information-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Upload audio file for automatic transcription and processing. AI-configurable parameters: meetingTitle (string) - Title for the uploaded meeting; audioUrl (string) - URL to the audio file to be transcribed; participantName (string) - Name of meeting participant; participantEmail (string) - Email of meeting participant; apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "b3adf1bb-209e-48fc-9096-c30895e236bb",
+      "name": "uploadAudioForTranscription",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        720,
+        -64
+      ],
+      "webhookId": "upload-audio-transcription-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Search through meeting transcripts for specific content. AI-configurable parameters: searchQuery (string) - Search query for finding specific content in transcripts; limit (number) - Number of search results to return (default: 10); apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "1448efb4-dba4-4b87-b8b1-a55330df26a4",
+      "name": "searchTranscriptContent",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -208,
+        272
+      ],
+      "webhookId": "search-transcript-content-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Extract action items from meeting transcripts automatically. AI-configurable parameters: transcriptId (string) - The transcript ID to extract action items from; apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "d73b78aa-f75c-475c-84e1-f205903098c0",
+      "name": "extractActionItems",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        64,
+        272
+      ],
+      "webhookId": "extract-action-items-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Get comprehensive meeting summary with key insights. AI-configurable parameters: transcriptId (string) - The transcript ID to get summary for; apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "9c78ae5e-c1f4-492b-b70b-239594fa3626",
+      "name": "getMeetingSummary",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        352,
+        256
+      ],
+      "webhookId": "get-meeting-summary-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Get all team transcripts with pagination support. AI-configurable parameters: limit (number) - Number of team transcripts to retrieve (default: 50); skip (number) - Number of transcripts to skip (default: 0); apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "489f8eb0-2089-4a04-8f1f-8ab5cefb5d18",
+      "name": "getTeamTranscripts",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        592,
+        256
+      ],
+      "webhookId": "get-team-transcripts-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Get today's meeting transcripts using dynamic date filtering. AI-configurable parameters: apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "5bedc38a-ac47-4c82-8258-609ae27915b9",
+      "name": "getTodaysMeetings",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -160,
+        576
+      ],
+      "webhookId": "get-todays-meetings-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Get meeting history for a specific client by email address. AI-configurable parameters: clientEmail (string) - Client email address to filter meetings; apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "501a48ba-bbdc-42b7-b61d-bda1e3bb49b3",
+      "name": "getClientMeetingHistory",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        64,
+        576
+      ],
+      "webhookId": "get-client-meeting-history-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Extract keywords and topics from meeting transcripts with AI analysis. AI-configurable parameters: transcriptId (string) - The transcript ID to extract keywords from; keywordType (string) - Type of keywords to extract (e.g., 'technical', 'business', 'all'); apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "b119d669-aa75-4646-b80f-dc06baaae967",
+      "name": "extractKeywordsAndTopics",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        288,
+        576
+      ],
+      "webhookId": "extract-keywords-topics-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Get comprehensive meeting analytics including talk time, sentiment, and engagement metrics. AI-configurable parameters: transcriptId (string) - The transcript ID to get analytics for; apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "512203d9-84ab-4f78-aaa2-96bd82e2a012",
+      "name": "getMeetingAnalytics",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        496,
+        576
+      ],
+      "webhookId": "get-meeting-analytics-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Export meeting transcripts in various formats (PDF, DOCX, TXT, JSON). AI-configurable parameters: transcriptId (string) - The transcript ID to export; exportFormat (string) - Export format: 'pdf', 'docx', 'txt', or 'json'; apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "6fca84f3-3cf7-4650-a89e-736bb67b2352",
+      "name": "exportTranscript",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        96,
+        960
+      ],
+      "webhookId": "export-transcript-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Get weekly meeting statistics and insights for team performance analysis. AI-configurable parameters: apiKey (string) - Fireflies API key.",
+        "method": "POST",
+        "url": "https://api.fireflies.ai/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "id": "f7eeb428-cde4-4397-94e2-e32819e9dcd3",
+      "name": "getWeeklyMeetingStats",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        288,
+        960
+      ],
+      "webhookId": "get-weekly-meeting-stats-webhook",
+      "typeVersion": 4.2,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "U2YVF6QfsrCuohrJ",
+          "name": "Kie.ai API Header Auth (AIMPACT)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Transcript Management Tools\n\nCore functionality for retrieving, searching, and managing meeting transcripts with comprehensive filtering options.",
+        "height": 328,
+        "width": 1332
+      },
+      "id": "fdbba738-bf27-463f-abf1-9f7b54687fc1",
+      "name": "Transcript Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -416,
+        -208
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## AI Analysis & Intelligence Tools\n\nAdvanced AI-powered features for extracting insights, action items, summaries, and performing content analysis.",
+        "height": 280,
+        "width": 1332,
+        "color": 4
+      },
+      "id": "bdcbfb5c-f9b6-4688-91e1-9bb9fe11c84f",
+      "name": "AI Analysis Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -416,
+        144
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Meeting Management & Filtering Tools\n\nSpecialized tools for date-based filtering, client-specific queries, and team collaboration features.",
+        "height": 280,
+        "width": 1332,
+        "color": 5
+      },
+      "id": "a1839acb-917b-4885-bc95-8fee487912b7",
+      "name": "Meeting Management Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -416,
+        464
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Export & Analytics Tools\n\nComprehensive export capabilities and advanced analytics including sentiment analysis, talk time metrics, and performance insights.",
+        "height": 280,
+        "width": 1324,
+        "color": 6
+      },
+      "id": "6a34a60c-f6e5-495b-b809-7fe07537d891",
+      "name": "Export & Analytics Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -432,
+        832
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "getMeetingTranscript": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getMultipleTranscripts": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getUserInformation": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "uploadAudioForTranscription": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "searchTranscriptContent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extractActionItems": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getMeetingSummary": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getTeamTranscripts": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getTodaysMeetings": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getClientMeetingHistory": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extractKeywordsAndTopics": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getMeetingAnalytics": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "exportTranscript": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getWeeklyMeetingStats": {
+      "ai_tool": [
+        [
+          {
+            "node": "Fireflies MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "e53ff438-a28e-4cfb-b138-08d1ee894f9c",
+  "activeVersionId": "e53ff438-a28e-4cfb-b138-08d1ee894f9c",
+  "versionCounter": 35,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-08-21T14:44:02.561Z",
+      "createdAt": "2025-08-21T14:44:02.561Z",
+      "role": "workflow:owner",
+      "workflowId": "A8Y1E2RqQWOemUbO",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-23T09:46:50.934Z",
+    "createdAt": "2026-03-23T09:46:45.560Z",
+    "versionId": "e53ff438-a28e-4cfb-b138-08d1ee894f9c",
+    "workflowId": "A8Y1E2RqQWOemUbO",
+    "nodes": [
+      {
+        "parameters": {
+          "path": "fireflies-meeting-intelligence"
+        },
+        "id": "0d1cf768-2638-4a26-973a-0f114910c8f9",
+        "name": "Fireflies MCP Server",
+        "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+        "position": [
+          96,
+          -464
+        ],
+        "webhookId": "fireflies-mcp-server-webhook",
+        "typeVersion": 2
+      },
+      {
+        "parameters": {
+          "toolDescription": "Retrieve a specific meeting transcript with full details. AI-configurable parameters: transcriptId (string) - The Fireflies transcript ID to retrieve; apiKey (string) - Fireflies API key (Bearer token).",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {}
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Name', ``, 'string') }}",
+                "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', ``, 'string') }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "e310aff4-26c3-46ff-92fd-b5b5c72bac74",
+        "name": "getMeetingTranscript",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          -288,
+          -80
+        ],
+        "webhookId": "get-meeting-transcript-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "sBdprf5MJ7tvF41I",
+            "name": "Header Auth account 2"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Get multiple meeting transcripts with filtering options. AI-configurable parameters: userId (string) - User ID to filter transcripts (optional); limit (number) - Number of transcripts to retrieve (default: 10); skip (number) - Number of transcripts to skip (default: 0); startDate (string) - Start date for filtering (YYYY-MM-DD, optional); endDate (string) - End date for filtering (YYYY-MM-DD, optional); apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "1bfd3d20-593c-4296-ac54-8a9669e2cf5f",
+        "name": "getMultipleTranscripts",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          -80,
+          -80
+        ],
+        "webhookId": "get-multiple-transcripts-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Get comprehensive user information including integrations and usage stats. AI-configurable parameters: userId (string) - The user ID to retrieve information for; apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "93ec2202-86da-4052-aa43-be6f0e05c70d",
+        "name": "getUserInformation",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          496,
+          -64
+        ],
+        "webhookId": "get-user-information-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Upload audio file for automatic transcription and processing. AI-configurable parameters: meetingTitle (string) - Title for the uploaded meeting; audioUrl (string) - URL to the audio file to be transcribed; participantName (string) - Name of meeting participant; participantEmail (string) - Email of meeting participant; apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "b3adf1bb-209e-48fc-9096-c30895e236bb",
+        "name": "uploadAudioForTranscription",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          720,
+          -64
+        ],
+        "webhookId": "upload-audio-transcription-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Search through meeting transcripts for specific content. AI-configurable parameters: searchQuery (string) - Search query for finding specific content in transcripts; limit (number) - Number of search results to return (default: 10); apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "1448efb4-dba4-4b87-b8b1-a55330df26a4",
+        "name": "searchTranscriptContent",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          -208,
+          272
+        ],
+        "webhookId": "search-transcript-content-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Extract action items from meeting transcripts automatically. AI-configurable parameters: transcriptId (string) - The transcript ID to extract action items from; apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "d73b78aa-f75c-475c-84e1-f205903098c0",
+        "name": "extractActionItems",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          64,
+          272
+        ],
+        "webhookId": "extract-action-items-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Get comprehensive meeting summary with key insights. AI-configurable parameters: transcriptId (string) - The transcript ID to get summary for; apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "9c78ae5e-c1f4-492b-b70b-239594fa3626",
+        "name": "getMeetingSummary",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          352,
+          256
+        ],
+        "webhookId": "get-meeting-summary-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Get all team transcripts with pagination support. AI-configurable parameters: limit (number) - Number of team transcripts to retrieve (default: 50); skip (number) - Number of transcripts to skip (default: 0); apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "489f8eb0-2089-4a04-8f1f-8ab5cefb5d18",
+        "name": "getTeamTranscripts",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          592,
+          256
+        ],
+        "webhookId": "get-team-transcripts-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Get today's meeting transcripts using dynamic date filtering. AI-configurable parameters: apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "5bedc38a-ac47-4c82-8258-609ae27915b9",
+        "name": "getTodaysMeetings",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          -160,
+          576
+        ],
+        "webhookId": "get-todays-meetings-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Get meeting history for a specific client by email address. AI-configurable parameters: clientEmail (string) - Client email address to filter meetings; apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "501a48ba-bbdc-42b7-b61d-bda1e3bb49b3",
+        "name": "getClientMeetingHistory",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          64,
+          576
+        ],
+        "webhookId": "get-client-meeting-history-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Extract keywords and topics from meeting transcripts with AI analysis. AI-configurable parameters: transcriptId (string) - The transcript ID to extract keywords from; keywordType (string) - Type of keywords to extract (e.g., 'technical', 'business', 'all'); apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "b119d669-aa75-4646-b80f-dc06baaae967",
+        "name": "extractKeywordsAndTopics",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          288,
+          576
+        ],
+        "webhookId": "extract-keywords-topics-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Get comprehensive meeting analytics including talk time, sentiment, and engagement metrics. AI-configurable parameters: transcriptId (string) - The transcript ID to get analytics for; apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "512203d9-84ab-4f78-aaa2-96bd82e2a012",
+        "name": "getMeetingAnalytics",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          496,
+          576
+        ],
+        "webhookId": "get-meeting-analytics-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Export meeting transcripts in various formats (PDF, DOCX, TXT, JSON). AI-configurable parameters: transcriptId (string) - The transcript ID to export; exportFormat (string) - Export format: 'pdf', 'docx', 'txt', or 'json'; apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "6fca84f3-3cf7-4650-a89e-736bb67b2352",
+        "name": "exportTranscript",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          96,
+          960
+        ],
+        "webhookId": "export-transcript-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "toolDescription": "Get weekly meeting statistics and insights for team performance analysis. AI-configurable parameters: apiKey (string) - Fireflies API key.",
+          "method": "POST",
+          "url": "https://api.fireflies.ai/graphql",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "={{ $fromAI(\"apiKey\", \"Fireflies API key (Bearer token)\", \"string\") }}"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "options": {}
+        },
+        "id": "f7eeb428-cde4-4397-94e2-e32819e9dcd3",
+        "name": "getWeeklyMeetingStats",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "position": [
+          288,
+          960
+        ],
+        "webhookId": "get-weekly-meeting-stats-webhook",
+        "typeVersion": 4.2,
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "U2YVF6QfsrCuohrJ",
+            "name": "Kie.ai API Header Auth (AIMPACT)"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "content": "## Transcript Management Tools\n\nCore functionality for retrieving, searching, and managing meeting transcripts with comprehensive filtering options.",
+          "height": 328,
+          "width": 1332
+        },
+        "id": "fdbba738-bf27-463f-abf1-9f7b54687fc1",
+        "name": "Transcript Tools",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          -416,
+          -208
+        ],
+        "typeVersion": 1
+      },
+      {
+        "parameters": {
+          "content": "## AI Analysis & Intelligence Tools\n\nAdvanced AI-powered features for extracting insights, action items, summaries, and performing content analysis.",
+          "height": 280,
+          "width": 1332,
+          "color": 4
+        },
+        "id": "bdcbfb5c-f9b6-4688-91e1-9bb9fe11c84f",
+        "name": "AI Analysis Tools",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          -416,
+          144
+        ],
+        "typeVersion": 1
+      },
+      {
+        "parameters": {
+          "content": "## Meeting Management & Filtering Tools\n\nSpecialized tools for date-based filtering, client-specific queries, and team collaboration features.",
+          "height": 280,
+          "width": 1332,
+          "color": 5
+        },
+        "id": "a1839acb-917b-4885-bc95-8fee487912b7",
+        "name": "Meeting Management Tools",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          -416,
+          464
+        ],
+        "typeVersion": 1
+      },
+      {
+        "parameters": {
+          "content": "## Export & Analytics Tools\n\nComprehensive export capabilities and advanced analytics including sentiment analysis, talk time metrics, and performance insights.",
+          "height": 280,
+          "width": 1324,
+          "color": 6
+        },
+        "id": "6a34a60c-f6e5-495b-b809-7fe07537d891",
+        "name": "Export & Analytics Tools",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          -432,
+          832
+        ],
+        "typeVersion": 1
+      }
+    ],
+    "connections": {
+      "getMeetingTranscript": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getMultipleTranscripts": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getUserInformation": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "uploadAudioForTranscription": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "searchTranscriptContent": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "extractActionItems": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getMeetingSummary": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getTeamTranscripts": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getTodaysMeetings": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getClientMeetingHistory": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "extractKeywordsAndTopics": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getMeetingAnalytics": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "exportTranscript": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getWeeklyMeetingStats": {
+        "ai_tool": [
+          [
+            {
+              "node": "Fireflies MCP Server",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": "Version e53ff438",
+    "description": "",
+    "autosaved": true,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-23T09:46:50.925Z",
+        "id": 561,
+        "workflowId": "A8Y1E2RqQWOemUbO",
+        "versionId": "e53ff438-a28e-4cfb-b138-08d1ee894f9c",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

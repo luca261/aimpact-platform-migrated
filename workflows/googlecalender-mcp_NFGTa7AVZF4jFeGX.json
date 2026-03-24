@@ -1,0 +1,594 @@
+{
+  "updatedAt": "2025-08-21T17:34:16.580Z",
+  "createdAt": "2025-08-21T14:31:12.421Z",
+  "id": "NFGTa7AVZF4jFeGX",
+  "name": "GoogleCalender MCP",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new calendar event with comprehensive options. AI-configurable parameters: calendarId (string) - calendar ID or 'primary'; eventTitle (string) - event title; eventDescription (string) - detailed description; startDateTime (string) - start time in ISO format; endDateTime (string) - end time in ISO format; attendees (array) - attendee email objects; location (string) - event location; reminders (array) - reminder objects with method and minutes; meetingId (string) - unique conference ID.",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID where the event should be created. Use \"primary\" for the user\\'s main calendar or specify a specific calendar ID.', 'primary') }}"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('startDateTime', 'Start date and time for the event in ISO format (e.g., 2024-01-15T10:00:00.000Z)', $now.toISO()) }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('endDateTime', 'End date and time for the event in ISO format (e.g., 2024-01-15T11:00:00.000Z)', $now.plus({hours: 1}).toISO()) }}",
+        "additionalFields": {
+          "location": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('location', 'Location or meeting room for the event', '') }}"
+        }
+      },
+      "id": "6c28c722-8cf5-49f9-a9ab-2a797eb032f5",
+      "name": "createEvent",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        384,
+        624
+      ],
+      "webhookId": "event-create-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieve detailed information about a specific calendar event. AI-configurable parameters: calendarId (string) - calendar ID containing the event; eventId (string) - unique event ID; timeZone (string) - display timezone.",
+        "operation": "get",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID containing the event', 'primary') }}"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('eventId', 'The unique ID of the event to retrieve', '') }}",
+        "options": {}
+      },
+      "id": "c0bd8043-fad3-45db-ad84-7adc972055bd",
+      "name": "getEvent",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        592,
+        624
+      ],
+      "webhookId": "event-get-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Search and retrieve calendar events with advanced filtering. AI-configurable parameters: calendarId (string) - calendar to search; startDate (string) - search start date; endDate (string) - search end date; maxResults (number) - max events to return; orderBy (string) - sort order; searchQuery (string) - text search; showDeleted (boolean) - include deleted events; expandRecurring (boolean) - expand recurring events.",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID to search for events', 'primary') }}"
+        },
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('startDate', 'Start date for event search in ISO format', $now.startOf('day').toISO()) }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('endDate', 'End date for event search in ISO format', $now.endOf('day').toISO()) }}",
+        "options": {}
+      },
+      "id": "950cd3aa-9356-4a68-be57-2b9db42c736f",
+      "name": "searchEvents",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        784,
+        624
+      ],
+      "webhookId": "event-search-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing calendar event with new information. AI-configurable parameters: calendarId (string) - calendar containing event; eventId (string) - event to update; newStartDateTime (string) - updated start time; newEndDateTime (string) - updated end time; newTitle (string) - updated title; newDescription (string) - updated description; newAttendees (array) - updated attendee list; newLocation (string) - updated location; newReminders (array) - updated reminders.",
+        "operation": "update",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID containing the event to update', 'primary') }}"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('eventId', 'The unique ID of the event to update', '') }}",
+        "updateFields": {}
+      },
+      "id": "3502f123-4dd3-41ba-84d8-54cd7488e5ec",
+      "name": "updateEvent",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        992,
+        624
+      ],
+      "webhookId": "event-update-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a calendar event with notification options. AI-configurable parameters: calendarId (string) - calendar containing event; eventId (string) - event to delete; notifyAttendees (boolean) - send cancellation notifications.",
+        "operation": "delete",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID containing the event to delete', 'primary') }}"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('eventId', 'The unique ID of the event to delete', '') }}",
+        "options": {}
+      },
+      "id": "c472021f-34c2-4249-ba57-0d3fcf1ff28b",
+      "name": "deleteEvent",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        1184,
+        624
+      ],
+      "webhookId": "event-delete-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Check calendar availability and free/busy status. AI-configurable parameters: calendarId (string) - calendar to check; availabilityStart (string) - start time for check; availabilityEnd (string) - end time for check; timeZone (string) - timezone for check; groupExpansion (number) - max calendar groups.",
+        "operation": "availability",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID to check availability', 'primary') }}"
+        }
+      },
+      "id": "d1a54075-8046-4cfa-8fbe-04c50f70aacc",
+      "name": "checkAvailability",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        384,
+        816
+      ],
+      "webhookId": "availability-check-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create recurring events with complex patterns. AI-configurable parameters: calendarId (string) - calendar for recurring event; recurringStart (string) - first occurrence start; recurringEnd (string) - first occurrence end; recurringTitle (string) - event title; recurringDescription (string) - event description; recurrenceRules (array) - RRULE patterns; recurringAttendees (array) - attendee list; recurringLocation (string) - event location.",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID for the recurring event', 'primary') }}"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('recurringStart', 'Start date and time for the first occurrence', $now.plus({days: 1}).toISO()) }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('recurringEnd', 'End date and time for the first occurrence', $now.plus({days: 1, hours: 1}).toISO()) }}",
+        "additionalFields": {
+          "location": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('recurringLocation', 'Location for recurring event', '') }}"
+        }
+      },
+      "id": "0384077e-e6f9-4ac7-8289-7672a841fc0f",
+      "name": "createRecurringEvent",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        592,
+        816
+      ],
+      "webhookId": "recurring-create-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Schedule video meetings with Google Meet integration. AI-configurable parameters: calendarId (string) - calendar for meeting; meetingStart (string) - meeting start time; meetingEnd (string) - meeting end time; meetingTitle (string) - meeting title; meetingDescription (string) - agenda description; meetingAttendees (array) - attendee list; conferenceId (string) - unique conference ID; emailReminder (number) - email reminder minutes; popupReminder (number) - popup reminder minutes.",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID for the meeting', 'primary') }}"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('meetingStart', 'Meeting start time in ISO format', $now.plus({hours: 1}).toISO()) }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('meetingEnd', 'Meeting end time in ISO format', $now.plus({hours: 2}).toISO()) }}",
+        "additionalFields": {}
+      },
+      "id": "5eb19945-b0c1-4524-bcd0-b1cbc2303cad",
+      "name": "scheduleVideoMeeting",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        784,
+        816
+      ],
+      "webhookId": "video-meeting-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Book client appointments with privacy controls. AI-configurable parameters: calendarId (string) - calendar for appointment; appointmentStart (string) - start time; appointmentEnd (string) - end time; appointmentTitle (string) - appointment title; appointmentNotes (string) - appointment details; appointmentAttendees (array) - client attendees; appointmentLocation (string) - location or room; appointmentVisibility (string) - privacy setting; appointmentEmailReminder (number) - email reminder minutes.",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID for the appointment', 'primary') }}"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('appointmentStart', 'Appointment start time', $now.plus({days: 1, hours: 9}).toISO()) }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('appointmentEnd', 'Appointment end time', $now.plus({days: 1, hours: 10}).toISO()) }}",
+        "additionalFields": {
+          "location": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('appointmentLocation', 'Appointment location or meeting room', '') }}",
+          "visibility": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('appointmentVisibility', 'Appointment visibility: default, public, private', 'private') }}"
+        }
+      },
+      "id": "bd287bf2-513e-4c7b-8578-5b9b286e2d32",
+      "name": "bookAppointment",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        992,
+        816
+      ],
+      "webhookId": "appointment-book-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create task reminders and deadline notifications. AI-configurable parameters: calendarId (string) - calendar for reminder; reminderDateTime (string) - when reminder triggers; reminderEndTime (string) - reminder end time; reminderTitle (string) - what to remember; reminderDetails (string) - detailed description; popupBefore (number) - popup minutes before; emailBefore (number) - email minutes before.",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID for the reminder', 'primary') }}"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('reminderDateTime', 'When the reminder should trigger', $now.plus({hours: 2}).toISO()) }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('reminderEndTime', 'End time for the reminder (usually same as start for tasks)', $now.plus({hours: 2, minutes: 30}).toISO()) }}",
+        "additionalFields": {}
+      },
+      "id": "292117df-4fab-4d33-924f-980a6c9bacff",
+      "name": "setTaskReminder",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        1184,
+        816
+      ],
+      "webhookId": "task-reminder-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Check for scheduling conflicts to prevent double-booking. AI-configurable parameters: calendarId (string) - calendar to check; conflictCheckStart (string) - start time for conflict check; conflictCheckEnd (string) - end time for conflict check.",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID to check for conflicts', 'primary') }}"
+        },
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('conflictCheckStart', 'Start time for conflict check', $now.startOf('day').toISO()) }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('conflictCheckEnd', 'End time for conflict check', $now.endOf('day').toISO()) }}",
+        "options": {}
+      },
+      "id": "a4cccf3e-de40-494c-8438-602eb567b39b",
+      "name": "checkTimeConflicts",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        384,
+        1024
+      ],
+      "webhookId": "conflict-check-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Analyze calendar usage patterns for productivity insights. AI-configurable parameters: calendarId (string) - calendar to analyze; analysisStart (string) - analysis start date; analysisEnd (string) - analysis end date.",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID to analyze', 'primary') }}"
+        },
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('analysisStart', 'Start date for calendar analysis', $now.minus({days: 30}).toISO()) }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('analysisEnd', 'End date for calendar analysis', $now.toISO()) }}",
+        "options": {}
+      },
+      "id": "0ff0de39-9992-4f9d-91bd-dd3840810245",
+      "name": "analyzeCalendarUsage",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        592,
+        1024
+      ],
+      "webhookId": "usage-analysis-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Block uninterrupted focus time for deep work. AI-configurable parameters: calendarId (string) - calendar for focus time; focusStart (string) - focus time start; focusEnd (string) - focus time end; focusTitle (string) - focus activity; focusDescription (string) - what to focus on.",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID for the focus time', 'primary') }}"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('focusStart', 'Focus time start', $now.plus({hours: 1}).toISO()) }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('focusEnd', 'Focus time end', $now.plus({hours: 3}).toISO()) }}",
+        "additionalFields": {
+          "visibility": "private"
+        }
+      },
+      "id": "172fcb54-5a6a-4628-9999-6a594932eca5",
+      "name": "blockFocusTime",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        784,
+        1024
+      ],
+      "webhookId": "focus-time-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Export calendar data for backup, analysis, or migration. AI-configurable parameters: calendarId (string) - calendar to export from; exportStart (string) - export start date; exportEnd (string) - export end date.",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('calendarId', 'The calendar ID to export events from', 'primary') }}"
+        },
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('exportStart', 'Export start date', $now.minus({days: 30}).toISO()) }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('exportEnd', 'Export end date', $now.plus({days: 30}).toISO()) }}",
+        "options": {}
+      },
+      "id": "fd825256-7fc2-42c7-80b5-0db8799edbcb",
+      "name": "exportCalendarData",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        992,
+        1024
+      ],
+      "webhookId": "data-export-webhook-01",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "content": "## Core Calendar Operations\n\nEssential CRUD operations for Google Calendar events including creation, retrieval, search, updates, and deletion with full attendee and reminder support.",
+        "height": 280,
+        "width": 900
+      },
+      "id": "61145d42-4585-4d96-8218-30254e4b067a",
+      "name": "Core Operations",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        288,
+        512
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Advanced Scheduling Tools\n\nSophisticated scheduling features including availability checking, recurring events, and conflict detection for optimal calendar management.",
+        "height": 280,
+        "width": 900,
+        "color": 4
+      },
+      "id": "afedb71a-f35a-4330-b179-ba68b7cda5c0",
+      "name": "Scheduling Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        288,
+        720
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Meeting & Productivity Tools\n\nSpecialized tools for different meeting types (video calls, appointments), task reminders, focus time blocking, and productivity analytics.",
+        "height": 280,
+        "width": 900,
+        "color": 5
+      },
+      "id": "3a697839-d91f-4898-aae4-b5edf9e17151",
+      "name": "Meeting & Productivity",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        288,
+        928
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "path": "google-calendar-comprehensive"
+      },
+      "id": "81ab38f4-0931-41d1-99e9-3e908a66a610",
+      "name": "Google Calendar MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        784,
+        416
+      ],
+      "webhookId": "google-calendar-mcp-server-webhook",
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "createEvent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getEvent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "searchEvents": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateEvent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteEvent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "checkAvailability": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createRecurringEvent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "scheduleVideoMeeting": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "bookAppointment": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "setTaskReminder": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "checkTimeConflicts": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "analyzeCalendarUsage": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "blockFocusTime": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "exportCalendarData": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "593eb070-f95f-416b-8faf-512b5c366bcd",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2025-08-21T14:31:12.421Z",
+      "createdAt": "2025-08-21T14:31:12.421Z",
+      "role": "workflow:owner",
+      "workflowId": "NFGTa7AVZF4jFeGX",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

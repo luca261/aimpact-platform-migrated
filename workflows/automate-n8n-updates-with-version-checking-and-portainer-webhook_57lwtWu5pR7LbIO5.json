@@ -1,0 +1,315 @@
+{
+  "updatedAt": "2026-01-30T00:02:27.031Z",
+  "createdAt": "2026-01-27T02:46:44.003Z",
+  "id": "57lwtWu5pR7LbIO5",
+  "name": "Automate n8n updates with version checking and Portainer webhook",
+  "description": null,
+  "active": false,
+  "isArchived": true,
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://portainer.tld.com/api/stacks/webhooks/606e8503-8824-43b1-a67c-cf95abbee1a8",
+        "options": {
+          "allowUnauthorizedCerts": false,
+          "response": {
+            "response": {}
+          }
+        }
+      },
+      "id": "f1b6e1f4-1de3-4334-8a6a-72917d5612e3",
+      "name": "Portainer Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1664,
+        336
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 16,
+              "triggerAtMinute": 8
+            }
+          ]
+        }
+      },
+      "id": "8cde31ed-6b9c-4451-8ce7-95b846d7e356",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        400,
+        336
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "url": "https://registry.npmjs.org/n8n/latest",
+        "options": {
+          "fullResponse": false
+        }
+      },
+      "id": "8756bed1-42d0-4f5f-904c-2d5294002f74",
+      "name": "Get the latest n8n version",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        624,
+        336
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "a2d169a3-7aa2-46f5-bdb2-f0d53a011b5c",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $('Get the latest n8n version').item.json.version }}",
+              "rightValue": "={{ $json.versionCli }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "938334e9-c0b1-476e-a816-4269946d7a41",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1344,
+        336
+      ],
+      "typeVersion": 2.2,
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $input.first().json.data;\nconst match = text.match(/n8n_version_info\\{[^}]*version=\"(v[\\d.]+)\"/);\n\nif (match) {\n  const version = match[1].replace(/^v/, ''); // v entfernen\n  return [{ json: { versionCli: version } }];\n} else {\n  throw new Error(\"Version info not found in metrics output\");\n}\n"
+      },
+      "id": "4802535d-c004-442a-bbd1-610d540e924d",
+      "name": "local n8n version",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1120,
+        336
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "content": "## Cron\nEvery 16 Hours at minute 8",
+        "height": 272,
+        "width": 160
+      },
+      "id": "cee62d71-075b-4bf0-a800-b4fa2fee9ebe",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Latest Version\nFetch from npmjs",
+        "height": 272,
+        "width": 208
+      },
+      "id": "94d2e06e-daf3-4260-929c-584144fbe486",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        560,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Get Metrics\nFetch from local install",
+        "height": 272,
+        "width": 224
+      },
+      "id": "e1a8d5f8-d672-4475-9ea0-e2eda0028702",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        800,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "url": "https://127.0.0.1/metrics",
+        "options": {
+          "allowUnauthorizedCerts": true
+        }
+      },
+      "id": "47c26e66-ba89-4903-a948-22b1162bf1e5",
+      "name": "Get local n8n metrics",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        848,
+        336
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "content": "## Installed Version\nExtract from metrics",
+        "height": 272,
+        "width": 224
+      },
+      "id": "4bf82532-cc70-4071-83f6-3550392b1590",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1056,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## If Update available\nProceed with the workflow",
+        "height": 272,
+        "width": 256
+      },
+      "id": "b11bd405-761f-4328-af3e-0a79c985f654",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1312,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Start Update\nUsing webhook, but SSH might be useful aswell",
+        "height": 272,
+        "width": 256
+      },
+      "id": "559a1933-1bc6-4fc4-bcb2-2ef76364dc0e",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1600,
+        240
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Portainer Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get the latest n8n version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "local n8n version": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get local n8n metrics": {
+      "main": [
+        [
+          {
+            "node": "local n8n version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the latest n8n version": {
+      "main": [
+        [
+          {
+            "node": "Get local n8n metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": {
+    "node:Schedule Trigger": {
+      "recurrenceRules": []
+    }
+  },
+  "meta": {
+    "templateId": "7061"
+  },
+  "pinData": {},
+  "versionId": "ba9b1a71-e18c-4956-9776-c7d48df118c3",
+  "activeVersionId": null,
+  "versionCounter": 6,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-01-27T02:46:44.003Z",
+      "createdAt": "2026-01-27T02:46:44.003Z",
+      "role": "workflow:owner",
+      "workflowId": "57lwtWu5pR7LbIO5",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

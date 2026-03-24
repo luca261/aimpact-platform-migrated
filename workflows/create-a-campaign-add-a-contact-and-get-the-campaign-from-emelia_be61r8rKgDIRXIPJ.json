@@ -1,0 +1,113 @@
+{
+  "updatedAt": "2026-01-28T02:45:38.571Z",
+  "createdAt": "2026-01-28T02:45:38.571Z",
+  "id": "be61r8rKgDIRXIPJ",
+  "name": "Create a campaign, add a contact, and get the campaign from Emelia",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "create",
+        "campaignName": "n8n-docs"
+      },
+      "name": "Emelia",
+      "type": "n8n-nodes-base.emelia",
+      "position": [
+        368,
+        240
+      ],
+      "typeVersion": 1,
+      "id": "876fa8a7-bd56-4d9d-ad2f-b51a29e290cc"
+    },
+    {
+      "parameters": {
+        "operation": "addContact",
+        "campaignId": "603dfd70cbe34c3c9730fd09",
+        "contactEmail": "user@example.com",
+        "additionalFields": {
+          "firstName": "NAME"
+        }
+      },
+      "name": "Emelia1",
+      "type": "n8n-nodes-base.emelia",
+      "position": [
+        576,
+        240
+      ],
+      "typeVersion": 1,
+      "id": "cd91d62a-a200-422a-bb35-85b16ea1426b"
+    },
+    {
+      "parameters": {
+        "campaignId": "={{$node[\"Emelia\"].json[\"_id\"]}}"
+      },
+      "name": "Emelia2",
+      "type": "n8n-nodes-base.emelia",
+      "position": [
+        768,
+        240
+      ],
+      "typeVersion": 1,
+      "id": "d320b780-2986-4b28-89c6-7543186fe024"
+    }
+  ],
+  "connections": {
+    "Emelia": {
+      "main": [
+        [
+          {
+            "node": "Emelia1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Emelia1": {
+      "main": [
+        [
+          {
+            "node": "Emelia2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateId": "961"
+  },
+  "pinData": {},
+  "versionId": "fc34eeea-5a58-473b-bd41-2a12038a17f6",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-01-28T02:45:38.571Z",
+      "createdAt": "2026-01-28T02:45:38.571Z",
+      "role": "workflow:owner",
+      "workflowId": "be61r8rKgDIRXIPJ",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

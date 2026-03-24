@@ -1,0 +1,1656 @@
+{
+  "updatedAt": "2025-08-22T10:42:55.807Z",
+  "createdAt": "2025-08-22T10:20:33.362Z",
+  "id": "BkJt2ogCvFW39cgx",
+  "name": "Gmail MCP Server (Updated)",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Add one or more labels to an email message. AI-configurable parameters: Message_ID (string) - the ID of the message to label; Label_Names_or_IDs (string) - comma-separated label names or IDs to apply.",
+        "operation": "addLabels",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+        "labelIds": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_Names_or_IDs', ``, 'string') }}"
+      },
+      "id": "0a89ccaf-2782-4d5f-abb8-c3bd233bd104",
+      "name": "addLabels",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        -224,
+        944
+      ],
+      "webhookId": "e99fbcc6-5b24-4dae-b6a8-e770cd0c7019",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete an email message. AI-configurable parameters: Message_ID (string) - the ID of the message to delete.",
+        "operation": "delete",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+      },
+      "id": "b8452083-e4fc-4bc9-98ee-91c4d4543365",
+      "name": "delete",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        800,
+        1216
+      ],
+      "webhookId": "abbf8d26-9887-42dd-9b0d-e6a9728e0bca",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieve details of an email message. AI-configurable parameters: Message_ID (string) - the ID of the message to retrieve.",
+        "operation": "get",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+      },
+      "id": "6ab37e49-686c-4f74-91b9-8b599e56f645",
+      "name": "get",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        576,
+        1216
+      ],
+      "webhookId": "f6c531af-ded1-466e-a6ed-8179449bced9",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieve multiple email messages based on filters. AI-configurable parameters: Return_All (boolean) - whether to return all matching messages; Search (string) - Gmail query string to filter messages; Received_After (string) - datetime (RFC3339) after which messages are received; Received_Before (string) - datetime before which messages are received; Sender (string) - email address of the sender.",
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+        "filters": {
+          "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search', ``, 'string') }}",
+          "receivedAfter": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Received_After', ``, 'string') }}",
+          "receivedBefore": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Received_Before', ``, 'string') }}",
+          "sender": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Sender', ``, 'string') }}"
+        }
+      },
+      "id": "5b441eaf-eda2-494f-a376-041fc8accc8f",
+      "name": "search",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        688,
+        1216
+      ],
+      "webhookId": "f8621613-52d9-41da-8ca7-e2ce94b8bd70",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mark an email message as read. AI-configurable parameters: Message_ID (string) - the ID of the message to mark as read.",
+        "operation": "markAsRead",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+      },
+      "id": "e1f2cb09-3595-4885-a559-7a90b864de70",
+      "name": "markAsRead",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        1872,
+        1216
+      ],
+      "webhookId": "f682fc93-1e17-4bcf-b0bb-e38bc52ed4fc",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mark an email message as unread. AI-configurable parameters: Message_ID (string) - the ID of the message to mark as unread.",
+        "operation": "markAsUnread",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+      },
+      "id": "6e6fd61c-6138-4158-85d2-ee770005f88a",
+      "name": "markAsUnread",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        2000,
+        1216
+      ],
+      "webhookId": "78ccc6e6-9969-4d20-bd0a-c2a96d3d5fe3",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Reply to an email message. AI-configurable parameters: Message_ID (string) - the ID of the message; Message (string) - the reply content; Attachment_Field_Name (string) - input field name containing attachments; BCC (string) - comma-separated BCC recipients; CC (string) - comma-separated CC recipients.",
+        "operation": "reply",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Attachment_Field_Name', ``, 'string') }}"
+              }
+            ]
+          },
+          "bccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('BCC', ``, 'string') }}",
+          "ccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('CC', ``, 'string') }}"
+        }
+      },
+      "id": "003b4acf-9600-41fa-bbe0-23aafa20d091",
+      "name": "reply",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        1440,
+        1216
+      ],
+      "webhookId": "a9fdb231-79aa-4b9d-a60e-a6b12d1c1be1",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Remove one or more labels from an email message. AI-configurable parameters: Message_ID (string) - the ID of the message; Label_Names_or_IDs (string) - comma-separated label names or IDs to remove.",
+        "operation": "removeLabels",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+        "labelIds": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_Names_or_IDs', ``, 'string') }}"
+      },
+      "id": "928cefc6-ce7f-411a-ab09-4b5cca56c214",
+      "name": "removeLabels",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        -112,
+        944
+      ],
+      "webhookId": "329f7781-3d98-427f-ac05-247fef4bb9b0",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Message Tools\n",
+        "height": 460,
+        "width": 1684
+      },
+      "id": "7b2c2404-12b4-43b6-88e6-8dad37bdd500",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        528,
+        1056
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieve a list of labels. AI-configurable parameters: Return_All (boolean) - whether to return all labels.",
+        "resource": "label",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}"
+      },
+      "id": "620b0299-9ece-4d8f-a151-7166219c46a9",
+      "name": "getLabels",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        -544,
+        944
+      ],
+      "webhookId": "b3c5e50d-97e1-4967-a38b-e90acc33bf75",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieve details of a specific label. AI-configurable parameters: Label_ID (string) - the ID of the label to retrieve.",
+        "resource": "label",
+        "operation": "get",
+        "labelId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_ID', ``, 'string') }}"
+      },
+      "id": "6b0b53a8-d2cd-4378-961a-a56d8d32c88e",
+      "name": "getLabel",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        -656,
+        944
+      ],
+      "webhookId": "dde85305-def8-4045-9162-bb396ee1aa5a",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a label. AI-configurable parameters: Label_ID (string) - the ID of the label to delete.",
+        "resource": "label",
+        "operation": "delete",
+        "labelId": "={{ $fromAI('Label_ID', ``, 'string') }}"
+      },
+      "id": "fe71c093-db9c-440f-aa1d-d0645ff78fc7",
+      "name": "deleteLabel",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        -432,
+        944
+      ],
+      "webhookId": "d73136df-f9a3-45ef-86a0-61e0bfbb3859",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new label. AI-configurable parameters: Label_ID (string) - the name of the label to create.",
+        "resource": "label",
+        "operation": "create",
+        "name": "={{ $fromAI('Label_ID', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "83e6a6fa-da5e-42b9-9fcc-eee7d380b119",
+      "name": "createLabel",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        -768,
+        944
+      ],
+      "webhookId": "b271f4f5-ae88-4762-96ca-1856ce495ce7",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Label Tools\n\n",
+        "height": 440,
+        "width": 1276,
+        "color": 4
+      },
+      "id": "99e7b97e-4bc7-4c95-9574-27597a430289",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -832,
+        768
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete an email draft. AI-configurable parameters: Draft_ID (string) - the ID of the draft to delete.",
+        "resource": "draft",
+        "operation": "delete",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Draft_ID', ``, 'string') }}"
+      },
+      "id": "0bb2f4bb-0f5f-4038-8f12-308192024943",
+      "name": "deleteDraft",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        2016,
+        672
+      ],
+      "webhookId": "08234379-6691-4ac5-a1d6-05c491b4234c",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create an email draft. AI-configurable parameters: Subject (string) - the subject of the draft; Message (string) - the body of the draft; Attachment_Field_Name__in_Input_ (string) - input field name containing attachments; BCC (string) - comma-separated BCC recipients; CC (string) - comma-separated CC recipients.",
+        "resource": "draft",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Attachment_Field_Name__in_Input_', ``, 'string') }}"
+              }
+            ]
+          },
+          "bccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('BCC', ``, 'string') }}",
+          "ccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('CC', ``, 'string') }}"
+        }
+      },
+      "id": "6a77066b-d87b-4486-acad-710ae964f0a3",
+      "name": "createDraft",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        1680,
+        672
+      ],
+      "webhookId": "e19a53c0-4d7e-4918-b154-ad239d7f3154",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieve an email draft. AI-configurable parameters: Draft_ID (string) - the ID of the draft to retrieve.",
+        "resource": "draft",
+        "operation": "get",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Draft_ID', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "178b779b-368e-4970-a1a8-fb42cff9ed97",
+      "name": "getDraft",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        1792,
+        672
+      ],
+      "webhookId": "2a21807b-d505-4f37-8fc6-2085d87e79cd",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieve multiple email drafts. AI-configurable parameters: Return_All (boolean) - whether to return all drafts; Include_Spam_and_Trash (boolean) - whether to include drafts in spam or trash.",
+        "resource": "draft",
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+        "options": {
+          "includeSpamTrash": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Include_Spam_and_Trash', ``, 'boolean') }}"
+        }
+      },
+      "id": "766c49cc-5566-4721-9f39-5fd5bacb9f36",
+      "name": "getManyDrafts",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        1904,
+        672
+      ],
+      "webhookId": "407f5701-4c38-4428-9772-830f84817b4b",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Draft Tools\n\n\n",
+        "height": 376,
+        "width": 540,
+        "color": 5
+      },
+      "id": "e89c4cc5-e043-4a97-b1a9-4932e279feb1",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1616,
+        512
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieve multiple email threads based on filters. AI-configurable parameters: Return_All (boolean) - whether to return all threads; Search (string) - Gmail query string to filter threads; Received_After (string) - datetime after which threads are received; Received_Before (string) - datetime before which threads are received.",
+        "resource": "thread",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+        "filters": {
+          "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search', ``, 'string') }}",
+          "receivedAfter": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Received_After', ``, 'string') }}",
+          "receivedBefore": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Received_Before', ``, 'string') }}"
+        }
+      },
+      "id": "85f2395b-3e5c-4c0c-abe4-2f7d65f085bc",
+      "name": "getManyThreads",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        1072,
+        1216
+      ],
+      "webhookId": "062817f9-e21c-4ca0-b9a9-c43d560c7120",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieve details of an email thread. AI-configurable parameters: Thread_ID (string) - the ID of the thread to retrieve.",
+        "resource": "thread",
+        "operation": "get",
+        "threadId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Thread_ID', ``, 'string') }}",
+        "options": {
+          "returnOnlyMessages": true
+        }
+      },
+      "id": "587346e6-6a51-404a-9aa9-458a3f46820d",
+      "name": "getThread",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        960,
+        1216
+      ],
+      "webhookId": "e3a3ceec-1cc4-4de4-af34-c618aa36a8b9",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Add one or more labels to an email thread. AI-configurable parameters: Thread_ID (string) - the ID of the thread; Label_Names_or_IDs (string) - comma-separated label names or IDs to apply.",
+        "resource": "thread",
+        "operation": "addLabels",
+        "threadId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Thread_ID', ``, 'string') }}",
+        "labelIds": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_Names_or_IDs', ``, 'string') }}"
+      },
+      "id": "748e3472-5c2b-4ffd-9bea-592be8dcdb40",
+      "name": "addLabelThread",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        128,
+        944
+      ],
+      "webhookId": "f2071d57-fbcd-4cb2-8fbd-97aa232da7ac",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Remove one or more labels from an email thread. AI-configurable parameters: Thread_ID (string) - the ID of the thread; Label_Names_or_IDs (string) - comma-separated label names or IDs to remove.",
+        "resource": "thread",
+        "operation": "removeLabels",
+        "threadId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Thread_ID', ``, 'string') }}",
+        "labelIds": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_Names_or_IDs', ``, 'string') }}"
+      },
+      "id": "d1d24463-d59d-475d-bf07-dd0575b41d97",
+      "name": "removeLabelThread",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        272,
+        944
+      ],
+      "webhookId": "17c53bd0-f8e1-4253-af07-7c5468d635fd",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Reply to an email thread. AI-configurable parameters: Thread_ID (string) - the ID of the thread; Message (string) - the reply content; BCC (string) - comma-separated BCC recipients; CC (string) - comma-separated CC recipients.",
+        "resource": "thread",
+        "operation": "reply",
+        "threadId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Thread_ID', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "bccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('BCC', ``, 'string') }}",
+          "ccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('CC', ``, 'string') }}"
+        }
+      },
+      "id": "3cdf9a7e-426e-44d4-a940-5bb9c89ffb7b",
+      "name": "replyThread",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        1552,
+        1216
+      ],
+      "webhookId": "fcee443b-3d68-461a-bac4-2f9452826cfd",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false,
+          "ccList": "automationaimpact@gmail.com",
+          "senderName": "AIMPACT"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        1328,
+        1216
+      ],
+      "id": "d07c745e-bdf5-41ad-9714-38c72e6edba2",
+      "name": "Send a message in Gmail",
+      "webhookId": "94fca977-970b-4ea2-86c6-4ce021cc4154",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "gmail-mcp-server"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        720,
+        208
+      ],
+      "id": "87c477f1-649c-45b9-88e2-fc210242c7e8",
+      "name": "MCP Server Trigger",
+      "webhookId": "32d339c3-f20e-4d7c-9bec-47896b06a7fb"
+    }
+  ],
+  "connections": {
+    "get": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "reply": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "delete": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "search": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "getDraft": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getLabel": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "addLabels": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getLabels": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "getThread": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "markAsRead": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "createDraft": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createLabel": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteDraft": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "deleteLabel": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "replyThread": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "markAsUnread": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "removeLabels": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "getManyDrafts": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "addLabelThread": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getManyThreads": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "removeLabelThread": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateId": "3605",
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "c544c67f-c7d3-4b9f-af68-d8a953b1e5a3",
+  "activeVersionId": "c544c67f-c7d3-4b9f-af68-d8a953b1e5a3",
+  "versionCounter": 7,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-08-22T10:20:33.362Z",
+      "createdAt": "2025-08-22T10:20:33.362Z",
+      "role": "workflow:owner",
+      "workflowId": "BkJt2ogCvFW39cgx",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2025-12-01T16:19:48.935Z",
+    "createdAt": "2025-12-01T16:19:48.935Z",
+    "versionId": "c544c67f-c7d3-4b9f-af68-d8a953b1e5a3",
+    "workflowId": "BkJt2ogCvFW39cgx",
+    "nodes": [
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Add one or more labels to an email message. AI-configurable parameters: Message_ID (string) - the ID of the message to label; Label_Names_or_IDs (string) - comma-separated label names or IDs to apply.",
+          "operation": "addLabels",
+          "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+          "labelIds": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_Names_or_IDs', ``, 'string') }}"
+        },
+        "id": "0a89ccaf-2782-4d5f-abb8-c3bd233bd104",
+        "name": "addLabels",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          -224,
+          944
+        ],
+        "webhookId": "e99fbcc6-5b24-4dae-b6a8-e770cd0c7019",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Delete an email message. AI-configurable parameters: Message_ID (string) - the ID of the message to delete.",
+          "operation": "delete",
+          "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+        },
+        "id": "b8452083-e4fc-4bc9-98ee-91c4d4543365",
+        "name": "delete",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          800,
+          1216
+        ],
+        "webhookId": "abbf8d26-9887-42dd-9b0d-e6a9728e0bca",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Retrieve details of an email message. AI-configurable parameters: Message_ID (string) - the ID of the message to retrieve.",
+          "operation": "get",
+          "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+        },
+        "id": "6ab37e49-686c-4f74-91b9-8b599e56f645",
+        "name": "get",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          576,
+          1216
+        ],
+        "webhookId": "f6c531af-ded1-466e-a6ed-8179449bced9",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Retrieve multiple email messages based on filters. AI-configurable parameters: Return_All (boolean) - whether to return all matching messages; Search (string) - Gmail query string to filter messages; Received_After (string) - datetime (RFC3339) after which messages are received; Received_Before (string) - datetime before which messages are received; Sender (string) - email address of the sender.",
+          "operation": "getAll",
+          "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+          "filters": {
+            "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search', ``, 'string') }}",
+            "receivedAfter": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Received_After', ``, 'string') }}",
+            "receivedBefore": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Received_Before', ``, 'string') }}",
+            "sender": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Sender', ``, 'string') }}"
+          }
+        },
+        "id": "5b441eaf-eda2-494f-a376-041fc8accc8f",
+        "name": "search",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          688,
+          1216
+        ],
+        "webhookId": "f8621613-52d9-41da-8ca7-e2ce94b8bd70",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Mark an email message as read. AI-configurable parameters: Message_ID (string) - the ID of the message to mark as read.",
+          "operation": "markAsRead",
+          "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+        },
+        "id": "e1f2cb09-3595-4885-a559-7a90b864de70",
+        "name": "markAsRead",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          1872,
+          1216
+        ],
+        "webhookId": "f682fc93-1e17-4bcf-b0bb-e38bc52ed4fc",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Mark an email message as unread. AI-configurable parameters: Message_ID (string) - the ID of the message to mark as unread.",
+          "operation": "markAsUnread",
+          "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+        },
+        "id": "6e6fd61c-6138-4158-85d2-ee770005f88a",
+        "name": "markAsUnread",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          2000,
+          1216
+        ],
+        "webhookId": "78ccc6e6-9969-4d20-bd0a-c2a96d3d5fe3",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Reply to an email message. AI-configurable parameters: Message_ID (string) - the ID of the message; Message (string) - the reply content; Attachment_Field_Name (string) - input field name containing attachments; BCC (string) - comma-separated BCC recipients; CC (string) - comma-separated CC recipients.",
+          "operation": "reply",
+          "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+          "emailType": "text",
+          "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+          "options": {
+            "appendAttribution": false,
+            "attachmentsUi": {
+              "attachmentsBinary": [
+                {
+                  "property": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Attachment_Field_Name', ``, 'string') }}"
+                }
+              ]
+            },
+            "bccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('BCC', ``, 'string') }}",
+            "ccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('CC', ``, 'string') }}"
+          }
+        },
+        "id": "003b4acf-9600-41fa-bbe0-23aafa20d091",
+        "name": "reply",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          1440,
+          1216
+        ],
+        "webhookId": "a9fdb231-79aa-4b9d-a60e-a6b12d1c1be1",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Remove one or more labels from an email message. AI-configurable parameters: Message_ID (string) - the ID of the message; Label_Names_or_IDs (string) - comma-separated label names or IDs to remove.",
+          "operation": "removeLabels",
+          "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+          "labelIds": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_Names_or_IDs', ``, 'string') }}"
+        },
+        "id": "928cefc6-ce7f-411a-ab09-4b5cca56c214",
+        "name": "removeLabels",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          -112,
+          944
+        ],
+        "webhookId": "329f7781-3d98-427f-ac05-247fef4bb9b0",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "content": "## Message Tools\n",
+          "height": 460,
+          "width": 1684
+        },
+        "id": "7b2c2404-12b4-43b6-88e6-8dad37bdd500",
+        "name": "Sticky Note",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          528,
+          1056
+        ],
+        "typeVersion": 1
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Retrieve a list of labels. AI-configurable parameters: Return_All (boolean) - whether to return all labels.",
+          "resource": "label",
+          "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}"
+        },
+        "id": "620b0299-9ece-4d8f-a151-7166219c46a9",
+        "name": "getLabels",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          -544,
+          944
+        ],
+        "webhookId": "b3c5e50d-97e1-4967-a38b-e90acc33bf75",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Retrieve details of a specific label. AI-configurable parameters: Label_ID (string) - the ID of the label to retrieve.",
+          "resource": "label",
+          "operation": "get",
+          "labelId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_ID', ``, 'string') }}"
+        },
+        "id": "6b0b53a8-d2cd-4378-961a-a56d8d32c88e",
+        "name": "getLabel",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          -656,
+          944
+        ],
+        "webhookId": "dde85305-def8-4045-9162-bb396ee1aa5a",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Delete a label. AI-configurable parameters: Label_ID (string) - the ID of the label to delete.",
+          "resource": "label",
+          "operation": "delete",
+          "labelId": "={{ $fromAI('Label_ID', ``, 'string') }}"
+        },
+        "id": "fe71c093-db9c-440f-aa1d-d0645ff78fc7",
+        "name": "deleteLabel",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          -432,
+          944
+        ],
+        "webhookId": "d73136df-f9a3-45ef-86a0-61e0bfbb3859",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Create a new label. AI-configurable parameters: Label_ID (string) - the name of the label to create.",
+          "resource": "label",
+          "operation": "create",
+          "name": "={{ $fromAI('Label_ID', ``, 'string') }}",
+          "options": {}
+        },
+        "id": "83e6a6fa-da5e-42b9-9fcc-eee7d380b119",
+        "name": "createLabel",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          -768,
+          944
+        ],
+        "webhookId": "b271f4f5-ae88-4762-96ca-1856ce495ce7",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "content": "## Label Tools\n\n",
+          "height": 440,
+          "width": 1276,
+          "color": 4
+        },
+        "id": "99e7b97e-4bc7-4c95-9574-27597a430289",
+        "name": "Sticky Note1",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          -832,
+          768
+        ],
+        "typeVersion": 1
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Delete an email draft. AI-configurable parameters: Draft_ID (string) - the ID of the draft to delete.",
+          "resource": "draft",
+          "operation": "delete",
+          "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Draft_ID', ``, 'string') }}"
+        },
+        "id": "0bb2f4bb-0f5f-4038-8f12-308192024943",
+        "name": "deleteDraft",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          2016,
+          672
+        ],
+        "webhookId": "08234379-6691-4ac5-a1d6-05c491b4234c",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Create an email draft. AI-configurable parameters: Subject (string) - the subject of the draft; Message (string) - the body of the draft; Attachment_Field_Name__in_Input_ (string) - input field name containing attachments; BCC (string) - comma-separated BCC recipients; CC (string) - comma-separated CC recipients.",
+          "resource": "draft",
+          "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+          "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+          "options": {
+            "attachmentsUi": {
+              "attachmentsBinary": [
+                {
+                  "property": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Attachment_Field_Name__in_Input_', ``, 'string') }}"
+                }
+              ]
+            },
+            "bccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('BCC', ``, 'string') }}",
+            "ccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('CC', ``, 'string') }}"
+          }
+        },
+        "id": "6a77066b-d87b-4486-acad-710ae964f0a3",
+        "name": "createDraft",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          1680,
+          672
+        ],
+        "webhookId": "e19a53c0-4d7e-4918-b154-ad239d7f3154",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Retrieve an email draft. AI-configurable parameters: Draft_ID (string) - the ID of the draft to retrieve.",
+          "resource": "draft",
+          "operation": "get",
+          "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Draft_ID', ``, 'string') }}",
+          "options": {}
+        },
+        "id": "178b779b-368e-4970-a1a8-fb42cff9ed97",
+        "name": "getDraft",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          1792,
+          672
+        ],
+        "webhookId": "2a21807b-d505-4f37-8fc6-2085d87e79cd",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Retrieve multiple email drafts. AI-configurable parameters: Return_All (boolean) - whether to return all drafts; Include_Spam_and_Trash (boolean) - whether to include drafts in spam or trash.",
+          "resource": "draft",
+          "operation": "getAll",
+          "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+          "options": {
+            "includeSpamTrash": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Include_Spam_and_Trash', ``, 'boolean') }}"
+          }
+        },
+        "id": "766c49cc-5566-4721-9f39-5fd5bacb9f36",
+        "name": "getManyDrafts",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          1904,
+          672
+        ],
+        "webhookId": "407f5701-4c38-4428-9772-830f84817b4b",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "content": "## Draft Tools\n\n\n",
+          "height": 376,
+          "width": 540,
+          "color": 5
+        },
+        "id": "e89c4cc5-e043-4a97-b1a9-4932e279feb1",
+        "name": "Sticky Note2",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          1616,
+          512
+        ],
+        "typeVersion": 1
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Retrieve multiple email threads based on filters. AI-configurable parameters: Return_All (boolean) - whether to return all threads; Search (string) - Gmail query string to filter threads; Received_After (string) - datetime after which threads are received; Received_Before (string) - datetime before which threads are received.",
+          "resource": "thread",
+          "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+          "filters": {
+            "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search', ``, 'string') }}",
+            "receivedAfter": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Received_After', ``, 'string') }}",
+            "receivedBefore": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Received_Before', ``, 'string') }}"
+          }
+        },
+        "id": "85f2395b-3e5c-4c0c-abe4-2f7d65f085bc",
+        "name": "getManyThreads",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          1072,
+          1216
+        ],
+        "webhookId": "062817f9-e21c-4ca0-b9a9-c43d560c7120",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Retrieve details of an email thread. AI-configurable parameters: Thread_ID (string) - the ID of the thread to retrieve.",
+          "resource": "thread",
+          "operation": "get",
+          "threadId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Thread_ID', ``, 'string') }}",
+          "options": {
+            "returnOnlyMessages": true
+          }
+        },
+        "id": "587346e6-6a51-404a-9aa9-458a3f46820d",
+        "name": "getThread",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          960,
+          1216
+        ],
+        "webhookId": "e3a3ceec-1cc4-4de4-af34-c618aa36a8b9",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Add one or more labels to an email thread. AI-configurable parameters: Thread_ID (string) - the ID of the thread; Label_Names_or_IDs (string) - comma-separated label names or IDs to apply.",
+          "resource": "thread",
+          "operation": "addLabels",
+          "threadId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Thread_ID', ``, 'string') }}",
+          "labelIds": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_Names_or_IDs', ``, 'string') }}"
+        },
+        "id": "748e3472-5c2b-4ffd-9bea-592be8dcdb40",
+        "name": "addLabelThread",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          128,
+          944
+        ],
+        "webhookId": "f2071d57-fbcd-4cb2-8fbd-97aa232da7ac",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Remove one or more labels from an email thread. AI-configurable parameters: Thread_ID (string) - the ID of the thread; Label_Names_or_IDs (string) - comma-separated label names or IDs to remove.",
+          "resource": "thread",
+          "operation": "removeLabels",
+          "threadId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Thread_ID', ``, 'string') }}",
+          "labelIds": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_Names_or_IDs', ``, 'string') }}"
+        },
+        "id": "d1d24463-d59d-475d-bf07-dd0575b41d97",
+        "name": "removeLabelThread",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          272,
+          944
+        ],
+        "webhookId": "17c53bd0-f8e1-4253-af07-7c5468d635fd",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "descriptionType": "manual",
+          "toolDescription": "Reply to an email thread. AI-configurable parameters: Thread_ID (string) - the ID of the thread; Message (string) - the reply content; BCC (string) - comma-separated BCC recipients; CC (string) - comma-separated CC recipients.",
+          "resource": "thread",
+          "operation": "reply",
+          "threadId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Thread_ID', ``, 'string') }}",
+          "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+          "options": {
+            "bccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('BCC', ``, 'string') }}",
+            "ccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('CC', ``, 'string') }}"
+          }
+        },
+        "id": "3cdf9a7e-426e-44d4-a940-5bb9c89ffb7b",
+        "name": "replyThread",
+        "type": "n8n-nodes-base.gmailTool",
+        "position": [
+          1552,
+          1216
+        ],
+        "webhookId": "fcee443b-3d68-461a-bac4-2f9452826cfd",
+        "typeVersion": 2.1,
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+          "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+          "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+          "options": {
+            "appendAttribution": false,
+            "ccList": "automationaimpact@gmail.com",
+            "senderName": "AIMPACT"
+          }
+        },
+        "type": "n8n-nodes-base.gmailTool",
+        "typeVersion": 2.1,
+        "position": [
+          1328,
+          1216
+        ],
+        "id": "d07c745e-bdf5-41ad-9714-38c72e6edba2",
+        "name": "Send a message in Gmail",
+        "webhookId": "94fca977-970b-4ea2-86c6-4ce021cc4154",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "BtY8GRd8oqBhm8aD",
+            "name": "AImpact Gmail"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "path": "gmail-mcp-server"
+        },
+        "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+        "typeVersion": 2,
+        "position": [
+          720,
+          208
+        ],
+        "id": "87c477f1-649c-45b9-88e2-fc210242c7e8",
+        "name": "MCP Server Trigger",
+        "webhookId": "32d339c3-f20e-4d7c-9bec-47896b06a7fb"
+      }
+    ],
+    "connections": {
+      "get": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "reply": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "delete": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "search": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "getDraft": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getLabel": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "addLabels": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getLabels": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "getThread": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "markAsRead": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "createDraft": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "createLabel": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "deleteDraft": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "deleteLabel": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "replyThread": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "markAsUnread": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "removeLabels": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "getManyDrafts": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "addLabelThread": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getManyThreads": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "removeLabelThread": {
+        "ai_tool": [
+          []
+        ]
+      },
+      "Send a message in Gmail": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "system migration",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2025-08-22T10:42:55.807Z",
+        "id": 7,
+        "workflowId": "BkJt2ogCvFW39cgx",
+        "versionId": "c544c67f-c7d3-4b9f-af68-d8a953b1e5a3",
+        "event": "activated",
+        "userId": null
+      }
+    ]
+  }
+}

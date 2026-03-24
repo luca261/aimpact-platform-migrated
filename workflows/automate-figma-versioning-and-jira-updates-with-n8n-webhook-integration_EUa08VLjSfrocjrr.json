@@ -1,0 +1,134 @@
+{
+  "updatedAt": "2026-01-30T00:02:10.649Z",
+  "createdAt": "2026-01-27T02:46:54.411Z",
+  "id": "EUa08VLjSfrocjrr",
+  "name": "Automate Figma versioning and Jira updates with n8n webhook integration",
+  "description": null,
+  "active": false,
+  "isArchived": true,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Note\nTo use this automation, you will need the Figma Commit Plugin installed and configured. The plugin sends the design version details via a webhook to trigger this n8n workflow.\n\nYou can find the Figma Commit Plugin on GitHub here:\n\ud83d\udd17 [Figma Commit Plugin on GitHub](https://github.com/omid-d3v/Figma-Commit-plugin-with-webhook/)\n\nMake sure to follow the setup instructions in the plugin\u2019s documentation to get started.",
+        "height": 200,
+        "width": 700
+      },
+      "id": "a3853962-36ce-4a2f-b9d6-c2807652d7ff",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "issueKey": "={{ $json.issueLink }}",
+        "additionalFields": {}
+      },
+      "id": "843f1e0b-4c8b-4744-a9b7-8ce5725768bc",
+      "name": "Find Jira Issue",
+      "type": "n8n-nodes-base.jira",
+      "position": [
+        608,
+        512
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "resource": "issueComment",
+        "issueKey": "={{ $json.key }}",
+        "comment": "={{ $('Figma Trigger').item.json.pageName }}{{ '\\n' }}{{ $('Figma Trigger').item.json.versionName }}{{ '\\n' }}{{ $('Figma Trigger').item.json.designLink }}{{ '\\n' }} {{ $now }}",
+        "options": {}
+      },
+      "id": "59101813-9625-4d1f-b2b6-7ff442c1fe0f",
+      "name": "Add Comment in Issue",
+      "type": "n8n-nodes-base.jira",
+      "position": [
+        832,
+        512
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "teamId": "940915773877350235",
+        "triggerOn": "fileVersionUpdate"
+      },
+      "id": "378150c5-b640-477a-861f-216e8b15c0e4",
+      "name": "Figma Trigger",
+      "type": "n8n-nodes-base.figmaTrigger",
+      "position": [
+        400,
+        512
+      ],
+      "webhookId": "b9fcde90-3e53-4958-b352-933891f95220",
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "Figma Trigger": {
+      "main": [
+        [
+          {
+            "node": "Find Jira Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Jira Issue": {
+      "main": [
+        [
+          {
+            "node": "Add Comment in Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Comment in Issue": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateId": "2991"
+  },
+  "pinData": {},
+  "versionId": "b61ad1c3-7273-4271-abb7-a1eb286805d5",
+  "activeVersionId": null,
+  "versionCounter": 2,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-01-27T02:46:54.411Z",
+      "createdAt": "2026-01-27T02:46:54.411Z",
+      "role": "workflow:owner",
+      "workflowId": "EUa08VLjSfrocjrr",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

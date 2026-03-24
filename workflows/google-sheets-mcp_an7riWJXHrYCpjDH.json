@@ -1,0 +1,855 @@
+{
+  "updatedAt": "2025-08-21T14:52:04.057Z",
+  "createdAt": "2025-08-21T14:34:55.255Z",
+  "id": "an7riWJXHrYCpjDH",
+  "name": "Google Sheets MCP",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "google-sheets-data-management"
+      },
+      "id": "98288d2b-1ea6-4f09-9a0f-bcf5f37263b3",
+      "name": "Google Sheets MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        2384,
+        -352
+      ],
+      "webhookId": "sheets-mcp-server-webhook",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Append new row of data to the end of a Google Sheet. Perfect for adding records, form responses, or data entries. AI-configurable parameters: spreadsheetId (string) - Google Sheets spreadsheet ID or URL; sheetName (string) - Sheet/tab name (default: Sheet1); columnData (object) - Data object with column names as keys and values; appendRange (string) - Range to append data (default: A:Z); valueInputOption (string) - How to interpret input: RAW or USER_ENTERED.",
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Document', `Google Sheets spreadsheet ID or URL to append data to`, 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Sheet', `Sheet/tab name to append data to`, 'string') }}"
+        },
+        "columns": {
+          "0": "=",
+          "1": "{",
+          "2": "{",
+          "3": " ",
+          "4": "$",
+          "5": "f",
+          "6": "r",
+          "7": "o",
+          "8": "m",
+          "9": "A",
+          "10": "I",
+          "11": "(",
+          "12": "'",
+          "13": "c",
+          "14": "o",
+          "15": "l",
+          "16": "u",
+          "17": "m",
+          "18": "n",
+          "19": "D",
+          "20": "a",
+          "21": "t",
+          "22": "a",
+          "23": "'",
+          "24": ",",
+          "25": " ",
+          "26": "'",
+          "27": "O",
+          "28": "b",
+          "29": "j",
+          "30": "e",
+          "31": "c",
+          "32": "t",
+          "33": " ",
+          "34": "w",
+          "35": "i",
+          "36": "t",
+          "37": "h",
+          "38": " ",
+          "39": "c",
+          "40": "o",
+          "41": "l",
+          "42": "u",
+          "43": "m",
+          "44": "n",
+          "45": " ",
+          "46": "n",
+          "47": "a",
+          "48": "m",
+          "49": "e",
+          "50": "s",
+          "51": " ",
+          "52": "a",
+          "53": "s",
+          "54": " ",
+          "55": "k",
+          "56": "e",
+          "57": "y",
+          "58": "s",
+          "59": " ",
+          "60": "a",
+          "61": "n",
+          "62": "d",
+          "63": " ",
+          "64": "v",
+          "65": "a",
+          "66": "l",
+          "67": "u",
+          "68": "e",
+          "69": "s",
+          "70": " ",
+          "71": "t",
+          "72": "o",
+          "73": " ",
+          "74": "a",
+          "75": "p",
+          "76": "p",
+          "77": "e",
+          "78": "n",
+          "79": "d",
+          "80": "'",
+          "81": ",",
+          "82": " ",
+          "83": "'",
+          "84": "o",
+          "85": "b",
+          "86": "j",
+          "87": "e",
+          "88": "c",
+          "89": "t",
+          "90": "'",
+          "91": ")",
+          "92": " ",
+          "93": "}",
+          "94": "}",
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "64cd18e3-0b9e-465e-bb41-249ed4597d9b",
+      "name": "appendRow",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2192,
+        16
+      ],
+      "webhookId": "append-row-webhook",
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleApi": {
+          "id": "2UQeiGvmtBQHZeWV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Read data from Google Sheet with flexible range selection and formatting. Supports reading entire sheets or specific ranges. AI-configurable parameters: spreadsheetId (string) - Spreadsheet ID or URL; sheetName (string) - Sheet name to read from; readRange (string) - Range to read (default: A:Z); valueRenderOption (string) - Value rendering: FORMATTED_VALUE, UNFORMATTED_VALUE, FORMULA; dateTimeRenderOption (string) - Date rendering: SERIAL_NUMBER or FORMATTED_STRING.",
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('spreadsheetId', 'Google Sheets spreadsheet ID or URL to read from', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('sheetName', 'Sheet/tab name to read from', 'string') || 'Sheet1' }}"
+        },
+        "options": {}
+      },
+      "id": "c8e97ebd-2e62-418c-82e8-23da912bc579",
+      "name": "readSheetData",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2384,
+        16
+      ],
+      "webhookId": "read-sheet-data-webhook",
+      "typeVersion": 4.7,
+      "credentials": {
+        "googleApi": {
+          "id": "2UQeiGvmtBQHZeWV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update existing data in Google Sheet by specifying range and new values. Ideal for modifying specific cells or rows. AI-configurable parameters: spreadsheetId (string) - Spreadsheet ID to update; sheetName (string) - Sheet name to update; updateData (object) - Object with column names and new values; updateRange (string) - Range to update (e.g., A2:C2); valueInputOption (string) - Input interpretation method.",
+        "authentication": "serviceAccount",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('spreadsheetId', 'Google Sheets spreadsheet ID or URL to update', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('sheetName', 'Sheet/tab name to update', 'string') || 'Sheet1' }}"
+        },
+        "columns": "={{ $fromAI('updateData', 'Object with column names as keys and new values to update', 'object') }}",
+        "options": {}
+      },
+      "id": "4ec436b3-1ac9-42f1-98ef-cbd0a358edf0",
+      "name": "updateRow",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2592,
+        16
+      ],
+      "webhookId": "update-row-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Append new data or update existing rows based on matching key values (upsert operation). Automatically determines whether to append or update. AI-configurable parameters: spreadsheetId (string) - Spreadsheet ID; sheetName (string) - Sheet name; keyRowIndex (number) - Header row index (1-based, default: 1); upsertData (object) - Data object for upsert; upsertRange (string) - Working range; valueInputOption (string) - Input interpretation.",
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('spreadsheetId', 'Google Sheets spreadsheet ID or URL to work with', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('sheetName', 'Sheet/tab name to work with', 'string') || 'Sheet1' }}"
+        },
+        "columns": "={{ $fromAI('upsertData', 'Object with column names as keys and values to append or update', 'object') }}",
+        "options": {}
+      },
+      "id": "d13294ce-7bb1-4bbc-a9ee-c2e5b160469b",
+      "name": "upsertRow",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2784,
+        16
+      ],
+      "webhookId": "upsert-row-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Clear data from specified range in Google Sheet while preserving formatting and structure. AI-configurable parameters: spreadsheetId (string) - Spreadsheet ID to clear data from; sheetName (string) - Sheet name to clear; clearRange (string) - Range to clear (e.g., A1:Z100).",
+        "authentication": "serviceAccount",
+        "operation": "clear",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('spreadsheetId', 'Google Sheets spreadsheet ID or URL to clear data from', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('sheetName', 'Sheet/tab name to clear data from', 'string') || 'Sheet1' }}"
+        }
+      },
+      "id": "5ffb15e4-ef3e-4c00-b690-c6613c912932",
+      "name": "clearRange",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2192,
+        224
+      ],
+      "webhookId": "clear-range-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete entire rows or columns from Google Sheet. Can delete single or multiple rows/columns at once. AI-configurable parameters: spreadsheetId (string) - Spreadsheet ID; sheetName (string) - Sheet name; deleteType (string) - What to delete: row, column, or dimension; deleteIndex (number) - Index of row/column to delete (1-based); deleteAmount (number) - Number of rows/columns to delete.",
+        "authentication": "serviceAccount",
+        "operation": "delete",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('spreadsheetId', 'Google Sheets spreadsheet ID or URL to delete from', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('sheetName', 'Sheet/tab name to delete from', 'string') || 'Sheet1' }}"
+        },
+        "toDelete": "={{ $fromAI('deleteType', 'What to delete: row, column, or dimension', 'string') || 'row' }}",
+        "startIndex": "A"
+      },
+      "id": "6350ddff-ebab-4b90-93ae-1bf82d186476",
+      "name": "deleteRowsColumns",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2384,
+        224
+      ],
+      "webhookId": "delete-rows-columns-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create new sheet/tab within existing Google Spreadsheet with optional header row setup. AI-configurable parameters: spreadsheetId (string) - Spreadsheet ID to create new sheet in; newSheetName (string) - Name for the new sheet/tab; headerRow (array) - Array of header column names for the new sheet.",
+        "authentication": "serviceAccount",
+        "operation": "create",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('spreadsheetId', 'Google Sheets spreadsheet ID to create new sheet in', 'string') }}"
+        },
+        "options": {}
+      },
+      "id": "20dbff6a-109a-42fd-bb7b-346d5ad1fae9",
+      "name": "createSheet",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2592,
+        224
+      ],
+      "webhookId": "create-sheet-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Permanently delete a sheet/tab from Google Spreadsheet. Use with caution as this cannot be undone. AI-configurable parameters: spreadsheetId (string) - Spreadsheet ID; sheetNameToDelete (string) - Name of sheet/tab to permanently delete.",
+        "authentication": "serviceAccount",
+        "operation": "remove",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('spreadsheetId', 'Google Sheets spreadsheet ID', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('sheetNameToDelete', 'Name of sheet/tab to permanently delete', 'string') }}"
+        }
+      },
+      "id": "51bede9b-3164-4b5f-863c-c3e7bd20ada2",
+      "name": "deleteSheet",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2784,
+        224
+      ],
+      "webhookId": "delete-sheet-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Log structured data entries with automatic timestamps for audit trails, activity logs, or data tracking. AI-configurable parameters: logSpreadsheetId (string) - Spreadsheet ID for logging; logSheetName (string) - Sheet name for logs; logData (object) - Data to log with details; includeTimestamp (boolean) - Auto-include timestamp; logLevel (string) - Log level: info, warning, error.",
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('logSpreadsheetId', 'Spreadsheet ID for data logging', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('logSheetName', 'Sheet name for logging data', 'string') || 'Data Log' }}"
+        },
+        "columns": "={{ Object.assign({}, $fromAI('logData', 'Data to log with details', 'object'), $fromAI('includeTimestamp', 'Auto-include timestamp', 'boolean') !== false ? {timestamp: $now.toISO(), log_level: $fromAI('logLevel', 'Log level: info, warning, error', 'string') || 'info'} : {}) }}",
+        "options": {}
+      },
+      "id": "c3739277-949b-409f-818c-47e3e6ce4159",
+      "name": "logDataEntry",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2192,
+        432
+      ],
+      "webhookId": "log-data-entry-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Perform data lookup operations to find and retrieve specific records based on search criteria. Supports VLOOKUP-style operations. AI-configurable parameters: lookupSpreadsheetId (string) - Spreadsheet containing lookup data; lookupSheetName (string) - Sheet for lookup; lookupRange (string) - Range for lookup data; lookupValue (string) - Value to search for; searchColumn (string) - Column to search in; returnColumns (array) - Columns to return in results.",
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('lookupSpreadsheetId', 'Spreadsheet ID containing lookup data', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('lookupSheetName', 'Sheet name for lookup operations', 'string') || 'Lookup Data' }}"
+        },
+        "options": {}
+      },
+      "id": "7d81037f-d634-4c59-ae42-c89e396a35f8",
+      "name": "lookupData",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2384,
+        432
+      ],
+      "webhookId": "lookup-data-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Import large amounts of data efficiently using batch operations. Perfect for data migrations, bulk uploads, and CSV imports. AI-configurable parameters: importSpreadsheetId (string) - Spreadsheet for bulk import; importSheetName (string) - Sheet for import; bulkData (array) - Array of objects representing rows; batchSize (number) - Number of rows per batch; skipErrors (boolean) - Continue on errors.",
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('importSpreadsheetId', 'Spreadsheet ID for bulk import', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('importSheetName', 'Sheet name for bulk import', 'string') || 'Import Data' }}"
+        },
+        "columns": "={{ $fromAI('bulkData', 'Array of objects representing rows to import in bulk', 'array') }}",
+        "options": {}
+      },
+      "id": "0a7794b4-eecc-493c-8fd3-80d6e934eb77",
+      "name": "bulkImportData",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2592,
+        432
+      ],
+      "webhookId": "bulk-import-data-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Generate structured reports with calculated metrics, summaries, and KPIs based on data analysis. Perfect for business intelligence and reporting. AI-configurable parameters: reportSpreadsheetId (string) - Spreadsheet for reports; reportSheetName (string) - Sheet for report generation; reportData (object) - Report data with metrics; reportTemplate (string) - Template structure; includeCharts (boolean) - Include visual charts.",
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('reportSpreadsheetId', 'Spreadsheet ID for report generation', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('reportSheetName', 'Sheet name for report generation', 'string') || 'Reports' }}"
+        },
+        "columns": "={{ Object.assign({}, $fromAI('reportData', 'Report data with metrics and KPIs', 'object'), {generated_at: $now.toISO(), report_type: $fromAI('reportType', 'Type of report being generated', 'string') || 'standard'}) }}",
+        "options": {}
+      },
+      "id": "8ef851cb-7d9e-49f4-8920-a32aec3d2dc4",
+      "name": "generateReport",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2784,
+        432
+      ],
+      "webhookId": "generate-report-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create comprehensive audit trails for data changes, user actions, and system events for compliance and tracking. AI-configurable parameters: auditSpreadsheetId (string) - Spreadsheet for audit trail; auditSheetName (string) - Sheet for audit logs; auditData (object) - Audit event data; userId (string) - User performing action; actionType (string) - Type of action; affectedRecords (array) - Records affected by action.",
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('auditSpreadsheetId', 'Spreadsheet ID for audit trail', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('auditSheetName', 'Sheet name for audit trail', 'string') || 'Audit Trail' }}"
+        },
+        "columns": "={{ Object.assign({}, $fromAI('auditData', 'Audit trail data with event details', 'object'), {timestamp: $now.toISO(), user_id: $fromAI('userId', 'User ID performing the action', 'string') || 'system', action_type: $fromAI('actionType', 'Type of action being audited', 'string'), affected_records: JSON.stringify($fromAI('affectedRecords', 'Records affected by this action', 'array') || [])}) }}",
+        "options": {}
+      },
+      "id": "4e9d434e-e772-4aa3-87f7-115b2a177441",
+      "name": "createAuditTrail",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2192,
+        624
+      ],
+      "webhookId": "create-audit-trail-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Validate data integrity, format compliance, and business rules. Identify and flag data quality issues with detailed reporting. AI-configurable parameters: validationSpreadsheetId (string) - Spreadsheet for validation; validationSheetName (string) - Sheet to validate; validationRange (string) - Range to validate; validationRules (object) - Validation rules and criteria; outputSheet (string) - Sheet for validation results; strictMode (boolean) - Strict validation mode.",
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('validationSpreadsheetId', 'Spreadsheet ID for data validation', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('validationSheetName', 'Sheet name for data validation', 'string') || 'Validation' }}"
+        },
+        "options": {}
+      },
+      "id": "e994f6cc-15bf-48ba-bbc4-44d3626742b6",
+      "name": "validateData",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2384,
+        624
+      ],
+      "webhookId": "validate-data-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Export sheet data in various formats (CSV, XLSX, JSON) for backup, sharing, or integration with external systems. AI-configurable parameters: exportSpreadsheetId (string) - Spreadsheet to export; exportSheetName (string) - Sheet to export; exportRange (string) - Range to export; exportFormat (string) - Format: csv, xlsx, json; includeHeaders (boolean) - Include header row; fileName (string) - Output file name.",
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('exportSpreadsheetId', 'Spreadsheet ID for data export', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('exportSheetName', 'Sheet name to export data from', 'string') || 'Export Data' }}"
+        },
+        "options": {}
+      },
+      "id": "ee746883-88b6-401e-9eea-c4e396b31bac",
+      "name": "exportSheetData",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2592,
+        624
+      ],
+      "webhookId": "export-sheet-data-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create comprehensive backups of sheet data with versioning and recovery options for data protection and disaster recovery. AI-configurable parameters: backupSpreadsheetId (string) - Spreadsheet for backup; backupSheetName (string) - Sheet to backup; backupDestination (string) - Backup destination sheet/file; backupType (string) - Type: full, incremental, differential; compression (boolean) - Enable compression; retentionDays (number) - Backup retention period.",
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('backupSpreadsheetId', 'Spreadsheet ID for backup operations', 'string') }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "={{ $fromAI('backupSheetName', 'Sheet name to backup', 'string') || 'Backup Data' }}"
+        },
+        "options": {}
+      },
+      "id": "64e2289a-a9c5-4f13-aa56-6dc16bcb05e3",
+      "name": "backupSheetData",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        2784,
+        624
+      ],
+      "webhookId": "backup-sheet-data-webhook",
+      "typeVersion": 4.7
+    },
+    {
+      "parameters": {
+        "content": "## Core Data Operations\n\nFundamental CRUD operations for Google Sheets including reading, writing, updating, and deleting data with flexible range selections.",
+        "height": 280,
+        "width": 900
+      },
+      "id": "851a994d-4f6d-4457-91f0-fa0222fdf82e",
+      "name": "Core Data Operations",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2096,
+        -64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Sheet Management & Structure\n\nTools for managing sheet structure including creating, deleting sheets, clearing ranges, and managing rows/columns.",
+        "height": 280,
+        "width": 900,
+        "color": 4
+      },
+      "id": "c9c60b52-d995-41fa-9d83-fb51dd31fe6b",
+      "name": "Sheet Management",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2096,
+        144
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Advanced Data Processing\n\nSophisticated data operations including logging, lookup operations, bulk imports, and report generation for business intelligence.",
+        "height": 280,
+        "width": 900,
+        "color": 5
+      },
+      "id": "aa8c24e1-9677-4814-874e-610ee786be27",
+      "name": "Advanced Data Processing",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2096,
+        352
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Data Quality & Compliance\n\nEnterprise-grade features for audit trails, data validation, export capabilities, and backup solutions for compliance and data governance.",
+        "height": 280,
+        "width": 900,
+        "color": 6
+      },
+      "id": "ee317354-2c6c-4606-94e5-9cfbfb68b398",
+      "name": "Data Quality & Compliance",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2096,
+        544
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "appendRow": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "readSheetData": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateRow": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upsertRow": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "clearRange": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteRowsColumns": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createSheet": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteSheet": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "logDataEntry": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "lookupData": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "bulkImportData": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "generateReport": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createAuditTrail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "validateData": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "exportSheetData": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "backupSheetData": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Sheets MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "087a69a2-3239-46f8-984b-ad8ce3131e18",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2025-08-21T14:34:55.255Z",
+      "createdAt": "2025-08-21T14:34:55.255Z",
+      "role": "workflow:owner",
+      "workflowId": "an7riWJXHrYCpjDH",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

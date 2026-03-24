@@ -1,0 +1,97 @@
+{
+  "updatedAt": "2025-08-25T11:37:04.946Z",
+  "createdAt": "2025-08-20T14:01:22.999Z",
+  "id": "9KRC78DcPCyrAVMO",
+  "name": "Gmail MCP Server (Delete)",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "f195a5b9-b18c-4403-960b-56687988f23c"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6e60e598-b3f4-40b1-86b1-9e399b8628e6",
+      "name": "Gmail MCP Server Trigger",
+      "webhookId": "f195a5b9-b18c-4403-960b-56687988f23c"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "ccList": "automationaimpact@gmail.com",
+          "senderName": "AIMPACT"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        144,
+        224
+      ],
+      "id": "fa51a707-bba5-4040-a597-f6ec8e8ec0b9",
+      "name": "Send a message in Gmail",
+      "webhookId": "6bb15ecb-ae8b-46f6-bda1-721dd23a1ca6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "BtY8GRd8oqBhm8aD",
+          "name": "AImpact Gmail"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Gmail MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "7a1346ee-5226-4f2b-a45f-290b9f9dc18a",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-08-20T14:01:22.999Z",
+      "createdAt": "2025-08-20T14:01:22.999Z",
+      "role": "workflow:owner",
+      "workflowId": "9KRC78DcPCyrAVMO",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

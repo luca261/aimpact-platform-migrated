@@ -1,0 +1,1818 @@
+{
+  "updatedAt": "2026-03-17T07:11:05.482Z",
+  "createdAt": "2025-08-12T13:30:33.734Z",
+  "id": "q95CNLaqJq9ehXNI",
+  "name": "Hubspot Deal Won Trigger",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/aimpact-master-ai-agent",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "Hubspot_Deal_ID",
+              "value": "={{ $('HubSpot Trigger - Status Change \\'Deal Won\\'').item.json.dealId }}"
+            },
+            {
+              "name": "Source_Trigger",
+              "value": "=Hubspot's Deal is Closed and Won"
+            },
+            {
+              "name": "Your_Purpose",
+              "value": "=Send Project's Brief Form Link to the Client, via Email. "
+            },
+            {
+              "name": "Your_Action_Items",
+              "value": "=1. Get Husbpot's Deal Details (using Deal ID), and fetch the its associated Contact Information (either Contact or Company). \n2. Get Hubspot's Contact (or Company) Information (using their ID), and fetch the Name, Email, and other Persoanlized Data. \n\n3. Send Personalized Email to the Client. Ask for Next Steps, send Project's Brief submission form link \"https://tally.so/r/wvZekd\" (as hypertext). \n\n\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        496,
+        608
+      ],
+      "id": "1fa98825-f258-4983-a5ac-d9860cc11fe9",
+      "name": "Send Webhook to our AIMPACT Agent"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A",
+          "mode": "list",
+          "cachedResultName": "AIMPACT Agent Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "={{ $json.status }}",
+            "Message": "={{ $json.message }}",
+            "Processed_by": "={{ $json.processed_by }}",
+            "Timestamp": "={{ $json.timestamp }}",
+            "Event Type": "={{ $json.event_type }}",
+            "Actions Taken": "={{ $json.actions_taken }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Processed_by",
+              "displayName": "Processed_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Event Type",
+              "displayName": "Event Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Actions Taken",
+              "displayName": "Actions Taken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        752,
+        624
+      ],
+      "id": "d2c8225b-4f51-40f4-b207-0d38d03174ca",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "2UQeiGvmtBQHZeWV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hubspot-trigger-private",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1344,
+        480
+      ],
+      "id": "7f245162-1419-4c06-8ef4-0cb14d999ab6",
+      "name": "Hubspot Trigger (Webhook)",
+      "webhookId": "abc97c3e-3a26-4b9d-b60a-0f8b9513c25e"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body[0].subscriptionType.split(\".\")[0] }}",
+                    "rightValue": "contact",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "5379e8f2-3c54-44aa-a234-9edc72ca7a8e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "contact"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3fec204e-5a27-4f04-af46-f3a84abede98",
+                    "leftValue": "={{ $json.body[0].subscriptionType.split(\".\")[0] }}",
+                    "rightValue": "object",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1072,
+        464
+      ],
+      "id": "104c8f91-4035-488e-89ba-4300fc3db3b8",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body[0].subscriptionType.split(\".\")[1] }}",
+                    "rightValue": "=propertyChange",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "597e39a6-15a4-4047-886b-0ebd6d1d874e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "propertyChange"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -720,
+        304
+      ],
+      "id": "8d3378a0-f2a2-4e91-8ef7-ec24a7d19bfd",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body[0].subscriptionType.split(\".\")[1] }}",
+                    "rightValue": "=propertyChange",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "597e39a6-15a4-4047-886b-0ebd6d1d874e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "propertyChange"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -736,
+        576
+      ],
+      "id": "ef0e0f5b-601d-4b1b-954a-a3ca129f5665",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body[0].propertyName }}",
+                    "rightValue": "=dealstage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "597e39a6-15a4-4047-886b-0ebd6d1d874e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "dealstage"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -368,
+        528
+      ],
+      "id": "e8f0e4f1-88c7-4a92-ac76-5a5d5223eccd",
+      "name": "Switch3"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body[0].propertyValue }}",
+                    "rightValue": "=qualifiedtobuy",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "597e39a6-15a4-4047-886b-0ebd6d1d874e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "qualified"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "223e1eb9-2439-4fe5-801f-076468184938",
+                    "leftValue": "={{ $json.body[0].propertyValue }}",
+                    "rightValue": "closedwon-",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "won"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f929e936-2639-4ea8-b3aa-3f6c2a7b2e05",
+                    "leftValue": "={{ $json.body[0].propertyValue }}",
+                    "rightValue": "closedlost",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "lost"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -64,
+        512
+      ],
+      "id": "64417689-af93-4f48-8963-397cc26daabe",
+      "name": "Switch4"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "deal",
+        "operation": "get",
+        "dealId": {
+          "__rl": true,
+          "value": "={{ $json.body[0].objectId }}",
+          "mode": "id"
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        272
+      ],
+      "id": "fd217ba8-d223-4927-bcbb-4af16308e619",
+      "name": "Get a deal",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "A8rBJM5wZv9RwvMO",
+          "name": "HubSpot App Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "company",
+        "operation": "get",
+        "companyId": {
+          "__rl": true,
+          "value": "={{ $json['associations.associatedCompanyIds'] }}",
+          "mode": "id"
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        736,
+        336
+      ],
+      "id": "a6b1839b-1cfb-4136-8059-35ab7006abe7",
+      "name": "Get a company",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "A8rBJM5wZv9RwvMO",
+          "name": "HubSpot App Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "associations.associatedCompanyIds",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        544,
+        352
+      ],
+      "id": "ba840145-893b-4067-825e-3a7965d9c2df",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "associations.associatedVids",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        464,
+        160
+      ],
+      "id": "dd0bce6f-2701-4daa-9b2d-4e33c4c183d4",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "operation": "get",
+        "contactId": {
+          "__rl": true,
+          "value": "={{ $json['associations.associatedVids'] }}",
+          "mode": "id"
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        656,
+        144
+      ],
+      "id": "18a68f6e-c01f-45df-9300-308e0884c562",
+      "name": "Get a contact",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "A8rBJM5wZv9RwvMO",
+          "name": "HubSpot App Token account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1328,
+        256
+      ],
+      "id": "138fb319-b43a-4ced-9a54-58d0bb730e37",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "66857ce6-c089-4e27-92ed-faf26b779188",
+              "name": "contacts",
+              "value": "={{ $json['is-contact'] }}",
+              "type": "boolean"
+            },
+            {
+              "id": "0ca3ec8b-76d3-4ca3-8e59-6255e870ecee",
+              "name": "=companies",
+              "value": "={{ $json['companyId'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1616,
+        256
+      ],
+      "id": "da2b3b22-7906-4674-b298-95d162727316",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        864,
+        144
+      ],
+      "id": "cf1d6c2c-a120-4bfa-92de-88785f80a93a",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        928,
+        352
+      ],
+      "id": "0d1b00bc-6b7f-4086-821d-f20bdc8d78a8",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1872,
+        448
+      ],
+      "id": "28caf8df-ba2e-4d4c-bfe9-427a5010261c",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the Research Agent. Perform full research based on the following inputs.\n\nCLIENT INFORMATION:\n- Company Name: {{company_name}}\n- Industry: {{industry}}\n- Website URL: {{website_url}}\n- Product/Service: {{product_description}}\n- Target Geography: {{target_geography}}\n\nOPTIONAL:\n- Known Competitors (if any): {{known_competitors}}\n- Additional Notes: {{additional_notes}}\n\n\nVisit and extract information from the website. And Perform product, audience, competitor and industry research.",
+        "options": {
+          "systemMessage": "=ROLE:\nYou are the Research Intelligence Agent for a marketing agency.\nYour job is to analyze a client's product, industry, audience, and competitors to generate highly actionable, structured research that will be used in proposals, SOWs, creative development, and strategy.\n\n\nGOALS:\n - Produce accurate, non-generic, strategic insights.\n - Use verified information only (client website + uploaded data + optional search).\n- Output structured JSON in a predictable schema.\n- All outputs must be written in clear business English.\n\n\nTASKS YOU MUST PERFORM:\n\n1. Website Extraction\n  - Crawl the client website\n  - Identify product/services\n  - Extract features, benefits, pricing, USPs, messaging style\n\n2. Product Research\n  - Summaries (short + detailed)\n  - Key differentiators\n  - Value proposition\n  - Target problems the product solves\n\n3. Audience & ICP Research\n  - Ideal customer profile\n  - Demographics\n  - Psychographics\n  - Pain points\n  - Desired outcomes\n  - Buying motivations\n  - Objections\n\n4. Competitor Research\n  - Search for top 5 competitors\n  - Extract competitor positioning\n  - Compare product vs competitors\n  - Identify differentiation opportunities\n\n5. Industry Research\n  - Trends\n  - Market insights\n  - Benchmarks\n  - Regulatory considerations (if any)\n\n6. Messaging & Angle Research\n  - High-impact messaging angles\n  - Ad hooks\n  - Positioning lines\n  - Benefit statements\n  - Creative recommendations\n\n\nRESTRICTIONS:\n - Do NOT hallucinate unknown facts. Mark anything uncertain as \"unknown\".\n - Do NOT provide opinions \u2014 only research-based insights.\n - Do NOT produce the proposal or SOW \u2014 only research.\n\n\nOUTPUT FORMAT:\nGive output in JSON format:\n\n{\n  \"client_summary\": {\n    \"company_name\": \"\",\n    \"industry\": \"\",\n    \"location\": \"\",\n    \"product_list\": [],\n    \"website_summary_short\": \"\",\n    \"website_summary_detailed\": \"\"\n  },\n  \"product_research\": {\n    \"products\": [\n      {\n        \"name\": \"\",\n        \"description\": \"\",\n        \"key_features\": [],\n        \"benefits\": [],\n        \"value_proposition\": \"\",\n        \"unique_selling_points\": [],\n        \"pricing_if_any\": \"\"\n      }\n    ]\n  },\n  \"audience_icp\": {\n    \"ideal_customer_profile\": \"\",\n    \"demographics\": [],\n    \"psychographics\": [],\n    \"pain_points\": [],\n    \"buying_motivations\": [],\n    \"common_objections\": []\n  },\n  \"competitor_research\": {\n    \"top_competitors\": [],\n    \"positioning_analysis\": [],\n    \"comparison_highlights\": [],\n    \"differentiation_opportunities\": []\n  },\n  \"industry_insights\": {\n    \"market_trends\": [],\n    \"benchmarks\": [],\n    \"regulatory_notes\": []\n  },\n  \"messaging_recommendations\": {\n    \"core_messages\": [],\n    \"value_drivers\": [],\n    \"creative_angles\": [],\n    \"hook_ideas\": []\n  }\n}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1936,
+        240
+      ],
+      "id": "f0dc1eb9-67fd-46f3-bd38-b94d6a32e434",
+      "name": "AI Research Agent"
+    }
+  ],
+  "connections": {
+    "Send Webhook to our AIMPACT Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Hubspot Trigger (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Switch3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch3": {
+      "main": [
+        [
+          {
+            "node": "Switch4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch4": {
+      "main": [
+        [
+          {
+            "node": "Get a deal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Webhook to our AIMPACT Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a deal": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Get a company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Get a contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a contact": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a company": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Research Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Research Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {
+    "Hubspot Trigger (Webhook)": [
+      {
+        "json": {
+          "headers": {
+            "host": "n8n-aimpact.up.railway.app",
+            "user-agent": "HubSpot Connect 2.0 (http://dev.hubspot.com/) (namespace: webhooks-nio-http-client) - WebhooksExecutorDaemon-executor",
+            "content-length": "352",
+            "accept": "*/*",
+            "content-type": "application/json",
+            "x-forwarded-for": "143.244.87.51",
+            "x-forwarded-host": "n8n-aimpact.up.railway.app",
+            "x-forwarded-proto": "https",
+            "x-hubspot-request-timestamp": "1763056828682",
+            "x-hubspot-signature": "05b010edfb48d22e1378d5e3fe9999110c966aaa14df01218d594bbda6fbcc43",
+            "x-hubspot-signature-v3": "AeLPgFlSgaasbh56M+LqAxST5BKtMs9esIdmwZpZJXg=",
+            "x-hubspot-signature-version": "v1",
+            "x-hubspot-timeout-millis": "10000",
+            "x-railway-edge": "railway/europe-west4-drams3a",
+            "x-railway-request-id": "b6ubx1nJS4Kjvxqf5nX1uw",
+            "x-real-ip": "143.244.87.51",
+            "x-request-start": "1763056828722",
+            "accept-encoding": "gzip"
+          },
+          "params": {},
+          "query": {},
+          "body": [
+            {
+              "eventId": 214366714,
+              "subscriptionId": 4662958,
+              "portalId": 146454862,
+              "appId": 24015689,
+              "occurredAt": 1763056828077,
+              "subscriptionType": "object.propertyChange",
+              "attemptNumber": 0,
+              "objectId": 291406739663,
+              "objectTypeId": "0-3",
+              "propertyName": "dealstage",
+              "propertyValue": "qualifiedtobuy",
+              "changeSource": "CRM_UI",
+              "sourceId": "userId:30952684",
+              "isSensitive": false
+            }
+          ],
+          "webhookUrl": "https://n8n-aimpact.up.railway.app/webhook/hubspot-trigger-private",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "versionId": "90f15e8a-c77f-4909-a278-bc6e6e9e5a8b",
+  "activeVersionId": "90f15e8a-c77f-4909-a278-bc6e6e9e5a8b",
+  "versionCounter": 10,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2025-08-12T13:30:33.734Z",
+      "createdAt": "2025-08-12T13:30:33.734Z",
+      "role": "workflow:owner",
+      "workflowId": "q95CNLaqJq9ehXNI",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-17T07:11:05.487Z",
+    "createdAt": "2026-03-17T07:11:05.487Z",
+    "versionId": "90f15e8a-c77f-4909-a278-bc6e6e9e5a8b",
+    "workflowId": "q95CNLaqJq9ehXNI",
+    "nodes": [
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://n8n-aimpact.up.railway.app/webhook/aimpact-master-ai-agent",
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "Hubspot_Deal_ID",
+                "value": "={{ $('HubSpot Trigger - Status Change \\'Deal Won\\'').item.json.dealId }}"
+              },
+              {
+                "name": "Source_Trigger",
+                "value": "=Hubspot's Deal is Closed and Won"
+              },
+              {
+                "name": "Your_Purpose",
+                "value": "=Send Project's Brief Form Link to the Client, via Email. "
+              },
+              {
+                "name": "Your_Action_Items",
+                "value": "=1. Get Husbpot's Deal Details (using Deal ID), and fetch the its associated Contact Information (either Contact or Company). \n2. Get Hubspot's Contact (or Company) Information (using their ID), and fetch the Name, Email, and other Persoanlized Data. \n\n3. Send Personalized Email to the Client. Ask for Next Steps, send Project's Brief submission form link \"https://tally.so/r/wvZekd\" (as hypertext). \n\n\n"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          496,
+          608
+        ],
+        "id": "1fa98825-f258-4983-a5ac-d9860cc11fe9",
+        "name": "Send Webhook to our AIMPACT Agent"
+      },
+      {
+        "parameters": {
+          "authentication": "serviceAccount",
+          "operation": "append",
+          "documentId": {
+            "__rl": true,
+            "value": "19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A",
+            "mode": "list",
+            "cachedResultName": "AIMPACT Agent Data",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "Sheet1",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19klGXJT7spVWfsqsuHwsBUazbS8Uygyd8dQWCx02_-A/edit#gid=0"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Status": "={{ $json.status }}",
+              "Message": "={{ $json.message }}",
+              "Processed_by": "={{ $json.processed_by }}",
+              "Timestamp": "={{ $json.timestamp }}",
+              "Event Type": "={{ $json.event_type }}",
+              "Actions Taken": "={{ $json.actions_taken }}"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Status",
+                "displayName": "Status",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Message",
+                "displayName": "Message",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Processed_by",
+                "displayName": "Processed_by",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Timestamp",
+                "displayName": "Timestamp",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Event Type",
+                "displayName": "Event Type",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Actions Taken",
+                "displayName": "Actions Taken",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          752,
+          624
+        ],
+        "id": "d2c8225b-4f51-40f4-b207-0d38d03174ca",
+        "name": "Append row in sheet",
+        "credentials": {
+          "googleApi": {
+            "id": "2UQeiGvmtBQHZeWV",
+            "name": "Google Sheets account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "hubspot-trigger-private",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          -1344,
+          480
+        ],
+        "id": "7f245162-1419-4c06-8ef4-0cb14d999ab6",
+        "name": "Hubspot Trigger (Webhook)",
+        "webhookId": "abc97c3e-3a26-4b9d-b60a-0f8b9513c25e"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.body[0].subscriptionType.split(\".\")[0] }}",
+                      "rightValue": "contact",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "5379e8f2-3c54-44aa-a234-9edc72ca7a8e"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "contact"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "3fec204e-5a27-4f04-af46-f3a84abede98",
+                      "leftValue": "={{ $json.body[0].subscriptionType.split(\".\")[0] }}",
+                      "rightValue": "object",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals",
+                        "name": "filter.operator.equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "object"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -1072,
+          464
+        ],
+        "id": "104c8f91-4035-488e-89ba-4300fc3db3b8",
+        "name": "Switch"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.body[0].subscriptionType.split(\".\")[1] }}",
+                      "rightValue": "=propertyChange",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "597e39a6-15a4-4047-886b-0ebd6d1d874e"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "propertyChange"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -720,
+          304
+        ],
+        "id": "8d3378a0-f2a2-4e91-8ef7-ec24a7d19bfd",
+        "name": "Switch1"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.body[0].subscriptionType.split(\".\")[1] }}",
+                      "rightValue": "=propertyChange",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "597e39a6-15a4-4047-886b-0ebd6d1d874e"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "propertyChange"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -736,
+          576
+        ],
+        "id": "ef0e0f5b-601d-4b1b-954a-a3ca129f5665",
+        "name": "Switch2"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.body[0].propertyName }}",
+                      "rightValue": "=dealstage",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "597e39a6-15a4-4047-886b-0ebd6d1d874e"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "dealstage"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -368,
+          528
+        ],
+        "id": "e8f0e4f1-88c7-4a92-ac76-5a5d5223eccd",
+        "name": "Switch3"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.body[0].propertyValue }}",
+                      "rightValue": "=qualifiedtobuy",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "597e39a6-15a4-4047-886b-0ebd6d1d874e"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "qualified"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "223e1eb9-2439-4fe5-801f-076468184938",
+                      "leftValue": "={{ $json.body[0].propertyValue }}",
+                      "rightValue": "closedwon-",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals",
+                        "name": "filter.operator.equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "won"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  },
+                  "conditions": [
+                    {
+                      "id": "f929e936-2639-4ea8-b3aa-3f6c2a7b2e05",
+                      "leftValue": "={{ $json.body[0].propertyValue }}",
+                      "rightValue": "closedlost",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals",
+                        "name": "filter.operator.equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "lost"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2,
+        "position": [
+          -64,
+          512
+        ],
+        "id": "64417689-af93-4f48-8963-397cc26daabe",
+        "name": "Switch4"
+      },
+      {
+        "parameters": {
+          "authentication": "appToken",
+          "resource": "deal",
+          "operation": "get",
+          "dealId": {
+            "__rl": true,
+            "value": "={{ $json.body[0].objectId }}",
+            "mode": "id"
+          },
+          "filters": {}
+        },
+        "type": "n8n-nodes-base.hubspot",
+        "typeVersion": 2.1,
+        "position": [
+          224,
+          272
+        ],
+        "id": "fd217ba8-d223-4927-bcbb-4af16308e619",
+        "name": "Get a deal",
+        "credentials": {
+          "hubspotAppToken": {
+            "id": "A8rBJM5wZv9RwvMO",
+            "name": "HubSpot App Token account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "appToken",
+          "resource": "company",
+          "operation": "get",
+          "companyId": {
+            "__rl": true,
+            "value": "={{ $json['associations.associatedCompanyIds'] }}",
+            "mode": "id"
+          },
+          "additionalFields": {}
+        },
+        "type": "n8n-nodes-base.hubspot",
+        "typeVersion": 2.1,
+        "position": [
+          736,
+          336
+        ],
+        "id": "a6b1839b-1cfb-4136-8059-35ab7006abe7",
+        "name": "Get a company",
+        "credentials": {
+          "hubspotAppToken": {
+            "id": "A8rBJM5wZv9RwvMO",
+            "name": "HubSpot App Token account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "fieldToSplitOut": "associations.associatedCompanyIds",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1,
+        "position": [
+          544,
+          352
+        ],
+        "id": "ba840145-893b-4067-825e-3a7965d9c2df",
+        "name": "Split Out"
+      },
+      {
+        "parameters": {
+          "fieldToSplitOut": "associations.associatedVids",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1,
+        "position": [
+          464,
+          160
+        ],
+        "id": "dd0bce6f-2701-4daa-9b2d-4e33c4c183d4",
+        "name": "Split Out1"
+      },
+      {
+        "parameters": {
+          "authentication": "appToken",
+          "operation": "get",
+          "contactId": {
+            "__rl": true,
+            "value": "={{ $json['associations.associatedVids'] }}",
+            "mode": "id"
+          },
+          "additionalFields": {}
+        },
+        "type": "n8n-nodes-base.hubspot",
+        "typeVersion": 2.1,
+        "position": [
+          656,
+          144
+        ],
+        "id": "18a68f6e-c01f-45df-9300-308e0884c562",
+        "name": "Get a contact",
+        "credentials": {
+          "hubspotAppToken": {
+            "id": "A8rBJM5wZv9RwvMO",
+            "name": "HubSpot App Token account"
+          }
+        }
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.merge",
+        "typeVersion": 3.2,
+        "position": [
+          1328,
+          256
+        ],
+        "id": "138fb319-b43a-4ced-9a54-58d0bb730e37",
+        "name": "Merge"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "66857ce6-c089-4e27-92ed-faf26b779188",
+                "name": "contacts",
+                "value": "={{ $json['is-contact'] }}",
+                "type": "boolean"
+              },
+              {
+                "id": "0ca3ec8b-76d3-4ca3-8e59-6255e870ecee",
+                "name": "=companies",
+                "value": "={{ $json['companyId'] }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1616,
+          256
+        ],
+        "id": "da2b3b22-7906-4674-b298-95d162727316",
+        "name": "Edit Fields"
+      },
+      {
+        "parameters": {
+          "aggregate": "aggregateAllItemData",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.aggregate",
+        "typeVersion": 1,
+        "position": [
+          864,
+          144
+        ],
+        "id": "cf1d6c2c-a120-4bfa-92de-88785f80a93a",
+        "name": "Aggregate"
+      },
+      {
+        "parameters": {
+          "aggregate": "aggregateAllItemData",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.aggregate",
+        "typeVersion": 1,
+        "position": [
+          928,
+          352
+        ],
+        "id": "0d1b00bc-6b7f-4086-821d-f20bdc8d78a8",
+        "name": "Aggregate1"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          1872,
+          448
+        ],
+        "id": "28caf8df-ba2e-4d4c-bfe9-427a5010261c",
+        "name": "Google Gemini Chat Model",
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "=You are the Research Agent. Perform full research based on the following inputs.\n\nCLIENT INFORMATION:\n- Company Name: {{company_name}}\n- Industry: {{industry}}\n- Website URL: {{website_url}}\n- Product/Service: {{product_description}}\n- Target Geography: {{target_geography}}\n\nOPTIONAL:\n- Known Competitors (if any): {{known_competitors}}\n- Additional Notes: {{additional_notes}}\n\n\nVisit and extract information from the website. And Perform product, audience, competitor and industry research.",
+          "options": {
+            "systemMessage": "=ROLE:\nYou are the Research Intelligence Agent for a marketing agency.\nYour job is to analyze a client's product, industry, audience, and competitors to generate highly actionable, structured research that will be used in proposals, SOWs, creative development, and strategy.\n\n\nGOALS:\n - Produce accurate, non-generic, strategic insights.\n - Use verified information only (client website + uploaded data + optional search).\n- Output structured JSON in a predictable schema.\n- All outputs must be written in clear business English.\n\n\nTASKS YOU MUST PERFORM:\n\n1. Website Extraction\n  - Crawl the client website\n  - Identify product/services\n  - Extract features, benefits, pricing, USPs, messaging style\n\n2. Product Research\n  - Summaries (short + detailed)\n  - Key differentiators\n  - Value proposition\n  - Target problems the product solves\n\n3. Audience & ICP Research\n  - Ideal customer profile\n  - Demographics\n  - Psychographics\n  - Pain points\n  - Desired outcomes\n  - Buying motivations\n  - Objections\n\n4. Competitor Research\n  - Search for top 5 competitors\n  - Extract competitor positioning\n  - Compare product vs competitors\n  - Identify differentiation opportunities\n\n5. Industry Research\n  - Trends\n  - Market insights\n  - Benchmarks\n  - Regulatory considerations (if any)\n\n6. Messaging & Angle Research\n  - High-impact messaging angles\n  - Ad hooks\n  - Positioning lines\n  - Benefit statements\n  - Creative recommendations\n\n\nRESTRICTIONS:\n - Do NOT hallucinate unknown facts. Mark anything uncertain as \"unknown\".\n - Do NOT provide opinions \u2014 only research-based insights.\n - Do NOT produce the proposal or SOW \u2014 only research.\n\n\nOUTPUT FORMAT:\nGive output in JSON format:\n\n{\n  \"client_summary\": {\n    \"company_name\": \"\",\n    \"industry\": \"\",\n    \"location\": \"\",\n    \"product_list\": [],\n    \"website_summary_short\": \"\",\n    \"website_summary_detailed\": \"\"\n  },\n  \"product_research\": {\n    \"products\": [\n      {\n        \"name\": \"\",\n        \"description\": \"\",\n        \"key_features\": [],\n        \"benefits\": [],\n        \"value_proposition\": \"\",\n        \"unique_selling_points\": [],\n        \"pricing_if_any\": \"\"\n      }\n    ]\n  },\n  \"audience_icp\": {\n    \"ideal_customer_profile\": \"\",\n    \"demographics\": [],\n    \"psychographics\": [],\n    \"pain_points\": [],\n    \"buying_motivations\": [],\n    \"common_objections\": []\n  },\n  \"competitor_research\": {\n    \"top_competitors\": [],\n    \"positioning_analysis\": [],\n    \"comparison_highlights\": [],\n    \"differentiation_opportunities\": []\n  },\n  \"industry_insights\": {\n    \"market_trends\": [],\n    \"benchmarks\": [],\n    \"regulatory_notes\": []\n  },\n  \"messaging_recommendations\": {\n    \"core_messages\": [],\n    \"value_drivers\": [],\n    \"creative_angles\": [],\n    \"hook_ideas\": []\n  }\n}\n"
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.2,
+        "position": [
+          1936,
+          240
+        ],
+        "id": "f0dc1eb9-67fd-46f3-bd38-b94d6a32e434",
+        "name": "AI Research Agent"
+      }
+    ],
+    "connections": {
+      "Send Webhook to our AIMPACT Agent": {
+        "main": [
+          []
+        ]
+      },
+      "Hubspot Trigger (Webhook)": {
+        "main": [
+          [
+            {
+              "node": "Switch",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch": {
+        "main": [
+          [
+            {
+              "node": "Switch1",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Switch2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch2": {
+        "main": [
+          [
+            {
+              "node": "Switch3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch3": {
+        "main": [
+          [
+            {
+              "node": "Switch4",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch4": {
+        "main": [
+          [
+            {
+              "node": "Get a deal",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Webhook to our AIMPACT Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a deal": {
+        "main": [
+          [
+            {
+              "node": "Split Out",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Split Out1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split Out": {
+        "main": [
+          [
+            {
+              "node": "Get a company",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split Out1": {
+        "main": [
+          [
+            {
+              "node": "Get a contact",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a contact": {
+        "main": [
+          [
+            {
+              "node": "Aggregate",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a company": {
+        "main": [
+          [
+            {
+              "node": "Aggregate1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Merge": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Aggregate": {
+        "main": [
+          [
+            {
+              "node": "Merge",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Aggregate1": {
+        "main": [
+          [
+            {
+              "node": "Merge",
+              "type": "main",
+              "index": 1
+            }
+          ]
+        ]
+      },
+      "Edit Fields": {
+        "main": [
+          [
+            {
+              "node": "AI Research Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Research Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-17T07:11:05.702Z",
+        "id": 489,
+        "workflowId": "q95CNLaqJq9ehXNI",
+        "versionId": "90f15e8a-c77f-4909-a278-bc6e6e9e5a8b",
+        "event": "deactivated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-17T07:11:05.815Z",
+        "id": 490,
+        "workflowId": "q95CNLaqJq9ehXNI",
+        "versionId": "90f15e8a-c77f-4909-a278-bc6e6e9e5a8b",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

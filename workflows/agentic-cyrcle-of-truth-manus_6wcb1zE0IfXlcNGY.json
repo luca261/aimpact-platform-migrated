@@ -1,0 +1,805 @@
+{
+  "updatedAt": "2026-01-24T00:57:16.791Z",
+  "createdAt": "2026-01-23T12:35:41.400Z",
+  "id": "6wcb1zE0IfXlcNGY",
+  "name": "Agentic Cyrcle of Truth Manus",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "iteration",
+              "name": "iteration",
+              "value": "1",
+              "type": "number"
+            },
+            {
+              "id": "sessionId",
+              "name": "sessionId",
+              "value": "={{ $json.body.sessionId }}",
+              "type": "number"
+            },
+            {
+              "id": "inputContent",
+              "name": "inputContent",
+              "value": "={{ $json.body.inputContent || $json.body.inputFileUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "title",
+              "name": "title",
+              "value": "={{ $json.body.title }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c7251076-cef8-4116-ab32-c06833174d1d",
+      "name": "Initialize Variables",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1648,
+        -496
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "__CUSTOM_API_CALL__"
+      },
+      "id": "d2ada046-3ee6-48ad-a588-e36c09370041",
+      "name": "GPT-4 Mini (Model A)",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.7,
+      "position": [
+        -256,
+        -432
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "57bf50c9-b0c4-4fc1-961c-ca90d6f81966",
+      "name": "Gemini 2.5 Flash (Model B)",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        64,
+        -480
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "168afb79-5e41-4a0d-b47c-6b46081d32cf",
+      "name": "Claude Opus 4.1 (Model C)",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        -448
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "chat"
+      },
+      "id": "4e815a3f-5b60-47aa-90c3-be4905c96052",
+      "name": "GPT-4 Mini (Model D)",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.7,
+      "position": [
+        -1632,
+        160
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "options": {}
+      },
+      "id": "bf95e222-4cc0-4bab-a812-1da480bbf07b",
+      "name": "Merge Model Results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1264,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all model responses\nconst items = $input.all();\n\nconst modelA = items[0].json.message?.content || items[0].json.text || '';\nconst modelB = items[1].json.message?.content || items[1].json.text || '';\nconst modelC = items[2].json.message?.content || items[2].json.text || '';\nconst modelD = items[3].json.message?.content || items[3].json.text || '';\n\nconst iteration = items[0].json.iteration || 1;\nconst sessionId = items[0].json.sessionId;\n\n// Simple consensus check - compare responses\n// In production, you'd use more sophisticated comparison (embeddings, semantic similarity)\nconst responses = [modelA, modelB, modelC, modelD];\nconst allSame = responses.every(r => r === responses[0]);\n\n// Calculate agreement level (simplified)\nlet agreementScore = 0;\nif (allSame) {\n  agreementScore = 100;\n} else {\n  // Calculate similarity (simplified - count common words)\n  const words = responses.map(r => new Set(r.toLowerCase().split(/\\s+/)));\n  const intersection = [...words[0]].filter(w => words.every(set => set.has(w)));\n  const union = new Set(responses.join(' ').toLowerCase().split(/\\s+/));\n  agreementScore = Math.round((intersection.length / union.size) * 100);\n}\n\nconst consensusReached = agreementScore >= 100;\n\nreturn {\n  json: {\n    sessionId,\n    iteration,\n    consensusReached,\n    agreementScore,\n    modelA,\n    modelB,\n    modelC,\n    modelD,\n    responses: [\n      { modelName: 'GPT-4 Mini (A)', response: modelA, isValidated: consensusReached, agreementLevel: agreementScore },\n      { modelName: 'Gemini 2.5 Flash (B)', response: modelB, isValidated: consensusReached, agreementLevel: agreementScore },\n      { modelName: 'Claude Opus 4.1 (C)', response: modelC, isValidated: consensusReached, agreementLevel: agreementScore },\n      { modelName: 'GPT-4 Mini (D)', response: modelD, isValidated: consensusReached, agreementLevel: agreementScore }\n    ]\n  }\n};"
+      },
+      "id": "c3d9b253-b146-4757-bf9a-082fe45a9dff",
+      "name": "Check Consensus",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "consensus-check",
+              "leftValue": "={{ $json.consensusReached }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "42090123-1388-4677-a9e1-65fb2f1afb15",
+      "name": "Consensus Reached?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1664,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://3000-iv8tdtmyqlljrhfyxuf8l-3dc15800.us2.manus.computer/api/n8n/save-verification-results",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "pineconeApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"sessionId\": {{ $json.sessionId }},\n  \"iterationNumber\": {{ $json.iteration }},\n  \"results\": {{ JSON.stringify($json.responses) }}\n}",
+        "options": {}
+      },
+      "id": "bdf72f4d-06d9-4ac9-9cc0-0672031cc636",
+      "name": "Save Verification Results",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2016,
+        -480
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "u7foTm8ktOQ4mfd2",
+          "name": "PineconeApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare final consensus summary\nconst data = $input.first().json;\n\nconst finalOutput = data.modelA; // Use first model's response as base\nconst agreementSummary = `All ${data.responses.length} models reached 100% consensus after ${data.iteration} iteration(s).`;\nconst disagreementNotes = data.agreementScore < 100 ? 'Some models had differing opinions on specific details.' : null;\nconst appendixContent = `Individual model responses analyzed and verified across ${data.iteration} iteration(s).`;\n\nreturn {\n  json: {\n    sessionId: data.sessionId,\n    finalOutput,\n    agreementSummary,\n    disagreementNotes,\n    appendixContent,\n    totalIterations: data.iteration\n  }\n};"
+      },
+      "id": "dfc4c53f-0d1d-4c66-a7ad-02a96fc2d8de",
+      "name": "Prepare Consensus Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2016,
+        -272
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://3000-iv8tdtmyqlljrhfyxuf8l-3dc15800.us2.manus.computer/api/n8n/save-consensus-summary",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "99b72faa-dd72-4190-8d84-12c1e2ce91fd",
+      "name": "Save Consensus Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2304,
+        -272
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ success: true, consensusReached: true, iterations: $json.totalIterations }) }}",
+        "options": {}
+      },
+      "id": "5f1f8f55-c640-42cc-861d-b36ec77351a9",
+      "name": "Respond Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        -272
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "increment-iteration",
+              "name": "iteration",
+              "value": "={{ $json.iteration + 1 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ad690e22-03c9-4821-a72d-93558bfed07d",
+      "name": "Increment Iteration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2064,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "max-iterations",
+              "leftValue": "={{ $json.iteration }}",
+              "rightValue": 10,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "41c7bd01-08e3-43a5-8df7-eda69a52cc11",
+      "name": "Max Iterations Check",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ success: false, error: 'Maximum iterations reached without consensus' }) }}",
+        "options": {}
+      },
+      "id": "38e4331a-a4ce-48f3-b162-50090498a57d",
+      "name": "Respond Max Iterations",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1728,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "63ecf604-c07e-47d4-aaab-2ec7cd344d61",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "3eb27df1-50b8-4d06-aa07-05f17a6541ec",
+      "name": "Webhook1",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -1856,
+        -496
+      ],
+      "webhookId": "63ecf604-c07e-47d4-aaab-2ec7cd344d61"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "mode": "list",
+          "value": "databases",
+          "cachedResultName": "databases"
+        },
+        "options": {
+          "pineconeNamespace": "Email Automation"
+        }
+      },
+      "id": "06f89a77-e976-45fb-afb2-7863fd64cd42",
+      "name": "Pinecone Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "position": [
+        -1008,
+        -496
+      ],
+      "typeVersion": 1.3,
+      "credentials": {
+        "pineconeApi": {
+          "id": "u7foTm8ktOQ4mfd2",
+          "name": "PineconeApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Edit Fields').item.json.file_id }}"
+        },
+        "options": {}
+      },
+      "id": "91b6067a-535a-4349-91b6-ac9f86f0a4bd",
+      "name": "Download file",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        -1376,
+        -496
+      ],
+      "typeVersion": 3,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "zeClLi7xFsXkTZ07",
+          "name": "Google Drive - luca@aimpactmarketingagency.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "file_name",
+                "value": "={{ $json.name }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "97d52ac5-64ea-4f6a-bf41-96cb1d46b92b",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "position": [
+        -816,
+        -288
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "chunkOverlap": 100,
+        "options": {}
+      },
+      "id": "22844a41-03f3-498b-adfb-a8eac9504819",
+      "name": "Recursive Character Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "position": [
+        -816,
+        -96
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        -1056
+      ],
+      "id": "8fb5ccfd-7003-4640-b567-84744a53d9d2",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "dimensions": 512
+        }
+      },
+      "id": "4beba083-7e8d-4b62-a98b-8f28304d648c",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "position": [
+        -1008,
+        96
+      ],
+      "typeVersion": 1.2,
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        80,
+        -752
+      ],
+      "id": "f0952b5f-69f0-4bf5-89d9-acb30697c6ff",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.retrieverWorkflow",
+      "typeVersion": 1.1,
+      "position": [
+        -688,
+        -1600
+      ],
+      "id": "d4392745-52f8-4184-bcc5-cf190c093a16",
+      "name": "Workflow Retriever"
+    },
+    {
+      "parameters": {
+        "attributesFields": {
+          "fieldValues": [
+            {}
+          ]
+        },
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-aiscraper.aiScraper",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -784
+      ],
+      "id": "d10dc3b5-c1b4-4ceb-a77d-62e85917f8e7",
+      "name": "Scrape URL"
+    },
+    {
+      "parameters": {
+        "resource": "existing-scraper",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-aiscraper.aiScraper",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        -784
+      ],
+      "id": "3e3f3f40-e4a5-49df-9dd6-29b071d6afdd",
+      "name": "Scraper made in parsera org with advanced features"
+    },
+    {
+      "parameters": {
+        "operation": "parseHtml",
+        "attributesFields": {
+          "fieldValues": [
+            {}
+          ]
+        },
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-aiscraper.aiScraper",
+      "typeVersion": 1,
+      "position": [
+        -688,
+        -784
+      ],
+      "id": "d9105794-11c9-4b08-a06f-5308fc6afae6",
+      "name": "Parse HTML"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        112,
+        -224
+      ],
+      "id": "7649f294-81c1-458e-95fb-6056c57c7823",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "052OHbhtINJBQuZW",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Initialize Variables": {
+      "main": [
+        [
+          {
+            "node": "GPT-4 Mini (Model D)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-4 Mini (Model A)": {
+      "main": [
+        []
+      ]
+    },
+    "Merge Model Results": {
+      "main": [
+        [
+          {
+            "node": "Check Consensus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Consensus": {
+      "main": [
+        [
+          {
+            "node": "Consensus Reached?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consensus Reached?": {
+      "main": [
+        [
+          {
+            "node": "Save Verification Results",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prepare Consensus Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Max Iterations Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Verification Results": {
+      "main": [
+        [
+          {
+            "node": "Save Consensus Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Consensus Summary": {
+      "main": [
+        [
+          {
+            "node": "Save Consensus Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Consensus Summary": {
+      "main": [
+        [
+          {
+            "node": "Respond Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Max Iterations Check": {
+      "main": [
+        [
+          {
+            "node": "Increment Iteration",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Max Iterations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Increment Iteration": {
+      "main": [
+        [
+          {
+            "node": "GPT-4 Mini (Model A)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "GPT-4 Mini (Model D)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Initialize Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-4 Mini (Model D)": {
+      "main": [
+        []
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape URL": {
+      "main": [
+        [
+          {
+            "node": "Scraper made in parsera org with advanced features",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scraper made in parsera org with advanced features": {
+      "main": [
+        []
+      ]
+    },
+    "Parse HTML": {
+      "main": [
+        [
+          {
+            "node": "Scrape URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "bd26bedb-7da6-4d24-b97c-2706fed910fd",
+  "activeVersionId": null,
+  "versionCounter": 6,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2026-01-23T12:35:41.400Z",
+      "createdAt": "2026-01-23T12:35:41.400Z",
+      "role": "workflow:owner",
+      "workflowId": "6wcb1zE0IfXlcNGY",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

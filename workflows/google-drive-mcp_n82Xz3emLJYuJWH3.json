@@ -1,0 +1,613 @@
+{
+  "updatedAt": "2025-08-21T17:34:29.445Z",
+  "createdAt": "2025-08-21T14:08:37.984Z",
+  "id": "n82Xz3emLJYuJWH3",
+  "name": "Google Drive MCP",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a new folder in Google Drive. AI-configurable parameters: Folder_Name (string) - name of the folder to create; Parent_Folder_ID (string) - ID of parent folder, leave empty for root; Drive_ID (string) - ID of shared drive, leave empty for My Drive.",
+        "resource": "folder",
+        "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Folder_Name', '', 'string') }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "id": "243aae0b-b51f-4913-802b-a98ff4a5f46e",
+      "name": "createFolder",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        -400,
+        208
+      ],
+      "webhookId": "folder-create-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a specific folder in Google Drive. AI-configurable parameters: Folder_ID (string) - the ID of the folder to retrieve.",
+        "resource": "folder",
+        "operation": "get"
+      },
+      "id": "d23b20d9-68fa-4906-9943-e6c0a98c49d9",
+      "name": "getFolder",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        -208,
+        208
+      ],
+      "webhookId": "folder-get-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Search for folders in Google Drive. AI-configurable parameters: Folder_Name (string) - name of folder to search for; Parent_Folder_ID (string) - search within specific parent folder; Return_All (boolean) - return all results; Limit (number) - maximum results.",
+        "resource": "fileFolder",
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', '50', 'number') }}",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', '', 'boolean') }}",
+        "filter": {},
+        "options": {}
+      },
+      "id": "e8e18104-4e82-4a43-9081-b77b9bdeaecc",
+      "name": "searchFolders",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        0,
+        208
+      ],
+      "webhookId": "folder-search-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Upload a file to Google Drive. AI-configurable parameters: File_Name (string) - name for the uploaded file; Parent_Folder_ID (string) - folder to upload to; File_Content (string) - content of the file; MIME_Type (string) - file type (e.g., 'text/plain', 'application/pdf').",
+        "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File_Name', '', 'string') }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "id": "77bcdb5d-dfcd-46f6-9f5d-7de20a271152",
+      "name": "uploadFile",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        208,
+        208
+      ],
+      "webhookId": "file-upload-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get details of a specific file in Google Drive. AI-configurable parameters: File_ID (string) - the ID of the file to retrieve.",
+        "operation": "get"
+      },
+      "id": "f53eb5c0-ad44-450e-aec4-2fd58c6da137",
+      "name": "getFile",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        400,
+        208
+      ],
+      "webhookId": "file-get-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Download a file from Google Drive. AI-configurable parameters: File_ID (string) - the ID of the file to download.",
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File_ID', '', 'string') }}"
+        },
+        "options": {}
+      },
+      "id": "e9146cd5-61a2-48ee-ac68-95fc10114d96",
+      "name": "downloadFile",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        -400,
+        400
+      ],
+      "webhookId": "file-download-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Delete a file from Google Drive. AI-configurable parameters: File_ID (string) - the ID of the file to delete.",
+        "operation": "deleteFile",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File_ID', '', 'string') }}"
+        },
+        "options": {}
+      },
+      "id": "80af4310-5bcb-418d-ab3c-997468cbba6b",
+      "name": "deleteFile",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        -208,
+        400
+      ],
+      "webhookId": "file-delete-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Move a file to a different folder in Google Drive. AI-configurable parameters: File_ID (string) - the ID of the file to move; New_Parent_Folder_ID (string) - ID of destination folder; Drive_ID (string) - ID of destination drive (optional).",
+        "operation": "move",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File_ID', '', 'string') }}"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Drive_ID', '', 'string') }}"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('New_Parent_Folder_ID', '', 'string') }}"
+        }
+      },
+      "id": "b3e86845-11e5-467e-be95-6178e4e261ee",
+      "name": "moveFile",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "file-move-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Copy a file in Google Drive. AI-configurable parameters: File_ID (string) - the ID of the file to copy; New_File_Name (string) - name for the copied file; Parent_Folder_ID (string) - destination folder ID; Drive_ID (string) - destination drive ID (optional).",
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File_ID', '', 'string') }}"
+        },
+        "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('New_File_Name', '', 'string') }}",
+        "options": {}
+      },
+      "id": "b27c8d7a-f71b-4f07-a6d8-da26250a77e0",
+      "name": "copyFile",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        208,
+        400
+      ],
+      "webhookId": "file-copy-webhook-01",
+      "typeVersion": 3,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "Y2VV9X0YQ467cOyI",
+          "name": "Google Drive account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Search for files in Google Drive. AI-configurable parameters: File_Name (string) - name or partial name to search; File_Type (string) - MIME type filter; Parent_Folder_ID (string) - search within folder; Return_All (boolean) - return all results; Limit (number) - max results.",
+        "resource": "fileFolder",
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', '50', 'number') }}",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', '', 'boolean') }}",
+        "filter": {},
+        "options": {}
+      },
+      "id": "6be79b56-801e-4bd0-ba33-cdac144d5202",
+      "name": "searchFiles",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        400,
+        400
+      ],
+      "webhookId": "file-search-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "preBuiltAgentsCalloutGoogleDrive": "",
+        "descriptionType": "manual",
+        "toolDescription": "Share a file or folder with specific users. AI-configurable parameters: File_ID (string) - ID of file/folder to share; Email_Address (string) - email to share with; Permission_Type (string) - 'reader', 'writer', or 'owner'; Send_Email (boolean) - notify user via email.",
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "share",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File_ID', '', 'string') }}"
+        },
+        "permissionsUi": {},
+        "options": {}
+      },
+      "id": "f209fee4-3d20-4837-832e-b5d8cbfca3af",
+      "name": "shareWithUser",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        -400,
+        608
+      ],
+      "webhookId": "file-share-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "preBuiltAgentsCalloutGoogleDrive": "",
+        "descriptionType": "manual",
+        "toolDescription": "Share a file or folder publicly (anyone with link can view). AI-configurable parameters: File_ID (string) - ID of file/folder to share; Permission_Type (string) - 'reader' or 'writer' for public access.",
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "share",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File_ID', '', 'string') }}"
+        },
+        "permissionsUi": {},
+        "options": {}
+      },
+      "id": "1f4cdc8c-b54c-4477-94cf-33844d48057c",
+      "name": "sharePublicly",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        -208,
+        608
+      ],
+      "webhookId": "file-share-public-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a shared drive in Google Drive. AI-configurable parameters: Drive_Name (string) - name of the shared drive to create; Request_ID (string) - unique identifier for the request.",
+        "resource": "drive",
+        "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Drive_Name', '', 'string') }}",
+        "options": {}
+      },
+      "id": "454b9c07-1e21-4896-abab-4dceca9b1416",
+      "name": "createSharedDrive",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        0,
+        608
+      ],
+      "webhookId": "drive-create-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all shared drives accessible to the user. AI-configurable parameters: Return_All (boolean) - return all drives; Limit (number) - maximum number of drives to return.",
+        "resource": "drive",
+        "operation": "getAll"
+      },
+      "id": "ea62b22d-037f-4dfe-bd30-80db85c07e20",
+      "name": "getAllSharedDrives",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        208,
+        608
+      ],
+      "webhookId": "drive-getall-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update a file's metadata in Google Drive. AI-configurable parameters: File_ID (string) - ID of file to update; New_Name (string) - new name for file; Description (string) - file description.",
+        "operation": "update",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File_ID', '', 'string') }}"
+        },
+        "options": {}
+      },
+      "id": "8f556009-7a61-486b-8cc6-38ef31d21e22",
+      "name": "updateFile",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        400,
+        608
+      ],
+      "webhookId": "file-update-webhook-01",
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "content": "## Folder Management Tools\n\nCreate, retrieve, and search folders for organized file structure.",
+        "height": 280,
+        "width": 900
+      },
+      "id": "83412d9b-59c9-4261-a27f-7b74ea840a2b",
+      "name": "Folder Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        112
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## File Management Tools\n\nUpload, download, move, copy, and manage individual files.",
+        "height": 280,
+        "width": 900,
+        "color": 4
+      },
+      "id": "5ffe1b97-f540-4d93-ad3b-f872d629902e",
+      "name": "File Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        304
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Sharing & Drive Management Tools\n\nShare files publicly or with specific users, manage shared drives.",
+        "height": 280,
+        "width": 900,
+        "color": 5
+      },
+      "id": "b7ec43c4-532b-4d16-8ab3-f909032cd940",
+      "name": "Sharing & Drive Tools",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        512
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "path": "google-drive-comprehensive"
+      },
+      "id": "5720de8b-9cec-4941-9441-b56476297f54",
+      "name": "Google Drive MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "google-drive-mcp-server-webhook",
+      "typeVersion": 2
+    }
+  ],
+  "connections": {
+    "createFolder": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getFolder": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "searchFolders": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "uploadFile": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getFile": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "downloadFile": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deleteFile": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "moveFile": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "copyFile": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "searchFiles": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "shareWithUser": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "sharePublicly": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "createSharedDrive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getAllSharedDrives": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateFile": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "39fe4b42-3d37-4536-a29c-2bb11347fbd5",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2025-08-21T14:08:37.984Z",
+      "createdAt": "2025-08-21T14:08:37.984Z",
+      "role": "workflow:owner",
+      "workflowId": "n82Xz3emLJYuJWH3",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}

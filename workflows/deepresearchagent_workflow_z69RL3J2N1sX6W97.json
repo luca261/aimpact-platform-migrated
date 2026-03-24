@@ -1,0 +1,972 @@
+{
+  "updatedAt": "2026-03-23T11:26:26.319Z",
+  "createdAt": "2026-03-13T13:16:25.629Z",
+  "id": "z69RL3J2N1sX6W97",
+  "name": "DeepResearchAgent_Workflow",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "0c8117d7-6717-4b17-bcc8-80389b423e97",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1536,
+        -2736
+      ],
+      "id": "8ae8233c-e39b-4e7e-914d-3bff45d5ce72",
+      "name": "Webhook",
+      "webhookId": "0c8117d7-6717-4b17-bcc8-80389b423e97"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst query = body.query || body.topic || body.question || 'No query provided';\nreturn [{ json: { original_query: query, timestamp: new Date().toISOString(), research_complete: false, iteration: 0 } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1296,
+        -2736
+      ],
+      "id": "0ec55023-d064-4187-a23d-64fd8ba4c2ae",
+      "name": "Research Planner"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst query = item.original_query;\nconst variants = [query, `${query} overview`, `${query} latest research`, `${query} analysis`, `${query} examples`];\nreturn [{ json: { ...item, expanded_queries: variants.join('\\n'), query_variants: variants } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1104,
+        -2736
+      ],
+      "id": "111943a6-b129-4e70-b694-c69a8e65b07f",
+      "name": "QueryExpander"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nreturn [{ json: { ...item, search_ready: true, prompt: item.expanded_queries || item.original_query } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -896,
+        -2736
+      ],
+      "id": "5074a7a8-3300-4f4e-8a35-b29fdcd37bdd",
+      "name": "SearchAgent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt || $json.expanded_queries }}",
+        "options": {
+          "systemMessage": "You are the SearchAgent for a Deep Research Pipeline. Use the SerpAPI tool to search for the queries provided. Return structured results as JSON: {\"search_results\": [{\"url\": \"...\", \"title\": \"...\", \"snippet\": \"...\"}], \"research_complete\": false}"
+        }
+      },
+      "id": "614788a0-20e8-42b0-a67f-4e3b505607e3",
+      "name": "SearchAgent1",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        -640,
+        -2736
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4.1-mini",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "a21f2cdf-00a5-401a-8867-7b567f9ebdeb",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        -2464
+      ],
+      "credentials": {
+        "openRouterApi": {
+          "id": "xCtg1jezrT1gMMiT",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "67a0b80d-d3db-470f-b5a6-df20648d08b4",
+      "name": "SerpAPI",
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        -2496
+      ],
+      "credentials": {
+        "serpApi": {
+          "id": "oh43LXxwvmrgJOMS",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10,
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $execution.id }}"
+      },
+      "id": "fada783e-09cd-4713-809d-0e785327d41a",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [
+        -544,
+        -2320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nlet searchResults = [];\ntry {\n  const output = item.output || item.text || JSON.stringify(item);\n  const match = output.match(/\\{[\\s\\S]*\\}/);\n  if (match) { const parsed = JSON.parse(match[0]); searchResults = parsed.search_results || []; }\n} catch(e) { searchResults = [{ url: 'parse_error', title: 'Could not parse results', snippet: String(item.output || '') }]; }\nreturn [{ json: { ...item, extracted_content: searchResults, content_count: searchResults.length } }];"
+      },
+      "name": "ContentExtractor",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -336,
+        -2736
+      ],
+      "id": "5cb1b426-5a51-4808-ba84-5bd4074b58f7"
+    },
+    {
+      "parameters": {
+        "chunkOverlap": 100
+      },
+      "id": "74acc9de-e7b6-42c4-a032-87d183b54dde",
+      "name": "Token Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterTokenSplitter",
+      "typeVersion": 1,
+      "position": [
+        160,
+        -2784
+      ]
+    },
+    {
+      "parameters": {
+        "pineconeIndex": "deep-research-index",
+        "options": {}
+      },
+      "id": "4e578ac1-06c5-4ccb-83a3-668f9bb4d010",
+      "name": "Pinecone Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        -2688
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "SlhA155BAxXxI6zI",
+          "name": "PineconeApi luca@aimpactagency.ai"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "d9fb11cf-4ed2-4048-94ec-d541f19c4890",
+      "name": "OpenAI Embeddings",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.1,
+      "position": [
+        -176,
+        -2480
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "yHST5s5g4TUBAMBA",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst content = item.extracted_content || [];\nconst synthesized = content.map((r, i) => `[${i+1}] ${r.title || 'Untitled'}\\nURL: ${r.url || 'N/A'}\\n${r.snippet || ''}\\n`).join('\\n');\nreturn [{ json: { ...item, synthesized_research: synthesized || 'No content to synthesize', research_complete: content.length >= 3, iteration: (item.iteration || 0) + 1 } }];"
+      },
+      "name": "ResearchSynthesizer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        144,
+        -2624
+      ],
+      "id": "4df4c989-6f0f-4da4-8ba6-1899ab47ae8d"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json[\"research_complete\"] }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "name": "ReflectionAgent_IF",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        384,
+        -2624
+      ],
+      "typeVersion": 1,
+      "id": "406c4e9e-99db-4eb8-b90b-395f882fb1f0"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst query = item.original_query || 'Research Query';\nconst synthesis = item.synthesized_research || 'No research data available';\nconst timestamp = item.timestamp || new Date().toISOString();\nconst report = `# Deep Research Report\\n\\n**Query:** ${query}\\n**Generated:** ${timestamp}\\n**Iterations:** ${item.iteration || 1}\\n\\n## Research Findings\\n\\n${synthesis}\\n\\n---\\n*Generated by DeepResearchAgent_Workflow*`;\nreturn [{ json: { ...item, final_report: report, status: 'completed' } }];"
+      },
+      "name": "ReportWriter",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        -2640
+      ],
+      "id": "4b3ce563-4cc0-45ab-ae57-74837a90a54c"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "error",
+              "value": "={{ $json.error || 'Error in DeepResearch workflow' }}"
+            },
+            {
+              "name": "workflow",
+              "value": "DeepResearchAgent_Workflow"
+            },
+            {
+              "name": "timestamp",
+              "value": "={{ new Date().toISOString() }}"
+            },
+            {
+              "name": "node",
+              "value": "={{ $json.node || 'unknown' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "ErrorLogger",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        -2640
+      ],
+      "id": "error-logger-node-001"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Research Planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Planner": {
+      "main": [
+        [
+          {
+            "node": "QueryExpander",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QueryExpander": {
+      "main": [
+        [
+          {
+            "node": "SearchAgent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SearchAgent": {
+      "main": [
+        [
+          {
+            "node": "SearchAgent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SearchAgent1": {
+      "main": [
+        [
+          {
+            "node": "ContentExtractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ContentExtractor": {
+      "main": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store": {
+      "main": [
+        [
+          {
+            "node": "ResearchSynthesizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ResearchSynthesizer": {
+      "main": [
+        [
+          {
+            "node": "ReflectionAgent_IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ReflectionAgent_IF": {
+      "main": [
+        [
+          {
+            "node": "ReportWriter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "SearchAgent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ReportWriter": {
+      "main": [
+        [
+          {
+            "node": "ErrorLogger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "SearchAgent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SerpAPI": {
+      "ai_tool": [
+        [
+          {
+            "node": "SearchAgent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "SearchAgent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Embeddings": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "0b08b41d-983c-4133-8bad-1a1ee902d76a",
+  "activeVersionId": "0b08b41d-983c-4133-8bad-1a1ee902d76a",
+  "versionCounter": 111,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-03-13T13:16:25.629Z",
+      "createdAt": "2026-03-13T13:16:25.629Z",
+      "role": "workflow:owner",
+      "workflowId": "z69RL3J2N1sX6W97",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-03-23T11:26:26.320Z",
+    "createdAt": "2026-03-23T11:26:26.320Z",
+    "versionId": "0b08b41d-983c-4133-8bad-1a1ee902d76a",
+    "workflowId": "z69RL3J2N1sX6W97",
+    "nodes": [
+      {
+        "parameters": {
+          "path": "0c8117d7-6717-4b17-bcc8-80389b423e97",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          -1536,
+          -2736
+        ],
+        "id": "8ae8233c-e39b-4e7e-914d-3bff45d5ce72",
+        "name": "Webhook",
+        "webhookId": "0c8117d7-6717-4b17-bcc8-80389b423e97"
+      },
+      {
+        "parameters": {
+          "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst query = body.query || body.topic || body.question || 'No query provided';\nreturn [{ json: { original_query: query, timestamp: new Date().toISOString(), research_complete: false, iteration: 0 } }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -1296,
+          -2736
+        ],
+        "id": "0ec55023-d064-4187-a23d-64fd8ba4c2ae",
+        "name": "Research Planner"
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json;\nconst query = item.original_query;\nconst variants = [query, `${query} overview`, `${query} latest research`, `${query} analysis`, `${query} examples`];\nreturn [{ json: { ...item, expanded_queries: variants.join('\\n'), query_variants: variants } }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -1104,
+          -2736
+        ],
+        "id": "111943a6-b129-4e70-b694-c69a8e65b07f",
+        "name": "QueryExpander"
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json;\nreturn [{ json: { ...item, search_ready: true, prompt: item.expanded_queries || item.original_query } }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -896,
+          -2736
+        ],
+        "id": "5074a7a8-3300-4f4e-8a35-b29fdcd37bdd",
+        "name": "SearchAgent"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "={{ $json.prompt || $json.expanded_queries }}",
+          "options": {
+            "systemMessage": "You are the SearchAgent for a Deep Research Pipeline. Use the SerpAPI tool to search for the queries provided. Return structured results as JSON: {\"search_results\": [{\"url\": \"...\", \"title\": \"...\", \"snippet\": \"...\"}], \"research_complete\": false}"
+          }
+        },
+        "id": "614788a0-20e8-42b0-a67f-4e3b505607e3",
+        "name": "SearchAgent1",
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 1.6,
+        "position": [
+          -640,
+          -2736
+        ]
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-4.1-mini",
+          "options": {
+            "temperature": 0.2
+          }
+        },
+        "id": "a21f2cdf-00a5-401a-8867-7b567f9ebdeb",
+        "name": "OpenAI Chat Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          -640,
+          -2464
+        ],
+        "credentials": {
+          "openRouterApi": {
+            "id": "xCtg1jezrT1gMMiT",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "id": "67a0b80d-d3db-470f-b5a6-df20648d08b4",
+        "name": "SerpAPI",
+        "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+        "typeVersion": 1,
+        "position": [
+          -496,
+          -2496
+        ],
+        "credentials": {
+          "serpApi": {
+            "id": "oh43LXxwvmrgJOMS",
+            "name": "SerpAPI account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "contextWindowLength": 10,
+          "sessionIdType": "customKey",
+          "sessionKey": "={{ $execution.id }}"
+        },
+        "id": "fada783e-09cd-4713-809d-0e785327d41a",
+        "name": "Window Buffer Memory",
+        "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+        "typeVersion": 1.2,
+        "position": [
+          -544,
+          -2320
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json;\nlet searchResults = [];\ntry {\n  const output = item.output || item.text || JSON.stringify(item);\n  const match = output.match(/\\{[\\s\\S]*\\}/);\n  if (match) { const parsed = JSON.parse(match[0]); searchResults = parsed.search_results || []; }\n} catch(e) { searchResults = [{ url: 'parse_error', title: 'Could not parse results', snippet: String(item.output || '') }]; }\nreturn [{ json: { ...item, extracted_content: searchResults, content_count: searchResults.length } }];"
+        },
+        "name": "ContentExtractor",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -336,
+          -2736
+        ],
+        "id": "5cb1b426-5a51-4808-ba84-5bd4074b58f7"
+      },
+      {
+        "parameters": {
+          "chunkOverlap": 100
+        },
+        "id": "74acc9de-e7b6-42c4-a032-87d183b54dde",
+        "name": "Token Text Splitter",
+        "type": "@n8n/n8n-nodes-langchain.textSplitterTokenSplitter",
+        "typeVersion": 1,
+        "position": [
+          160,
+          -2784
+        ]
+      },
+      {
+        "parameters": {
+          "pineconeIndex": "deep-research-index",
+          "options": {}
+        },
+        "id": "4e578ac1-06c5-4ccb-83a3-668f9bb4d010",
+        "name": "Pinecone Vector Store",
+        "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+        "typeVersion": 1,
+        "position": [
+          -176,
+          -2688
+        ],
+        "credentials": {
+          "pineconeApi": {
+            "id": "SlhA155BAxXxI6zI",
+            "name": "PineconeApi luca@aimpactagency.ai"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "id": "d9fb11cf-4ed2-4048-94ec-d541f19c4890",
+        "name": "OpenAI Embeddings",
+        "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+        "typeVersion": 1.1,
+        "position": [
+          -176,
+          -2480
+        ],
+        "credentials": {
+          "openAiApi": {
+            "id": "yHST5s5g4TUBAMBA",
+            "name": "OpenAi account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json;\nconst content = item.extracted_content || [];\nconst synthesized = content.map((r, i) => `[${i+1}] ${r.title || 'Untitled'}\\nURL: ${r.url || 'N/A'}\\n${r.snippet || ''}\\n`).join('\\n');\nreturn [{ json: { ...item, synthesized_research: synthesized || 'No content to synthesize', research_complete: content.length >= 3, iteration: (item.iteration || 0) + 1 } }];"
+        },
+        "name": "ResearchSynthesizer",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          144,
+          -2624
+        ],
+        "id": "4df4c989-6f0f-4da4-8ba6-1899ab47ae8d"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "boolean": [
+              {
+                "value1": "={{ $json[\"research_complete\"] }}",
+                "value2": true
+              }
+            ]
+          }
+        },
+        "name": "ReflectionAgent_IF",
+        "type": "n8n-nodes-base.if",
+        "position": [
+          384,
+          -2624
+        ],
+        "typeVersion": 1,
+        "id": "406c4e9e-99db-4eb8-b90b-395f882fb1f0"
+      },
+      {
+        "parameters": {
+          "jsCode": "const item = $input.first().json;\nconst query = item.original_query || 'Research Query';\nconst synthesis = item.synthesized_research || 'No research data available';\nconst timestamp = item.timestamp || new Date().toISOString();\nconst report = `# Deep Research Report\\n\\n**Query:** ${query}\\n**Generated:** ${timestamp}\\n**Iterations:** ${item.iteration || 1}\\n\\n## Research Findings\\n\\n${synthesis}\\n\\n---\\n*Generated by DeepResearchAgent_Workflow*`;\nreturn [{ json: { ...item, final_report: report, status: 'completed' } }];"
+        },
+        "name": "ReportWriter",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          608,
+          -2640
+        ],
+        "id": "4b3ce563-4cc0-45ab-ae57-74837a90a54c"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://n8n-aimpact.up.railway.app/webhook/7d1d1ba8-156f-4058-b69a-b604c027ca7d",
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "error",
+                "value": "={{ $json.error || 'Error in DeepResearch workflow' }}"
+              },
+              {
+                "name": "workflow",
+                "value": "DeepResearchAgent_Workflow"
+              },
+              {
+                "name": "timestamp",
+                "value": "={{ new Date().toISOString() }}"
+              },
+              {
+                "name": "node",
+                "value": "={{ $json.node || 'unknown' }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "name": "ErrorLogger",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          800,
+          -2640
+        ],
+        "id": "error-logger-node-001"
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Research Planner",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Research Planner": {
+        "main": [
+          [
+            {
+              "node": "QueryExpander",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "QueryExpander": {
+        "main": [
+          [
+            {
+              "node": "SearchAgent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SearchAgent": {
+        "main": [
+          [
+            {
+              "node": "SearchAgent1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SearchAgent1": {
+        "main": [
+          [
+            {
+              "node": "ContentExtractor",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "ContentExtractor": {
+        "main": [
+          [
+            {
+              "node": "Pinecone Vector Store",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Pinecone Vector Store": {
+        "main": [
+          [
+            {
+              "node": "ResearchSynthesizer",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "ResearchSynthesizer": {
+        "main": [
+          [
+            {
+              "node": "ReflectionAgent_IF",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "ReflectionAgent_IF": {
+        "main": [
+          [
+            {
+              "node": "ReportWriter",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "SearchAgent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "ReportWriter": {
+        "main": [
+          [
+            {
+              "node": "ErrorLogger",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "OpenAI Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "SearchAgent1",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SerpAPI": {
+        "ai_tool": [
+          [
+            {
+              "node": "SearchAgent1",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Window Buffer Memory": {
+        "ai_memory": [
+          [
+            {
+              "node": "SearchAgent1",
+              "type": "ai_memory",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "OpenAI Embeddings": {
+        "ai_embedding": [
+          [
+            {
+              "node": "Pinecone Vector Store",
+              "type": "ai_embedding",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Token Text Splitter": {
+        "ai_textSplitter": [
+          [
+            {
+              "node": "Pinecone Vector Store",
+              "type": "ai_textSplitter",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "AI Mpact",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-03-23T11:26:26.452Z",
+        "id": 584,
+        "workflowId": "z69RL3J2N1sX6W97",
+        "versionId": "0b08b41d-983c-4133-8bad-1a1ee902d76a",
+        "event": "deactivated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      },
+      {
+        "createdAt": "2026-03-23T11:26:26.545Z",
+        "id": 585,
+        "workflowId": "z69RL3J2N1sX6W97",
+        "versionId": "0b08b41d-983c-4133-8bad-1a1ee902d76a",
+        "event": "activated",
+        "userId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    ]
+  }
+}

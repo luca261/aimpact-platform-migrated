@@ -1,0 +1,100 @@
+{
+  "updatedAt": "2025-09-10T16:11:35.174Z",
+  "createdAt": "2025-09-10T16:11:35.174Z",
+  "id": "dfBBMKrsUUZ4aDTt",
+  "name": "My workflow 3",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -224,
+        -48
+      ],
+      "id": "aa6bd746-a993-403e-ad18-a9d6d111bb12",
+      "name": "When chat message received",
+      "webhookId": "49a2f8c7-9f45-4f00-a93e-5793796c8ca2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-aimpact.up.railway.app/webhook/aimpact-master-ai-agent",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "Source_Trigger",
+              "value": "A Request is received for Lead Generation"
+            },
+            {
+              "name": "Your_Purpose",
+              "value": "=Generate Leads using Apollo. Enrich and Qualify them. And then store them in HubSpot CRM."
+            },
+            {
+              "name": "Your_Action_Items"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        32,
+        -48
+      ],
+      "id": "011f4ce3-eae0-4d26-8360-46bd599fd53d",
+      "name": "Send Webhook to our AIMPACT Agent"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Send Webhook to our AIMPACT Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "a1341c8a-ac42-4744-bcb3-b9e16d9c8b29",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "shared": [
+    {
+      "updatedAt": "2025-09-10T16:11:35.174Z",
+      "createdAt": "2025-09-10T16:11:35.174Z",
+      "role": "workflow:owner",
+      "workflowId": "dfBBMKrsUUZ4aDTt",
+      "projectId": "fDkxmLkdMqUGmVDp",
+      "project": {
+        "updatedAt": "2025-08-11T20:50:51.243Z",
+        "createdAt": "2025-08-11T20:48:20.436Z",
+        "id": "fDkxmLkdMqUGmVDp",
+        "name": "AI Mpact <automationaimpact@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "e8ecbbf4-f058-4ff9-ab47-2f6ffac6ae32"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": null
+}
